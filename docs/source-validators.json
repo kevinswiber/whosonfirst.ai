@@ -268,6 +268,9 @@
   "https://developers.google.com/workspace/shared-signals/api/ssf-api": {},
   "https://developers.googleblog.com/announcing-dpop-support-for-google-oauth-securing-refresh-tokens/": {},
   "https://developers.notion.com/guides/mcp/enterprise-managed-authorization": {},
+  "https://developers.zoom.us/docs/integrations/crossapp-access/": {
+    "etag": "\"fx15euiechbuhi\""
+  },
   "https://doc.biscuitsec.org/usage/nodejs": {
     "etag": "W/\"4e836aae9fb7fc02f18463580b4d3831-ssl\""
   },
@@ -394,6 +397,7 @@
     "lastModified": "Thu, 19 Nov 2026 16:55:25 GMT"
   },
   "https://docs.rs/crate/biscuit-auth/6.0.0": {},
+  "https://docs.slack.dev/authentication/enterprise-managed-authorization": {},
   "https://docs.snowflake.com/en/user-guide/oauth-token-exchange": {
     "etag": "\"1phv7gfr6849ue\""
   },

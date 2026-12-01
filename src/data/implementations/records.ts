@@ -4410,12 +4410,12 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "cross-app-access",
-    reviewedOn: "2026-11-19",
+    reviewedOn: "2026-12-01",
     scope:
       "ID-JAG issuance, exchange and redemption for enterprise-managed authorization, including implementations of the MCP extension. General workforce SSO and generic cross-domain JWT support do not establish ID-JAG.",
     genericParties: ["mcp"],
     searchNote:
-      "Selected issuer, client and resource authorization-server guides and release notes, plus one hosted integration from its operator. Draft revision coverage varies and customer uptake is unknown. A further search on 14 November 2026 added two MCP SDKs, Auth0 in early access and accounts from Atlassian and Notion. The MCP server checks an ordinary access token and was not looked for.",
+      "Selected issuer, client and resource authorization-server guides and release notes, plus one hosted integration from its operator. Draft revision coverage varies and customer uptake is unknown. A further search on 14 November 2026 added two MCP SDKs, Auth0 in early access and accounts from Atlassian and Notion. The MCP server checks an ordinary access token and was not looked for. On 1 December 2026 Slack’s and Zoom’s own guides were added, found from an Okta announcement that is not itself evidence. Nothing of Glean’s or Boomi’s own was found.",
     implementations: [
       {
         kind: "implementation",
@@ -4704,6 +4704,77 @@ export const profiles: ImplementationProfile[] = [
             "The maker’s documentation describes both roles for this mechanism. Early Access is recorded as preview.",
         },
       },
+      {
+        kind: "implementation",
+        id: "xaa-slack",
+        organization: "Slack",
+        product: "Slack MCP server",
+        role: "Resource authorization server",
+        parties: ["as"],
+        qualification: "Enterprise Grid plan only.",
+        release: {
+          stage: "unspecified",
+          label: "Stage not stated",
+          detail:
+            "The guide says the feature is only available to organizations on the Enterprise Grid plan and does not call it generally available, beta or preview.",
+        },
+        summary:
+          "Slack documents exchanging an ID-JAG at its user token endpoint for a short-lived token to reach the Slack MCP server, under MCP Enterprise-Managed Authorization.",
+        limits:
+          "Covers the Slack MCP server and user tokens, for an app installed at the organization level. The guide links revision 04 of the draft once, for exchanging a SAML assertion for a refresh token, and does not claim conformance to a revision. It does not cover Slack as a client of another application.",
+        sources: [
+          {
+            title: "Enterprise-managed authorization",
+            url: "https://docs.slack.dev/authentication/enterprise-managed-authorization",
+            publisher: "Slack",
+            section: "Enterprise-managed authorization",
+            quote:
+              "These ID-JAGs can be passed into the Slack user token endpoint and exchanged for short-lived tokens with which to access the Slack MCP server.",
+          },
+        ],
+        review: {
+          state: "accepted",
+          checkedOn: "2026-12-01",
+          rationale:
+            "Slack's own developer guide read, at its Markdown address, for this product, role and mechanism.",
+        },
+      },
+      {
+        kind: "implementation",
+        id: "xaa-zoom",
+        organization: "Zoom",
+        product: "Zoom",
+        role: "Requesting app and resource app",
+        parties: ["client", "as"],
+        qualification:
+          "Requesting-app setup is enabled by Zoom support, not self-service.",
+        release: {
+          stage: "unspecified",
+          label: "Stage not stated",
+          detail:
+            "The page says Zoom supports both roles and does not call either generally available, beta or preview.",
+        },
+        summary:
+          "Zoom documents Cross App Access in both roles: as the requesting app reaching another service, and as the resource app whose token endpoint issues a Zoom access token.",
+        limits:
+          "Zoom says it does not support self-service configuration of a requesting-app connector. Both sides must use the same enterprise identity provider instance, and the customer's Zoom account must have single sign-on configured. The page words the resource-app step two ways, as sending the ID token to Zoom's token endpoint and as passing Zoom the ID-JAG. It names no draft revision and does not mention MCP.",
+        sources: [
+          {
+            title: "Cross app access",
+            url: "https://developers.zoom.us/docs/integrations/crossapp-access/",
+            publisher: "Zoom",
+            section: "Zoom XAA support",
+            quote:
+              "Zoom supports both requesting app and resource app implementation.",
+          },
+        ],
+        review: {
+          state: "accepted",
+          checkedOn: "2026-12-01",
+          rationale:
+            "Zoom's own developer page read, at its Markdown address, for this product, both roles and the mechanism.",
+        },
+      },
     ],
     deployments: [
       {
@@ -4856,6 +4927,14 @@ export const profiles: ImplementationProfile[] = [
           "xaa-atlassian-rovo",
           "xaa-notion",
         ],
+      },
+      {
+        id: "cross-app-access-added-2026-12-01",
+        kind: "evidence-added",
+        date: "2026-12-01",
+        summary:
+          "These sources were added to the implementation record. Earlier reports and releases keep their own dates.",
+        evidenceIds: ["xaa-slack", "xaa-zoom"],
       },
     ],
   },
