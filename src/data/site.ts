@@ -1,6 +1,6 @@
 /** Month in which the standards data and flow descriptions were last checked against sources. */
-export const REVIEWED = "November 2026";
-export const REVIEWED_ISO = "2026-11";
+export const REVIEWED = "December 2026";
+export const REVIEWED_ISO = "2026-12";
 
 /** Where the site's source is kept, and where a correction is filed. */
 export const SOURCE = "https://github.com/kevinswiber/whosonfirst.ai";

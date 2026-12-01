@@ -338,8 +338,12 @@ export const events: HistoryEvent[] = [
     date: "2026-11-18",
     recorded: "2026-11-19",
     summary:
-      "Presented to WIMSE at IETF 127 as proposed work that is not the working group’s. The minutes record no poll and no call for adoption.",
-    source: "https://datatracker.ietf.org/doc/minutes-127-wimse-202611182200/",
+      "Presented to WIMSE at IETF 127 as proposed work that is not the working group’s. A poll on whether to support a call for adoption had 38 for, none against and 15 with no opinion. No call for adoption has been issued.",
+    source: "https://datatracker.ietf.org/doc/polls-127-wimse-202611181400/",
+    corrected: {
+      on: "2026-12-01",
+      note: "It said the minutes record no poll and no call for adoption. The minutes do not mention one, and the session’s own record of polls has it.",
+    },
   },
   {
     entry: "wimse-httpsig",
@@ -1569,11 +1573,15 @@ export const events: HistoryEvent[] = [
     recorded: BASELINE,
     status: "wg-draft",
     standing:
-      "Working group draft. The Draft 1 document is dated November 6, 2026.",
+      "Working group draft, Draft 1. The date printed on it is the day its page was last built, and not the day its text last changed.",
     version: {
       label: "1.0, Draft 1",
       url: "https://openid.github.io/authzen/authzen-access-request-approval-profile-1_0.html",
-      date: "2026-11-06",
+      date: "2026-10-13",
+    },
+    corrected: {
+      on: "2026-12-01",
+      note: "It gave the document’s date as November 6, 2026, which was the date printed on the page that day. The page now prints November 23, with the same text. The working group’s repository last changed that text on October 13, 2026.",
     },
   },
   {

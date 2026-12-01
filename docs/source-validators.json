@@ -344,6 +344,7 @@
   "https://docs.cloud.google.com/docs/authentication/application-default-credentials": {},
   "https://docs.cloud.google.com/iam/docs/auth-agent-own-identity-external": {},
   "https://docs.cloud.google.com/iam/docs/managed-workload-identity": {},
+  "https://docs.cloud.google.com/iam/docs/release-notes": {},
   "https://docs.cloud.google.com/iam/docs/workload-identity-federation": {},
   "https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-x509-certificates": {},
   "https://docs.digdir.no/docs/idporten/oidc/oidc_func_dpop": {
@@ -441,7 +442,7 @@
   },
   "https://documentation.gravitee.io/authorization-management/evaluate/ask-for-a-decision.md": {},
   "https://documentation.gravitee.io/authorization-management/evaluate/ask-for-a-decision/authzen-endpoint.md": {},
-  "https://documentation.gravitee.io/platform-management/gamma-release-notes.md": {},
+  "https://documentation.gravitee.io/platform-management/4.13/gamma-release-notes.md": {},
   "https://documentation.sailpoint.com/saas/help/shared_signals/index.html": {
     "etag": "W/\"8a0c0b21b001c338978cd0a5e328efd7\"",
     "lastModified": "Thu, 12 Nov 2026 18:15:50 GMT"
@@ -524,6 +525,7 @@
   "https://github.com/kubernetes-sigs/kube-agentic-networking": {},
   "https://github.com/kubernetes/enhancements/tree/master/keps/sig-auth/3221-structured-authorization-configuration": {},
   "https://github.com/modelcontextprotocol/ext-auth": {},
+  "https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/experimental/dpop.mdx": {},
   "https://github.com/modelcontextprotocol/ext-auth/pull/38": {},
   "https://github.com/modelcontextprotocol/modelcontextprotocol/pull/1932": {},
   "https://github.com/modelcontextprotocol/typescript-sdk/blob/main/packages/client/CHANGELOG.md": {},
@@ -656,9 +658,13 @@
     "etag": "W/\"6af37b29-204c6\"",
     "lastModified": "Tue, 10 Nov 2026 20:14:33 GMT"
   },
-  "https://openid.github.io/authzen/authzen-obligations-profile-1_0.html": {
-    "etag": "W/\"6af37b29-192a3\"",
-    "lastModified": "Tue, 10 Nov 2026 20:14:33 GMT"
+  "https://openid.github.io/authzen/authzen-obligations-core-1_0.html": {
+    "etag": "W/\"6b0474e5-2621a\"",
+    "lastModified": "Mon, 23 Nov 2026 17:16:21 GMT"
+  },
+  "https://openid.github.io/authzen/authzen-obligations-standard-types-profile-1_0.html": {
+    "etag": "W/\"6b0474e5-130b5\"",
+    "lastModified": "Mon, 23 Nov 2026 17:16:21 GMT"
   },
   "https://openid.net/announcing-the-agent-auth-aauth-working-group/": {},
   "https://openid.net/specs/authorization-api-1_0-final.html": {
