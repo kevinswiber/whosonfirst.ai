@@ -211,8 +211,6 @@
   "https://developer.bankid.no/bankid-with-biometrics/flows/ciba": {
     "etag": "W/\"a579e0bc761f9fe1314cef42925929a8\""
   },
-  "https://developer.ebay.com/develop/api/buy/browse_api": {},
-  "https://developer.ebay.com/develop/guides/sell/authorization": {},
   "https://developer.konghq.com/plugins/openid-connect/": {
     "etag": "W/\"54f9b76946704a7676d957264a13ab49-ssl\""
   },

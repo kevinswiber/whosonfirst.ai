@@ -2888,42 +2888,6 @@ export const profiles: ImplementationProfile[] = [
     deployments: [
       {
         kind: "deployment",
-        id: "client-creds-ebay",
-        qualification: "Client-secret authentication.",
-        organization: "eBay",
-        setting: "Production Browse API and OAuth token endpoint",
-        summary:
-          "eBay documents a production OAuth token endpoint for the client credentials grant. Its Browse API requires the resulting Application access token.",
-        limits:
-          "The documented token request uses a client ID and secret. This account establishes one live service’s grant, with no signed-assertion claim, traffic measure or third-party adoption count.",
-        sources: [
-          {
-            publisher: "eBay",
-            title: "Authorization",
-            url: "https://developer.ebay.com/develop/guides/sell/authorization",
-            section: "Minting access tokens",
-            quote:
-              "Client credentials grant flow mints a new Application access token that you can use to access the resources owned by the application.",
-          },
-          {
-            publisher: "eBay",
-            title: "Browse API",
-            url: "https://developer.ebay.com/develop/api/buy/browse_api",
-            section: "Browse API",
-            quote:
-              "All methods in the Browse API require an Application access token, which is obtained using the client credentials grant flow.",
-          },
-        ],
-        attribution: "operator-report",
-        review: {
-          state: "accepted",
-          checkedOn: "2026-11-19",
-          rationale:
-            "The named operator documents the mechanism for its own service. Usage and interoperability were not independently tested.",
-        },
-      },
-      {
-        kind: "deployment",
         id: "client-creds-helseid",
         organization: "Norsk helsenett",
         setting: "HelseID token endpoint",
@@ -2972,7 +2936,6 @@ export const profiles: ImplementationProfile[] = [
           "client-creds-okta",
           "client-creds-spring",
           "client-creds-oauth4webapi",
-          "client-creds-ebay",
         ],
       },
       {

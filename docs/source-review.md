@@ -69,13 +69,13 @@ Every entry in `src/data/standards.ts` with `body: "IETF"` that the tracker show
 
 Source: `https://datatracker.ietf.org/doc/<draft-name>/doc.json`. The draft name is the entry's `ref`. The entry `actor-profile` names two drafts in `ref`; check both.
 
-| Compare                               | With                                                                                                                                      |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| The revision on the tracker           | `rev`                                                                                                                                     |
-| The month beside it                   | `published` of the last item in `rev_history`. Not `time`, which changes whenever the document's metadata does                            |
-| A full date, where the site gives one | The date on the draft's first page. `published` is in UTC, and the datatracker's web pages print local dates, which can be the day before |
-| Where the tracker says it stands      | `iesg_state`, `rfceditor_state`, and `state` (an expired draft reads "Expired")                                                           |
-| Its status                            | `group.type`: a draft adopted by a working group gets a new name, and the old name's page says what replaced it                           |
+| Compare                               | With                                                                                                                                                                       |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The revision on the tracker           | `rev`                                                                                                                                                                      |
+| The month beside it                   | `published` of the last item in `rev_history`. Not `time`, which changes whenever the document's metadata does                                                             |
+| A full date, where the site gives one | The day of `published`, in UTC. The date printed on a draft's first page is its author's, and can be a day or a few either side: do not report that difference as a change |
+| Where the tracker says it stands      | `iesg_state`, `rfceditor_state`, and `state` (an expired draft reads "Expired")                                                                                            |
+| Its status                            | `group.type`: a draft adopted by a working group gets a new name, and the old name's page says what replaced it                                                            |
 
 Also report:
 
@@ -355,7 +355,6 @@ utviklerportal.nhn.no
 www.pulumi.com
 curity.io
 vercel.com
-developer.ebay.com
 docs.snowflake.com
 docs.duendesoftware.com
 developer.vippsmobilepay.com
