@@ -639,7 +639,13 @@ test("a tapped example searches without raising the keyboard", async () => {
 });
 
 test("the four directory filters stay local and open a fresh site-search dialog", async () => {
-  const ctx = await site.context();
+  // Typing in the flows page's filter scrolls its count into view, and once
+  // focus is in the page a scroll glides (global.css). The link under the
+  // count is then still moving when it is clicked, and now and then the click
+  // lands where the link was. Reduced motion makes the scroll a jump, so the
+  // link is at rest before it is aimed at. What this test is about, that the
+  // link opens the dialog and does not leave the page, is the same either way.
+  const ctx = await site.context({ reducedMotion: "reduce" });
   const page = await ctx.newPage();
   const sent = submittedQueries(page);
   for (const directory of [
