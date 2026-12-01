@@ -398,7 +398,7 @@ export const events: HistoryEvent[] = [
     date: "2026-11-14",
     recorded: "2026-11-19",
     summary: "The meeting began in San Francisco, to run seven days.",
-    source: "https://datatracker.ietf.org/meeting/127/",
+    source: "https://www.ietf.org/meeting/127/",
     notable: true,
   },
 
