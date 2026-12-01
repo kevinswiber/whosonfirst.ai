@@ -675,6 +675,18 @@ const entries: StandardEntry[] = [
         url: "https://github.com/dickhardt/AAuth/blob/e287b1e5d4616b61e5fcda1ac56b1be14f9d8d06/README.md",
         note: "Reports adoption as an OpenID Foundation working group and a planned migration of specification work; checked 12 November 2026.",
       },
+      {
+        kind: "source",
+        name: "OpenID Foundation: Announcing the Agent Auth (AAuth) Working Group",
+        url: "https://openid.net/announcing-the-agent-auth-aauth-working-group/",
+        note: "Published November 24, 2026. The draft and its companions are to be put forward as initial contributions, and the group is to decide whether to adopt them.",
+      },
+      {
+        kind: "source",
+        name: "OpenID Foundation: AAuth Working Group",
+        url: "https://openid.net/wg/aauth/",
+        note: "The group’s page, with the notice of decisions for its first meeting on November 30, 2026; checked 1 December 2026.",
+      },
     ],
   },
 

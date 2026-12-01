@@ -656,6 +656,7 @@
     "etag": "W/\"6af37b29-192a3\"",
     "lastModified": "Tue, 10 Nov 2026 20:14:33 GMT"
   },
+  "https://openid.net/announcing-the-agent-auth-aauth-working-group/": {},
   "https://openid.net/specs/authorization-api-1_0-final.html": {
     "etag": "\"3bb64-6482a0d30732a-gzip\"",
     "lastModified": "Mon, 12 Jan 2026 05:21:47 GMT"
@@ -697,6 +698,7 @@
     "lastModified": "Fri, 29 Aug 2025 15:15:38 GMT"
   },
   "https://openid.net/top-firms-test-interoperability-of-final-ssf-and-caep/": {},
+  "https://openid.net/wg/aauth/": {},
   "https://openid.net/wg/authzen/specifications/": {},
   "https://openid.net/wp-content/uploads/2025/10/Identity-Management-for-Agentic-AI.pdf": {},
   "https://openpayments.dev/identity/grants/": {
