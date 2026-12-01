@@ -111,7 +111,7 @@ grant_type=urn:ietf:params:oauth:grant-type:token-exchange
       from: "idp",
       to: "client",
       kind: "resp",
-      label: "ID-JAG (5 minutes)",
+      label: "ID-JAG (short-lived)",
       title: "The IdP issues the grant",
       body: `A signed JWT with its own type. A receiver that checks the type cannot mistake it for an ID token or an access token. It is not usable at the MCP server. Its only purpose is to be presented to the application’s authorization server.`,
       code: {
