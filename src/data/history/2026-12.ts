@@ -137,4 +137,52 @@ export const events: HistoryEvent[] = [
     source:
       "https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/experimental/dpop.mdx",
   },
+  /* ───────────── IETF 127, from the minutes published after it ───────────── */
+  // Read on 1 December 2026. Each is dated by the day of its session in San
+  // Francisco. None changes where its document stands in the IETF's process.
+  {
+    entry: "web-bot-auth",
+    kind: "discussion",
+    date: "2026-11-17",
+    recorded: "2026-12-01",
+    summary:
+      "At IETF 127 the working group took three open issues on its one adopted document. Its minutes record that the authors will replace uncoordinated use of the tag with a defined signature parameter or a required covered header, name a minimal set of signed components, and draft standard response headers for a signature that fails.",
+    source: "https://datatracker.ietf.org/doc/minutes-127-webbotauth/",
+  },
+  {
+    entry: "id-jag",
+    kind: "discussion",
+    date: "2026-11-18",
+    recorded: "2026-12-01",
+    summary:
+      "Presented to the OAuth working group at IETF 127 with three open issues: provisioning an account just in time, key binding, and gateways. The recommendation for each was to take it up in a separate document, and interim meetings were asked for on gateways and key binding.",
+    source: "https://datatracker.ietf.org/doc/minutes-127-oauth/",
+  },
+  {
+    entry: "oauth-2-1",
+    kind: "discussion",
+    date: "2026-11-18",
+    recorded: "2026-12-01",
+    summary:
+      "At IETF 127 the OAuth working group discussed how a deployment supports OAuth 2.0 and 2.1 at the same time, with a recommendation to leave it out of this document. Other issues were still open, and a chair suggested an interim meeting to close them.",
+    source: "https://datatracker.ietf.org/doc/minutes-127-oauth/",
+  },
+  {
+    entry: "wimse-arch",
+    kind: "discussion",
+    date: "2026-11-18",
+    recorded: "2026-12-01",
+    summary:
+      "At IETF 127 its authors said they think it is ready for a working group last call. The minutes record the outcome: the chairs are to start one in the next few weeks.",
+    source: "https://datatracker.ietf.org/doc/minutes-127-wimse-202611182200/",
+  },
+  {
+    entry: "signature-key",
+    kind: "discussion",
+    date: "2026-11-20",
+    recorded: "2026-12-01",
+    summary:
+      "Discussed in the HTTP working group at IETF 127, after its call for adoption on the list had failed. The minutes end on it: “Will sync w/ other groups and come back here if it seems useful”.",
+    source: "https://datatracker.ietf.org/doc/minutes-127-httpbis/",
+  },
 ];
