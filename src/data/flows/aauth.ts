@@ -717,7 +717,7 @@ The protocol also defines revocation and cascading notices. Stopping new issuanc
       parts: [
         {
           title: "The protocol draft",
-          body: "The protocol Markdown at e287b1e matches the -11 tag and Datatracker revision. The author’s README reports adoption of an OpenID Foundation working group and a planned move of specification work there. That report does not change the IETF draft’s status. The flow remains experimental.",
+          body: "The protocol Markdown at e287b1e matches the -11 tag and Datatracker revision. The author’s README reports adoption of an OpenID Foundation working group and a planned move of specification work there. The OpenID Foundation announced the group on 24 November 2026: the draft is to be put forward as an initial contribution, and the group is to decide whether to adopt it. Its first meeting was on 30 November, and no outcome had been published on 1 December. None of this changes the IETF draft’s status. The flow remains experimental.",
           sources: [
             {
               label: "Author’s README at e287b1e",
@@ -730,6 +730,15 @@ The protocol also defines revocation and cascading notices. Stopping new issuanc
             {
               label: "Official IETF draft record",
               href: "https://datatracker.ietf.org/doc/draft-hardt-oauth-aauth-protocol/",
+            },
+            {
+              label:
+                "OpenID Foundation: Announcing the Agent Auth (AAuth) Working Group",
+              href: "https://openid.net/announcing-the-agent-auth-aauth-working-group/",
+            },
+            {
+              label: "OpenID Foundation: AAuth Working Group",
+              href: "https://openid.net/wg/aauth/",
             },
           ],
         },
