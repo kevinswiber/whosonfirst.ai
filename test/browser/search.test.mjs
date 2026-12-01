@@ -204,13 +204,15 @@ test("a quick match the results repeat stays while the reader is on it, then col
   await ctx.close();
 });
 
-test("each example searches immediately and clearing restores the examples", async () => {
+test("examples show quick matches or a waiting hint while the full search runs", async () => {
   const ctx = await site.context({ viewport: { width: 320, height: 568 } });
   const page = await ctx.newPage();
   const sent = submittedQueries(page);
-  await page.route(fullSearch, (route) =>
-    route.fulfill({ json: { results: [passage] } }),
-  );
+  let release;
+  await page.route(fullSearch, async (route) => {
+    await release.promise;
+    await route.fulfill({ json: { results: [passage] } });
+  });
   await open(page, site.url("/search/"));
   await pauseTimers(page);
   const examples = page.locator(".search-examples");
@@ -219,8 +221,26 @@ test("each example searches immediately and clearing restores the examples", asy
     .evaluateAll((buttons) => buttons.map((button) => button.dataset.query));
   assert.ok(names.includes(exampleName) && names.length > 1);
   const input = page.getByRole("searchbox");
+  const status = page.locator("#search-status-text");
   for (const name of names) {
+    release = Promise.withResolvers();
+    const requested = page.waitForRequest((r) => fullSearch(r.url()));
     await examples.getByRole("button", { name, exact: true }).click();
+    await requested;
+    assert.equal(await status.textContent(), "Searching the full guide…");
+    if (name === exampleName) {
+      await page
+        .locator('.quick-matches a[href$="/standards/rfc9449/"]')
+        .waitFor();
+    }
+    await page.clock.fastForward(4000);
+    assert.equal(
+      await status.textContent(),
+      name === exampleName
+        ? "Searching the full guide…"
+        : "Still searching. You can edit your question.",
+    );
+    release.resolve();
     await page.locator(".search-results a").waitFor();
     assert.equal(await input.inputValue(), name);
     assert.equal(await examples.isVisible(), false);
@@ -273,6 +293,8 @@ test("clearing cancels both a scheduled query and an in-flight query", async () 
     await page.evaluate(() => window.previousSearchSignal.aborted),
     true,
   );
+  await page.clock.fastForward(4000);
+  assert.equal(await page.locator("#search-status-text").textContent(), "");
   const delivered = page.waitForEvent("requestfinished", (r) =>
     fullSearch(r.url()),
   );
@@ -527,7 +549,12 @@ test("the keyboard legend stays in view and a click on result padding opens the 
   );
   assert.notEqual(hovered, "rgba(0, 0, 0, 0)");
   await page.mouse.move(0, 0);
-  await dialog.getByRole("searchbox").press("ArrowDown");
+  await dialog.getByRole("searchbox").focus();
+  for (const link of await dialog.locator(".quick-matches a:visible").all()) {
+    await page.keyboard.press("ArrowDown");
+    assert.equal(await focused(link), true);
+  }
+  await page.keyboard.press("ArrowDown");
   assert.equal(await focused(row.getByRole("link")), true);
   assert.equal(
     await row.evaluate((el) => getComputedStyle(el).backgroundColor),
