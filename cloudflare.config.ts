@@ -38,7 +38,9 @@ function searchSettings() {
     // How many searches may reach AI Search in a UTC day. SearchBudget counts
     // them, and the cap is a secret of the Worker, and of a preview.
     SEARCH_DAILY_BUDGET: bindings.secret(),
-    SEARCH_RATE_DIAGNOSTICS_KEY: bindings.secret(),
+    // SEARCH_RATE_DIAGNOSTICS_KEY is not declared here: a secret declared is
+    // a secret required, and a deployment is refused without it. It is set
+    // on the Worker only while the limiter is being diagnosed.
   };
 }
 
