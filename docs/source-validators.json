@@ -207,6 +207,15 @@
     "etag": "W/\"9eb9d93985fbb20a9d845f560dbfa336\""
   },
   "https://datatracker.ietf.org/doc/html/draft-agnihotri-oauth-agent-impl-status-02": {},
+  "https://datatracker.ietf.org/doc/minutes-127-httpbis/doc.json": {
+    "etag": "W/\"32cb176a644bfd00c7934cc63c024f16\""
+  },
+  "https://datatracker.ietf.org/doc/minutes-127-oauth/doc.json": {
+    "etag": "W/\"56d584ce79cf882d8028b9638161a513\""
+  },
+  "https://datatracker.ietf.org/doc/minutes-127-webbotauth/doc.json": {
+    "etag": "W/\"801d934a8565d7b997ad7089c09b72c8\""
+  },
   "https://datatracker.ietf.org/doc/minutes-127-wimse-202611182200/doc.json": {
     "etag": "W/\"c106355c4fac246b957198165d9d4112\""
   },
