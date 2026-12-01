@@ -1,38 +1,39 @@
 {
   "https://a2a-protocol.org/v1.0.1/specification/": {
-    "etag": "W/\"6afd7fd3-936ef\"",
-    "lastModified": "Wed, 18 Nov 2026 10:37:07 GMT"
+    "etag": "W/\"6b0d1563-936ef\"",
+    "lastModified": "Mon, 30 Nov 2026 06:19:15 GMT"
   },
   "https://a2aproject.github.io/a2a-java/1_5_0_Final/authorization/": {
-    "etag": "W/\"6af1e219-858a\"",
-    "lastModified": "Mon, 09 Nov 2026 15:09:13 GMT"
+    "etag": "W/\"6b041fa5-858a\"",
+    "lastModified": "Mon, 23 Nov 2026 11:12:37 GMT"
   },
   "https://a2aproject.github.io/a2a-java/posts/a2a-java-sdk-1-0-0-final-released/": {
-    "etag": "W/\"6af1e219-937d\"",
-    "lastModified": "Mon, 09 Nov 2026 15:09:13 GMT"
+    "etag": "W/\"6b041fa5-937d\"",
+    "lastModified": "Mon, 23 Nov 2026 11:12:37 GMT"
   },
   "https://a2aproject.github.io/a2a-python/samples/": {
-    "etag": "W/\"6afeca9c-2796\"",
-    "lastModified": "Thu, 19 Nov 2026 10:08:28 GMT"
+    "etag": "W/\"6b0e9f78-2796\"",
+    "lastModified": "Tue, 01 Dec 2026 10:20:40 GMT"
   },
   "https://aaif.io/blog/what-we-learned-putting-a2a-into-production": {},
   "https://adk.dev/a2a/quickstart-consuming/": {
-    "etag": "W/\"6aff50e3-2806f\""
+    "etag": "W/\"6b0dd12d-2806f\"",
+    "lastModified": "Mon, 30 Nov 2026 19:40:29 GMT"
   },
   "https://agentgateway.dev/docs/standalone/latest/documentation/configuration/egress-proxy/": {},
   "https://agentgateway.dev/docs/standalone/latest/documentation/configuration/security/backend-authn/key/": {},
   "https://agentgateway.dev/llms.txt": {
-    "etag": "W/\"6f04fd20a7f14d4e01a7e5200b52cb2c\""
+    "etag": "W/\"62c468d048cd390218119f812183da92\""
   },
   "https://agenticcommerce.dev": {},
   "https://ap2-protocol.org": {
     "lastModified": "Tue, 28 Apr 2026 12:33:34 GMT"
   },
   "https://auth0.com/blog/auth0-auth-for-mcp-servers-generally-available/": {
-    "etag": "W/\"5g5jmtsjk45cvc\""
+    "etag": "W/\"ijel1pmxks5cuv\""
   },
   "https://auth0.com/changelog": {
-    "etag": "W/\"iqcbmbk56r2ods6\""
+    "etag": "W/\"9skx3qq9592onz1\""
   },
   "https://auth0.com/docs/ai-agents-mcp/cross-app-access": {},
   "https://auth0.com/docs/get-started/auth0-overview/create-applications/register-applications-with-cimd": {},
@@ -58,43 +59,41 @@
   },
   "https://blog.google/products-and-platforms/platforms/google-pay/agent-payments-protocol-fido-alliance/": {},
   "https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/": {
-    "etag": "W/\"6afbac13-8fb5\"",
-    "lastModified": "Tue, 17 Nov 2026 01:21:23 GMT"
+    "etag": "W/\"6b0b29ab-8fc9\"",
+    "lastModified": "Sat, 28 Nov 2026 19:21:15 GMT"
   },
   "https://blog.postman.com/credential-sprawl/": {},
   "https://blog.pypi.org/posts/2023-04-20-introducing-trusted-publishers/": {
-    "etag": "\"8759bec41d652d5334dc85ccabb43d2e\"",
-    "lastModified": "Thu, 19 Nov 2026 16:55:28 GMT"
+    "etag": "\"0f5ef6bb1730f38c600f04466445a87d\"",
+    "lastModified": "Wed, 25 Nov 2026 18:57:24 GMT"
   },
   "https://chainguard.dev/unchained/the-end-of-github-pats-you-cant-leak-what-you-dont-have": {
-    "etag": "W/\"173392eb57e58adac396703f1248cea1\""
+    "etag": "W/\"5znayl70204n73\""
   },
   "https://claude.com/docs/connectors/building/enterprise-managed-auth": {},
   "https://clever-cloud.com/blog/engineering/2021/04/12/introduction-to-biscuit/": {},
   "https://cloud-apim.github.io/otoroshi-biscuit-studio/docs/overview": {
-    "etag": "W/\"6adb3540-5fd4\"",
-    "lastModified": "Fri, 23 Oct 2026 10:21:52 GMT"
+    "etag": "W/\"6b05ff5c-5fd4\"",
+    "lastModified": "Tue, 24 Nov 2026 21:19:24 GMT"
   },
-  "https://code.claude.com/docs/en/cloud-environments": {
-    "lastModified": "Sun, 22 Nov 2026 21:26:47 GMT"
-  },
+  "https://code.claude.com/docs/en/cloud-environments": {},
   "https://code.claude.com/docs/en/mcp": {},
   "https://code.visualstudio.com/api/extension-guides/ai/mcp": {},
   "https://community.atlassian.com/forums/Atlassian-Remote-MCP-Server/Now-GA-Connect-any-third-party-AI-agent-to-Rovo-with-A2A/ba-p/3274964": {},
   "https://community.interledger.org/chiara/community-call-explained-3oh5": {
-    "etag": "W/\"bf7c8d293644eda06df8c8b71e7d14e3\""
+    "etag": "W/\"71b92e3d1eaac26e5ec5e94439ef635e\""
   },
   "https://connect2id.com/products/nimbus-oauth-openid-connect-sdk/examples/oauth/dpop": {
-    "lastModified": "Mon, 16 Nov 2026 16:14:18 GMT"
+    "lastModified": "Wed, 25 Nov 2026 08:19:31 GMT"
   },
   "https://connect2id.com/products/nimbus-oauth-openid-connect-sdk/examples/openid-connect/ciba": {
-    "lastModified": "Mon, 16 Nov 2026 17:02:36 GMT"
+    "lastModified": "Wed, 25 Nov 2026 15:44:46 GMT"
   },
   "https://csrc.nist.gov/pubs/other/2026/02/05/accelerating-the-adoption-of-software-and-ai-agent/ipd": {},
   "https://curity.io/blog/curity-identity-server-11-4/": {},
   "https://curity.io/docs/identity-server/profiles/token-profile/clients/client-config/dpop/": {
-    "etag": "W/\"6af7463a-1291d6\"",
-    "lastModified": "Fri, 13 Nov 2026 17:17:46 GMT"
+    "etag": "W/\"6b09647b-1291d6\"",
+    "lastModified": "Fri, 27 Nov 2026 11:07:39 GMT"
   },
   "https://d.spirl.com/mint/configuration/svid-issuance/wit-svid": {},
   "https://datatracker.ietf.org/doc/draft-araut-oauth-transaction-tokens-for-agents/doc.json": {
@@ -137,10 +136,10 @@
     "etag": "W/\"41c5c8554750daf82ad0f52d68b9c389\""
   },
   "https://datatracker.ietf.org/doc/draft-ietf-oauth-rfc8725bis/doc.json": {
-    "etag": "W/\"663963b6f00bc58aff97f9a720ef83cd\""
+    "etag": "W/\"8455480d2993762210752032c721e4d0\""
   },
   "https://datatracker.ietf.org/doc/draft-ietf-oauth-sd-jwt-vc/doc.json": {
-    "etag": "W/\"6d10c1e186c1c4027404b683ccd73887\""
+    "etag": "W/\"02a67c7878f13dcd565f3c304d78047f\""
   },
   "https://datatracker.ietf.org/doc/draft-ietf-oauth-spiffe-client-auth/doc.json": {
     "etag": "W/\"8e4bf150339eb030676f80bb9e6a9a26\""
@@ -164,7 +163,7 @@
     "etag": "W/\"46380f5d1c9afea8eb14dd187ecd1a06\""
   },
   "https://datatracker.ietf.org/doc/draft-ietf-wimse-http-signature/doc.json": {
-    "etag": "W/\"e89f2c98b4776573439abd73336af796\""
+    "etag": "W/\"94631726124e13e64f838db46fdba6e4\""
   },
   "https://datatracker.ietf.org/doc/draft-ietf-wimse-identifier/doc.json": {
     "etag": "W/\"5a3fee4a423e0980d6be2eac0cf89d9a\""
@@ -176,7 +175,7 @@
     "etag": "W/\"e7fdb594baae693c1b0d2728b0fd2988\""
   },
   "https://datatracker.ietf.org/doc/draft-ietf-wimse-workload-identity-practices/doc.json": {
-    "etag": "W/\"0985670efe817898a3f73936937cad14\""
+    "etag": "W/\"90c7cb34b60356c1484509320ceee98b\""
   },
   "https://datatracker.ietf.org/doc/draft-ietf-wimse-wpt/doc.json": {
     "etag": "W/\"9f74feae3eb59962e04957e5f4bac99d\""
@@ -185,7 +184,7 @@
     "etag": "W/\"9eb98cf2d6ab3a98415a521e01863496\""
   },
   "https://datatracker.ietf.org/doc/draft-mcguinness-oauth-actor-profile/doc.json": {
-    "etag": "W/\"32a57f762b0f89604d62996bb96d8aaf\""
+    "etag": "W/\"aad12784204254868d2432f1e5e84d41\""
   },
   "https://datatracker.ietf.org/doc/draft-mcguinness-oauth-mission/doc.json": {
     "etag": "W/\"aa114ea964712a2b346b6cec3b226c55\""
@@ -198,7 +197,7 @@
   },
   "https://datatracker.ietf.org/doc/html/draft-agnihotri-oauth-agent-impl-status-02": {},
   "https://datatracker.ietf.org/doc/minutes-127-wimse-202611182200/doc.json": {
-    "etag": "W/\"f98750ae7e91887a79796e354bef7974\""
+    "etag": "W/\"c106355c4fac246b957198165d9d4112\""
   },
   "https://datatracker.ietf.org/doc/minutes-interim-2026-wimse-02-202610071600/doc.json": {
     "etag": "W/\"968abf23aae52de43a61f742860de587\""
@@ -209,97 +208,91 @@
   "https://developer.atlassian.com/cloud/rovo-a2a/": {},
   "https://developer.atlassian.com/cloud/rovo-a2a/authentication/": {},
   "https://developer.bankid.no/bankid-with-biometrics/flows/ciba": {
-    "etag": "W/\"a579e0bc761f9fe1314cef42925929a8\""
+    "etag": "W/\"c9152e8fd1be8579808d45a9d2451d0c\""
   },
   "https://developer.konghq.com/plugins/openid-connect/": {
-    "etag": "W/\"54f9b76946704a7676d957264a13ab49-ssl\""
+    "etag": "W/\"418a6a146e79a96eb4a9e46b9a79541b-ssl\""
   },
   "https://developer.okta.com/docs/api/openapi/okta-management/management/tags/ssftransmitter": {},
   "https://developer.okta.com/docs/concepts/xaa/": {
-    "etag": "\"be817615f6742c054936fc8e0050f927\"",
-    "lastModified": "Thu, 19 Nov 2026 17:16:35 GMT"
+    "etag": "\"ecd117ded78138b00962b7c3139906d4\"",
+    "lastModified": "Tue, 01 Dec 2026 17:04:25 GMT"
   },
   "https://developer.okta.com/docs/guides/dpop/oktaresourceserver/main/": {
-    "etag": "\"72d58cb1cb8327ad686b5e546ca1f5ad\"",
-    "lastModified": "Thu, 19 Nov 2026 17:16:39 GMT"
+    "etag": "\"b64df51de6a75912b46b5d4fa638f80d\"",
+    "lastModified": "Tue, 01 Dec 2026 17:04:28 GMT"
   },
   "https://developer.okta.com/docs/guides/implement-oauth-for-okta-serviceapp/main/": {
-    "etag": "\"a5ad13f43477d859d8a82210e72ded9d\"",
-    "lastModified": "Thu, 19 Nov 2026 17:16:40 GMT"
+    "etag": "\"f273a32e8f8e39e167eec4f1d64723be\"",
+    "lastModified": "Tue, 01 Dec 2026 17:04:29 GMT"
   },
   "https://developer.okta.com/docs/guides/set-up-token-exchange/main/": {
-    "etag": "\"2375b8aad94d50c8d8eb95d2102af62f\"",
-    "lastModified": "Thu, 19 Nov 2026 17:16:44 GMT"
+    "etag": "\"25e1e04528e0150edda773f09b4ab394\"",
+    "lastModified": "Tue, 01 Dec 2026 17:04:34 GMT"
   },
   "https://developer.okta.com/docs/release-notes/2023/": {
-    "etag": "\"4cff863b079d376c99a56307efeb136d\"",
-    "lastModified": "Thu, 19 Nov 2026 17:16:47 GMT"
+    "etag": "\"fe888113e0dc25d1dd03275a2d8d8156\"",
+    "lastModified": "Tue, 01 Dec 2026 17:04:37 GMT"
   },
   "https://developer.okta.com/docs/release-notes/2024/": {
-    "etag": "\"15ccd7f4c49ed5c8a0bb1dfe8eda6df8\"",
-    "lastModified": "Thu, 19 Nov 2026 17:16:47 GMT"
+    "etag": "\"f970df8c79f8aa716cbdd2634380f8e3\"",
+    "lastModified": "Tue, 01 Dec 2026 17:04:37 GMT"
   },
   "https://developer.squareup.com/blog/providing-mtls-identities-to-lambdas/": {
     "lastModified": "Wed, 28 May 2025 18:55:50 GMT"
   },
   "https://developer.vippsmobilepay.com/docs/APIs/login-api/api-guide/merchant-initiated-login-integration": {
-    "etag": "W/\"0x8DF4647C2211C5A\"",
-    "lastModified": "Thu, 19 Nov 2026 14:16:52 GMT"
+    "etag": "W/\"0x8DF4FBDFD2F891C\"",
+    "lastModified": "Tue, 01 Dec 2026 15:15:52 GMT"
   },
   "https://developercielo.github.io/manual/apipix": {
-    "etag": "W/\"6ae9f27c-17d5e\"",
-    "lastModified": "Tue, 03 Nov 2026 14:41:00 GMT"
+    "etag": "W/\"6b0edfe0-17d5e\"",
+    "lastModified": "Tue, 01 Dec 2026 14:55:28 GMT"
   },
-  "https://developers.authlete.com/configuration-reference/tokens-and-claims/issuing-mutual-tls-certificate-bound-access-tokens": {
-    "lastModified": "Thu, 19 Nov 2026 15:28:14 GMT"
-  },
-  "https://developers.authlete.com/protocols-and-flows/advanced-flows/oauth-2-0-step-up-authentication-challenge-protocol-rfc-9470": {
-    "lastModified": "Thu, 19 Nov 2026 15:28:14 GMT"
-  },
+  "https://developers.authlete.com/configuration-reference/tokens-and-claims/issuing-mutual-tls-certificate-bound-access-tokens": {},
+  "https://developers.authlete.com/protocols-and-flows/advanced-flows/oauth-2-0-step-up-authentication-challenge-protocol-rfc-9470": {},
   "https://developers.cloudflare.com/bots/reference/bot-verification/web-bot-auth/": {},
   "https://developers.cloudflare.com/changelog/post/2026-07-13-mcp-client-elicitation/": {},
   "https://developers.cloudflare.com/sandbox/network/call-an-authenticated-api/": {},
-  "https://developers.etsy.com/documentation/essentials/authentication": {
-    "lastModified": "Thu, 29 Oct 2026 15:53:21 GMT"
-  },
+  "https://developers.etsy.com/documentation/essentials/authentication": {},
   "https://developers.google.com/crawling/docs/crawlers-fetchers/web-bot-auth": {},
   "https://developers.google.com/workspace/shared-signals/api/ssf-api": {},
   "https://developers.googleblog.com/announcing-dpop-support-for-google-oauth-securing-refresh-tokens/": {},
   "https://developers.notion.com/guides/mcp/enterprise-managed-authorization": {},
   "https://developers.zoom.us/docs/integrations/crossapp-access/": {
-    "etag": "\"fx15euiechbuhi\""
+    "etag": "\"dk87vbxtpkbuip\""
   },
   "https://doc.biscuitsec.org/usage/nodejs": {
     "etag": "W/\"4e836aae9fb7fc02f18463580b4d3831-ssl\""
   },
   "https://doc.traefik.io/traefik-hub/api-gateway/reference/routing/http/middlewares/ref-authzen": {
-    "lastModified": "Thu, 19 Nov 2026 16:37:10 GMT"
+    "lastModified": "Tue, 01 Dec 2026 14:17:45 GMT"
   },
   "https://doc.traefik.io/traefik-hub/api-gateway/release-notes": {
-    "lastModified": "Thu, 19 Nov 2026 16:37:10 GMT"
+    "lastModified": "Tue, 01 Dec 2026 14:17:45 GMT"
   },
   "https://doc.traefik.io/traefik-hub/mcp-gateway/guides/authzen-mcp": {
-    "lastModified": "Thu, 19 Nov 2026 16:37:09 GMT"
+    "lastModified": "Tue, 01 Dec 2026 14:18:00 GMT"
   },
   "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html": {
-    "etag": "\"+3FLjwyOuO82S1SKghjMg2KAA/g=-gzip\"",
-    "lastModified": "Thu, 19 Nov 2026 17:57:13 GMT"
+    "etag": "\"PLm9hiXC94hfwYfdkbDIL7TokgM=-gzip\"",
+    "lastModified": "Tue, 01 Dec 2026 16:38:52 GMT"
   },
   "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc.html": {
     "etag": "\"PxRTcOkwMwNugaL9Fj5JDvRdjv0=-gzip\"",
     "lastModified": "Thu, 19 Nov 2026 17:57:14 GMT"
   },
   "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_outbound.html": {
-    "etag": "\"6IH5jXDoUofmnonO3kBjSXAITM0=-gzip\"",
-    "lastModified": "Wed, 11 Nov 2026 23:44:16 GMT"
+    "etag": "\"FFYVS7+8H3eLSXNafkLe4MCkeMk=-gzip\"",
+    "lastModified": "Tue, 01 Dec 2026 16:39:10 GMT"
   },
   "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_outbound_getting_started.html": {
-    "etag": "\"uMcCHj5yCkwLB5GHfHvJiZcnhyQ=-gzip\"",
-    "lastModified": "Thu, 19 Nov 2026 10:33:08 GMT"
+    "etag": "\"NeClXLwqxECyIeKjlm5laAjUGx0=-gzip\"",
+    "lastModified": "Tue, 01 Dec 2026 16:39:10 GMT"
   },
   "https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html": {
-    "etag": "\"y195oeU5deK+95IYs4s1YDK0Ops=-gzip\"",
-    "lastModified": "Thu, 19 Nov 2026 10:33:45 GMT"
+    "etag": "\"50uiitAxDHb/0cqdL4VxaFoKqLI=-gzip\"",
+    "lastModified": "Tue, 01 Dec 2026 16:41:00 GMT"
   },
   "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-web-bot-auth.html": {
     "etag": "\"lE/xGxw6/0FZm3axRrqa4RetANE=-gzip\""
@@ -315,7 +308,8 @@
     "lastModified": "Fri, 13 Nov 2026 05:01:08 GMT"
   },
   "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-a2a-protocol-contract.html": {
-    "etag": "\"MtQzbZu6x/bC23MQMxANoS2BGug=-gzip\""
+    "etag": "\"bfWqpO8vdqoZn4dACwVQ1v1CmiY=-gzip\"",
+    "lastModified": "Tue, 01 Dec 2026 16:38:54 GMT"
   },
   "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-a2a.html": {
     "etag": "\"qM5b5AtFO63LvtI4SMyHGvpOkDA=-gzip\""
@@ -333,10 +327,10 @@
     "lastModified": "Thu, 19 Nov 2026 10:34:33 GMT"
   },
   "https://docs.cerbos.dev/cerbos/latest/api/index.html": {
-    "etag": "W/\"4a6bae8df7f80a45608a62589b2baa5b-ssl\""
+    "etag": "W/\"b66e3e694e4446aed5bc4b813c1e3768-ssl\""
   },
   "https://docs.cerbos.dev/cerbos/latest/releases/v0.48.0": {
-    "etag": "W/\"0a7c76c911b9f96f2484a837646d103f-ssl\""
+    "etag": "W/\"671e8665b0b9bdfe4680eb84b9bede5f-ssl\""
   },
   "https://docs.cloud.google.com/docs/authentication": {},
   "https://docs.cloud.google.com/docs/authentication/application-default-credentials": {},
@@ -346,17 +340,18 @@
   "https://docs.cloud.google.com/iam/docs/workload-identity-federation": {},
   "https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-x509-certificates": {},
   "https://docs.digdir.no/docs/idporten/oidc/oidc_func_dpop": {
-    "etag": "W/\"6afdc6d8-946c\"",
-    "lastModified": "Wed, 18 Nov 2026 15:40:08 GMT"
+    "etag": "W/\"6b0ec40d-946c\"",
+    "lastModified": "Tue, 01 Dec 2026 12:56:45 GMT"
   },
   "https://docs.docker.com/ai/sandboxes/configuration/credentials/": {
-    "etag": "W/\"ccccb4136384250045323e2efcc4e00f\""
+    "etag": "W/\"9d8a65b40a7fc1cd747768491ee16778\""
   },
   "https://docs.docker.com/engine/release-notes/27/": {
-    "etag": "W/\"4f32873124c14aa8955f9b45834edfe6\""
+    "etag": "W/\"8d61d2c083f1447422041312a8466e73\"",
+    "lastModified": "Tue, 01 Dec 2026 16:21:14 GMT"
   },
   "https://docs.docker.com/reference/cli/docker/login/": {
-    "etag": "W/\"0e2fd0c3eddc611c98d20cb5f526032a\""
+    "etag": "W/\"d552e8ee4628438192fb90d1c6c7e1f1\""
   },
   "https://docs.duendesoftware.com/identityserver/apis/aspnetcore/confirmation/": {},
   "https://docs.duendesoftware.com/identityserver/overview/specs/": {},
@@ -367,41 +362,42 @@
   "https://docs.github.com/en/actions/concepts/security/openid-connect": {},
   "https://docs.github.com/en/actions/reference/security/oidc": {},
   "https://docs.jans.io/stable/janssen-server/auth-server/tokens/oauth-tx-tokens/": {
-    "etag": "W/\"6aff0e96-131bd\"",
-    "lastModified": "Thu, 19 Nov 2026 14:58:30 GMT"
+    "etag": "W/\"6b0ec79e-131e4\"",
+    "lastModified": "Tue, 01 Dec 2026 13:11:58 GMT"
   },
   "https://docs.keycard.ai/sdk/agent-to-agent/": {
-    "etag": "W/\"45510898f8adb951d71c23d45c158df3\"",
-    "lastModified": "Fri, 13 Nov 2026 21:37:19 GMT"
+    "etag": "W/\"ccdd995894cc647410585f47394101e1\"",
+    "lastModified": "Tue, 01 Dec 2026 18:07:42 GMT"
   },
   "https://docs.npmjs.com/trusted-publishers": {
-    "etag": "W/\"6afe5e50-976dd\"",
-    "lastModified": "Thu, 19 Nov 2026 02:26:24 GMT"
+    "etag": "W/\"6b045f0b-976dd\"",
+    "lastModified": "Mon, 23 Nov 2026 15:43:07 GMT"
   },
   "https://docs.omnissa.com/AccessABM/ConfigureAccessABMintegration/": {},
   "https://docs.pingidentity.com/pingauthorize/11.1/pingauthorize_policy_administration_guide/paz_step_up_auth.html": {
-    "etag": "\"1c3b5aa19a23ca6243c4d9165a4f21be\"",
-    "lastModified": "Thu, 05 Nov 2026 20:33:21 GMT"
+    "etag": "\"d7f8486d8d06ded0c14bb7bdf6ff8c2f\"",
+    "lastModified": "Mon, 23 Nov 2026 16:59:42 GMT"
   },
   "https://docs.pingidentity.com/pingfederate/13.1/release_notes/pf_release_notes_131.html": {
-    "etag": "\"a015cb45fa883462480f68399895b6c5\"",
-    "lastModified": "Tue, 10 Nov 2026 22:32:17 GMT"
+    "etag": "\"c0988445819df2aea878b940a1bdfe0f\"",
+    "lastModified": "Fri, 20 Nov 2026 17:15:33 GMT"
   },
   "https://docs.pingidentity.com/pingone/authentication/p1_stepup_authentication_for_apis.html": {
-    "etag": "\"f6a76f06c3dfca559be81541054b244c\"",
-    "lastModified": "Thu, 19 Nov 2026 15:36:11 GMT"
+    "etag": "\"63530188dcfc1869af4de8a7037ba5f6\"",
+    "lastModified": "Tue, 01 Dec 2026 17:41:10 GMT"
   },
   "https://docs.pypi.org/trusted-publishers/": {
-    "etag": "\"fd041917eaeff1e79522ceb44d92dfcc\"",
-    "lastModified": "Thu, 19 Nov 2026 16:55:25 GMT"
+    "etag": "\"678bf23f431e0f624686da3bcaa591c3\"",
+    "lastModified": "Wed, 25 Nov 2026 18:57:21 GMT"
   },
   "https://docs.rs/crate/biscuit-auth/6.0.0": {},
   "https://docs.slack.dev/authentication/enterprise-managed-authorization": {},
   "https://docs.snowflake.com/en/user-guide/oauth-token-exchange": {
-    "etag": "\"1phv7gfr6849ue\""
+    "etag": "\"1u9j2uecxw49vd\""
   },
   "https://docs.solo.io/istio/1.30.x/ambient/security/wimse/": {
-    "etag": "\"54c9483b11ce35418d7df77fb5d7312fd26036b811a194a6e1e163dd82a27ed7\""
+    "etag": "\"c8c0074e392954775daf18a4f2e6982846e655c5cd71c700b490f6a13bf29893\"",
+    "lastModified": "Tue, 01 Dec 2026 16:17:09 GMT"
   },
   "https://docs.spaceandtime.io/docs/biscuit-authorization": {},
   "https://docs.spring.io/spring-authorization-server/reference/overview.html": {
@@ -411,39 +407,39 @@
     "lastModified": "Tue, 09 Jun 2026 17:20:11 GMT"
   },
   "https://docs.spring.io/spring-security/reference/api/java/org/springframework/security/oauth2/server/resource/authentication/DPoPAuthenticationProvider.html": {
-    "lastModified": "Wed, 18 Nov 2026 18:00:32 GMT"
+    "lastModified": "Fri, 20 Nov 2026 17:58:28 GMT"
   },
   "https://docs.spring.io/spring-security/reference/servlet/oauth2/authorization-server/protocol-endpoints.html": {
-    "lastModified": "Wed, 18 Nov 2026 18:00:29 GMT"
+    "lastModified": "Fri, 20 Nov 2026 17:58:26 GMT"
   },
   "https://docs.spring.io/spring-security/reference/servlet/oauth2/client/authorization-grants.html": {
-    "lastModified": "Wed, 18 Nov 2026 18:00:29 GMT"
+    "lastModified": "Fri, 20 Nov 2026 17:58:26 GMT"
   },
   "https://docs.spring.io/spring-security/reference/servlet/oauth2/client/client-authentication.html": {
-    "lastModified": "Wed, 18 Nov 2026 18:00:29 GMT"
+    "lastModified": "Fri, 20 Nov 2026 17:58:26 GMT"
   },
   "https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/dpop-tokens.html": {
-    "lastModified": "Wed, 18 Nov 2026 18:00:29 GMT"
+    "lastModified": "Fri, 20 Nov 2026 17:58:26 GMT"
   },
   "https://docs.sprites.dev/concepts/connectors/": {},
   "https://docs.stacklok.com/toolhive/concepts/backend-auth": {
-    "etag": "W/\"756b715395739f96c2bcf9d0243db673\"",
-    "lastModified": "Thu, 19 Nov 2026 09:10:17 GMT"
+    "etag": "W/\"787b476f8972660d0ba514c0650178dc\"",
+    "lastModified": "Tue, 01 Dec 2026 04:32:06 GMT"
   },
   "https://docs.stacklok.com/toolhive/concepts/embedded-auth-server": {
-    "etag": "W/\"44d63d9c6a6b84ad44a09f31bc6eec2e\"",
-    "lastModified": "Thu, 19 Nov 2026 11:34:56 GMT"
+    "etag": "W/\"1cd45c8053b3547d6407e560b444ae7c\"",
+    "lastModified": "Tue, 01 Dec 2026 04:32:17 GMT"
   },
   "https://docs.stripe.com/mcp": {},
   "https://documentation.gravitee.io/apim/secure-and-expose-apis/plans/jwt": {
-    "etag": "W/\"al0exkfy5jg8rb\""
+    "etag": "W/\"sfwq7nt0xyggpt\""
   },
   "https://documentation.gravitee.io/authorization-management/evaluate/ask-for-a-decision.md": {},
   "https://documentation.gravitee.io/authorization-management/evaluate/ask-for-a-decision/authzen-endpoint.md": {},
   "https://documentation.gravitee.io/platform-management/4.13/gamma-release-notes.md": {},
   "https://documentation.sailpoint.com/saas/help/shared_signals/index.html": {
-    "etag": "W/\"8a0c0b21b001c338978cd0a5e328efd7\"",
-    "lastModified": "Thu, 12 Nov 2026 18:15:50 GMT"
+    "etag": "W/\"1e3ed7be0a5b48bab17266cf233ecce8\"",
+    "lastModified": "Tue, 01 Dec 2026 17:15:42 GMT"
   },
   "https://duendesoftware.com/blog/20260202-dpop-security-for-dotnet-apis-with-jwtbearer-extensions-v1": {},
   "https://easyssf.org/": {
@@ -464,8 +460,8 @@
   "https://fhir.epic.com/Documentation?docId=epic_as_client_oauth": {},
   "https://fhir.epic.com/Documentation?docId=oauth2&section=BackendOAuth2Guide": {},
   "https://fly.io/blog/tokenized-tokens/": {
-    "etag": "\"6afe6189-239c3\"",
-    "lastModified": "Thu, 19 Nov 2026 02:40:09 GMT"
+    "etag": "\"6b09eff2-239c3\"",
+    "lastModified": "Fri, 27 Nov 2026 21:02:42 GMT"
   },
   "https://fly.io/connectors": {},
   "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/": {},
@@ -539,13 +535,13 @@
   "https://github.com/visa/trusted-agent-protocol": {},
   "https://github.com/x402-foundation/x402": {},
   "https://google.github.io/agentmesh/": {
-    "etag": "W/\"6afc7a26-57c6\"",
-    "lastModified": "Tue, 17 Nov 2026 16:00:38 GMT"
+    "etag": "W/\"6b0f236a-7916\""
   },
-  "https://goteleport.com/docs/machine-workload-identity/workload-identity/introduction/": {},
+  "https://goteleport.com/docs/machine-workload-identity/workload-identity/introduction/": {
+    "lastModified": "Tue, 01 Dec 2026 17:43:11 GMT"
+  },
   "https://help.okta.com/oie/en-us/content/topics/releasenotes/versions/release-prod-2026-09-0.htm": {
-    "etag": "W/\"c708d49f87399d3fcc0f9f115d0acf00\"",
-    "lastModified": "Thu, 19 Nov 2026 15:26:06 GMT"
+    "etag": "W/\"454c9547cc1b8ba4826c4845dc862366\""
   },
   "https://help.openai.com/en/articles/11845367-chatgpt-works-cloud-browser-allowlisting": {},
   "https://infisical.com/docs/documentation/platform/agent-vault/how-it-works": {},
@@ -555,28 +551,28 @@
     "lastModified": "Fri, 21 Aug 2026 19:33:07 GMT"
   },
   "https://istio.io/latest/docs/ops/integrations/spire/": {
-    "etag": "W/\"6531ad65e25572879c73f350bed726a5-ssl\""
+    "etag": "W/\"08485a9c5d7701e59c7131cde5fa4d7d-ssl\""
   },
   "https://kubernetes.io/docs/reference/access-authn-authz/authentication/": {
-    "etag": "W/\"e997b66c3f21b24854017375c07c1f60-ssl\""
+    "etag": "W/\"5683825a98200b03aaf50ee623a54ad5-ssl\""
   },
   "https://kubernetes.io/docs/reference/access-authn-authz/certificate-signing-requests/": {
-    "etag": "W/\"82dd57d365b1c3e1de1b84a8a6139ad6-ssl\""
+    "etag": "W/\"ad2f539aa8a7c8b9d79c64877db3cb2b-ssl\""
   },
   "https://kubernetes.io/docs/reference/access-authn-authz/service-accounts-admin/": {
-    "etag": "W/\"c779020dfaa60daf16356393f4fa6a3c-ssl\""
+    "etag": "W/\"060a8a12c19a248f65e0d83be7823467-ssl\""
   },
   "https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates-removed/": {
-    "etag": "W/\"38ae15f69a6af1cbffd2e296d4ee4441-ssl\""
+    "etag": "W/\"b07a5868b689198175504d277442783b-ssl\""
   },
   "https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/": {
-    "etag": "W/\"421fe5eb4d571fa52563ab4aa51267cd-ssl\""
+    "etag": "W/\"b642c0928d936cf5bd974edd2bc8087f-ssl\""
   },
   "https://learn.chatgpt.com/docs/environments/cloud-environments": {
-    "etag": "W/\"b0659523421359a08d0c7ce5ade25052\""
+    "etag": "W/\"5cb2cd8b2eb28063582510e3df402d9f\""
   },
   "https://learn.chatgpt.com/docs/extend/mcp": {
-    "etag": "W/\"c32cd66f4ce0270de72253ecccbd0bab\""
+    "etag": "W/\"2e5c791d7093e1b81aefebf60ea19d24\""
   },
   "https://learn.microsoft.com/en-us/entra/architecture/authorize-applications-resources-workloads": {
     "etag": "\"MCPa6pHZxqROAhlMmNVQGkykLdA=\"",
@@ -603,8 +599,8 @@
     "lastModified": "Mon, 24 Aug 2026 12:32:46 GMT"
   },
   "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview": {
-    "etag": "\"d3S1NMIwz3nHHa1MXXfdmbwp54k=\"",
-    "lastModified": "Mon, 24 Aug 2026 12:32:49 GMT"
+    "etag": "\"Djr38t/44ynUYAy2Ci0gQGR8a24=\"",
+    "lastModified": "Tue, 01 Dec 2026 08:32:18 GMT"
   },
   "https://learn.microsoft.com/en-us/entra/msal/dotnet/acquiring-tokens/desktop-mobile/device-code-flow": {
     "etag": "\"XTwRB6FydGB8jgAxXPsKGIoRDb8=\"",
@@ -636,8 +632,8 @@
   },
   "https://linear.app/docs/mcp": {},
   "https://listenlabs.ai/blog/we-lied-to-our-claude-code-agent": {
-    "etag": "\"404b196b05cdd94d3f60b4068c7c7de3\"",
-    "lastModified": "Thu, 19 Nov 2026 15:26:09 GMT"
+    "etag": "\"bf226781b704c5830b85788a26292a51\"",
+    "lastModified": "Mon, 30 Nov 2026 22:10:24 GMT"
   },
   "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization": {},
   "https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr": {},
@@ -645,16 +641,16 @@
   "https://modelcontextprotocol.io/specification/2026-07-28/deprecated": {},
   "https://openfga.dev/docs/interacting/authzen": {},
   "https://openid.github.io/authzen/authzen-access-request-approval-profile-1_0.html": {
-    "etag": "W/\"6af37b29-5be7f\"",
-    "lastModified": "Tue, 10 Nov 2026 20:14:33 GMT"
+    "etag": "W/\"6b0474e5-5be82\"",
+    "lastModified": "Mon, 23 Nov 2026 17:16:21 GMT"
   },
   "https://openid.github.io/authzen/authzen-coaz-framework-1_0": {
-    "etag": "W/\"6af37b29-1a0bf\"",
-    "lastModified": "Tue, 10 Nov 2026 20:14:33 GMT"
+    "etag": "W/\"6b0474e5-1a0c0\"",
+    "lastModified": "Mon, 23 Nov 2026 17:16:21 GMT"
   },
   "https://openid.github.io/authzen/authzen-coaz-mcp-binding-1_0": {
-    "etag": "W/\"6af37b29-204c6\"",
-    "lastModified": "Tue, 10 Nov 2026 20:14:33 GMT"
+    "etag": "W/\"6b0474e5-204c7\"",
+    "lastModified": "Mon, 23 Nov 2026 17:16:21 GMT"
   },
   "https://openid.github.io/authzen/authzen-obligations-core-1_0.html": {
     "etag": "W/\"6b0474e5-2621a\"",
@@ -710,13 +706,13 @@
   "https://openid.net/wg/authzen/specifications/": {},
   "https://openid.net/wp-content/uploads/2025/10/Identity-Management-for-Agentic-AI.pdf": {},
   "https://openpayments.dev/identity/grants/": {
-    "etag": "W/\"b70a339ea01bf79c8552f98879a14ec1-ssl\""
+    "etag": "W/\"56d2ddbf851925726aa4120604d8915c-ssl\""
   },
   "https://openpayments.dev/sdk/before-you-begin/": {
-    "etag": "W/\"2f7044db6c64600350101372d7a3f670-ssl\""
+    "etag": "W/\"e1fb3cdcad77ccf4ae4dbb64f66d5b79-ssl\""
   },
   "https://openpayments.dev/sdk/grant-continue/": {
-    "etag": "W/\"11e9720ad7c50c38a3b391e3d42a84a0-ssl\""
+    "etag": "W/\"3731bce144ca039fdfd91de505741371-ssl\""
   },
   "https://owasp.org/projects/mcp-top-10": {},
   "https://owasp.org/projects/non-human-identities-top-10": {},
@@ -727,18 +723,18 @@
   "https://pkg.go.dev/golang.org/x/oauth2": {},
   "https://platform.claude.com/docs/en/managed-agents/vaults": {},
   "https://posthog.com/docs/model-context-protocol/claude-managed-authorization": {
-    "etag": "W/\"0ddb314522372f10a7c342829fcf2e4b\""
+    "etag": "W/\"caac7861275f1dd6446abd988ba637b7\""
   },
   "https://posthog.com/docs/settings/authentication/id-jag": {
-    "etag": "W/\"5cebebaae1eaa5db27d94b60b311df6b\""
+    "etag": "W/\"6642e0145d896f918f911dfaa21708e4\""
   },
   "https://projects.eclipse.org/projects/technology.biscuit": {
-    "etag": "\"1795036948-gzip\"",
-    "lastModified": "Wed, 18 Nov 2026 21:22:28 GMT"
+    "etag": "\"1796148479-gzip\"",
+    "lastModified": "Tue, 01 Dec 2026 18:07:59 GMT"
   },
   "https://protobuf.dev/programming-guides/encoding/": {
-    "etag": "W/\"6afe8fac-18682\"",
-    "lastModified": "Thu, 19 Nov 2026 05:57:00 GMT"
+    "etag": "W/\"6aff82f8-18682\"",
+    "lastModified": "Thu, 19 Nov 2026 23:15:04 GMT"
   },
   "https://py.sdk.modelcontextprotocol.io/client/identity-assertion/": {
     "etag": "W/\"6aec5f12-18b26\"",
@@ -761,13 +757,13 @@
     "lastModified": "Thu, 05 Nov 2026 10:48:50 GMT"
   },
   "https://rafiki.dev/integration/deployment/services/auth-service/": {
-    "etag": "W/\"de94df4372233788ab481231b7f235fe-ssl\""
+    "etag": "W/\"17a0fb9d43dfa2a26c1954fd69e35c45-ssl\""
   },
   "https://rafiki.dev/overview/concepts/open-payments/": {
-    "etag": "W/\"d44fb863c5371e9577d74f30a30f887e-ssl\""
+    "etag": "W/\"b607f31c0d33b083ef9a5b727c2c34b8-ssl\""
   },
   "https://raw.githubusercontent.com/SUNET/sunet-auth-server/main/README.md": {
-    "etag": "W/\"0b843b859b773e7296a2b500d1c7e00ecf838bd5a118b9a55d34c17565957ded\""
+    "etag": "W/\"b7ba7b67837ef36aa1b9564552f0ad57b49b06a6483733055b4d38894be406ce\""
   },
   "https://raw.githubusercontent.com/aauth-dev/packages-js/9002b289db6fe9614831fe734d142c119139463b/resource/src/verify-token.ts": {
     "etag": "W/\"7833a730da26bd20c7197153da3fb99425586f3808146e691d1be38dec546462\""
@@ -779,7 +775,7 @@
     "etag": "W/\"1a37c6ef06862b70ecd8ac8d141112e0f6ebffd6d2d4c25e50b7c85005fad3da\""
   },
   "https://raw.githubusercontent.com/google/agentmesh/main/go.mod": {
-    "etag": "W/\"1d2c037ff5bf38bb0ebcad273dda4a78af5edec7c153f7808fc213042148b8c2\""
+    "etag": "W/\"80b63e27fea24460730b1550b638d2261d8b7fd1637e363489260dfee51d64c8\""
   },
   "https://raw.githubusercontent.com/mozilla/ecosystem-platform/master/docs/relying-parties/how-tos/step-up-authentication.md": {
     "etag": "W/\"610ba579677e12b56af9e47d98dcedf889620375b6d80f647f98e7430ad8575a\""
@@ -788,19 +784,19 @@
     "etag": "W/\"efd3a3fdcd67bc375024fbc244583bc4008799426cc6344050f206fd05b9964d\""
   },
   "https://spiffe.io/docs/latest/spiffe-about/overview/": {
-    "etag": "W/\"6aa621076bcbaaf831b39bd45332b26e-ssl\""
+    "etag": "W/\"3d534c7c439a7008439e7278db38a36c-ssl\""
   },
   "https://spiffe.io/docs/latest/spiffe-specs/spiffe_broker_api/": {
-    "etag": "W/\"3feaf01d53e603141fc91c48c08a9ede-ssl\""
+    "etag": "W/\"77dc5761ac61636f3d5b9bdcb2352045-ssl\""
   },
   "https://spiffe.io/docs/latest/spiffe-specs/spiffe_filesystem_delivery/": {
-    "etag": "W/\"aaaf33f61a05ce0fd5d1742e6e5aee98-ssl\""
+    "etag": "W/\"e0a70d8d7e237e643756cab207a6ff6d-ssl\""
   },
   "https://spiffe.io/docs/latest/spiffe-specs/spiffe_workload_api/": {
-    "etag": "W/\"f9709af74e6468660c1033df4a1fde8f-ssl\""
+    "etag": "W/\"79088ad5ca21f85da1414c49a397ba4a-ssl\""
   },
   "https://spiffe.io/docs/latest/spire-about/spire-concepts/": {
-    "etag": "W/\"3032cce3cac83ac91df391c8151674a6-ssl\""
+    "etag": "W/\"5fb054d6de88dc184c66f00ef63ea0c7-ssl\""
   },
   "https://spring.io/blog/2024/03/19/token-exchange-support-in-spring-security-6-3-0-m3": {},
   "https://spring.io/blog/2024/05/22/spring-authorization-server-1-3-goes-ga": {},
@@ -831,85 +827,86 @@
   "https://utviklerportal.nhn.no/informasjonstjenester/helseid/bruksmoenstre-og-eksempelkode/bruk-av-helseid/docs/teknisk-referanse/endepunkt/token-endepunktet_enmd": {},
   "https://utviklerportal.nhn.no/informasjonstjenester/helseid/planlagde-endringar/vegkart/docs/planlagde_endringar_enmd": {},
   "https://vercel.com/changelog/new-vercel-cli-login-flow": {
-    "etag": "W/\"15pqvcirtaoamd7\""
+    "etag": "W/\"yjcus45ud7aof4\""
   },
   "https://vercel.com/docs/sandbox/concepts/firewall": {
-    "etag": "W/\"v79ff7g30vpr3r\""
+    "etag": "W/\"jzzbg7jsxrq5z2\""
   },
   "https://verifiableintent.dev": {
     "lastModified": "Mon, 20 Apr 2026 19:06:54 GMT"
   },
-  "https://workos.com/changelog/token-exchange-for-workos-connect": {},
+  "https://workos.com/changelog/token-exchange-for-workos-connect": {
+    "lastModified": "Tue, 01 Dec 2026 18:08:02 GMT"
+  },
   "https://workos.com/docs/reference/workos-connect/token": {
-    "etag": "W/\"92206e47cde627bd5fa79495ebb55fda\""
+    "etag": "W/\"f061d46ee4f938fe954799410e2de267\"",
+    "lastModified": "Tue, 01 Dec 2026 17:26:11 GMT"
   },
   "https://www.atlassian.com/blog/development/enterprise-managed-authorization-rovo-mcp-xaa-id-jag": {},
   "https://www.canva.dev/docs/apps/rest-apis/authentication/": {
-    "etag": "W/\"febbdb49cc1a1685f075df9b86b4ee9a\"",
-    "lastModified": "Thu, 19 Nov 2026 07:47:18 GMT"
+    "lastModified": "Tue, 01 Dec 2026 06:43:18 GMT"
   },
   "https://www.dock.io/post/truvera-enables-ap2-mandate-issuance-start-building-for-agentic-commerce-today": {
-    "lastModified": "Thu, 19 Nov 2026 13:20:08 GMT"
+    "lastModified": "Mon, 30 Nov 2026 13:46:10 GMT"
   },
   "https://www.icabanken.se/open-banking/latest-news-open-banking/": {},
   "https://www.ietf.org/archive/id/draft-hardt-oauth-aauth-protocol-11.html": {
     "lastModified": "Fri, 25 Sep 2026 16:53:10 GMT"
   },
   "https://www.keycloak.org/2025/04/keycloak-2620-released": {
-    "etag": "W/\"6afeb66e-15c15\"",
-    "lastModified": "Thu, 19 Nov 2026 08:42:22 GMT"
+    "etag": "W/\"6b0e7765-15c41\"",
+    "lastModified": "Tue, 01 Dec 2026 07:29:41 GMT"
   },
   "https://www.keycloak.org/2025/09/keycloak-2640-released": {
-    "etag": "W/\"6afeb66e-16cad\"",
-    "lastModified": "Thu, 19 Nov 2026 08:42:22 GMT"
+    "etag": "W/\"6b0e7763-16cd9\"",
+    "lastModified": "Tue, 01 Dec 2026 07:29:39 GMT"
   },
   "https://www.keycloak.org/2026/04/keycloak-2660-released": {
-    "etag": "W/\"6afeb661-1800d\"",
-    "lastModified": "Thu, 19 Nov 2026 08:42:09 GMT"
+    "etag": "W/\"6b0e7766-18039\"",
+    "lastModified": "Tue, 01 Dec 2026 07:29:42 GMT"
   },
   "https://www.keycloak.org/2026/07/experimental-ssf-support": {
-    "etag": "W/\"6afeb65e-6722\"",
-    "lastModified": "Thu, 19 Nov 2026 08:42:06 GMT"
+    "etag": "W/\"6b0e7764-674e\"",
+    "lastModified": "Tue, 01 Dec 2026 07:29:40 GMT"
   },
   "https://www.keycloak.org/2026/07/keycloak-2670-released": {
-    "etag": "W/\"6afeb65f-18fd3\"",
-    "lastModified": "Thu, 19 Nov 2026 08:42:07 GMT"
+    "etag": "W/\"6b0e7766-18fff\"",
+    "lastModified": "Tue, 01 Dec 2026 07:29:42 GMT"
   },
   "https://www.keycloak.org/docs/latest/server_admin/": {
-    "etag": "W/\"6afeb66f-1faae9\"",
-    "lastModified": "Thu, 19 Nov 2026 08:42:23 GMT"
+    "etag": "W/\"6b0e7764-1faae9\"",
+    "lastModified": "Tue, 01 Dec 2026 07:29:40 GMT"
   },
   "https://www.keycloak.org/docs/latest/server_admin/index.html": {
-    "etag": "W/\"6afeb66f-1faae9\"",
-    "lastModified": "Thu, 19 Nov 2026 08:42:23 GMT"
+    "etag": "W/\"6b0e7764-1faae9\"",
+    "lastModified": "Tue, 01 Dec 2026 07:29:40 GMT"
   },
   "https://www.keycloak.org/securing-apps/identity-assertion-jwt-authorization-grant": {
-    "etag": "W/\"6afeb66a-662a\"",
-    "lastModified": "Thu, 19 Nov 2026 08:42:18 GMT"
+    "etag": "W/\"6b0e7763-6656\"",
+    "lastModified": "Tue, 01 Dec 2026 07:29:39 GMT"
   },
   "https://www.keycloak.org/securing-apps/mcp-authz-server": {
-    "etag": "W/\"6afeb670-eea9\"",
-    "lastModified": "Thu, 19 Nov 2026 08:42:24 GMT"
+    "etag": "W/\"6b0e7763-eed5\"",
+    "lastModified": "Tue, 01 Dec 2026 07:29:39 GMT"
   },
   "https://www.keycloak.org/securing-apps/oauth-identity-authorization-chaining-across-domains": {
-    "etag": "W/\"6afeb66e-73a8\"",
-    "lastModified": "Thu, 19 Nov 2026 08:42:22 GMT"
+    "etag": "W/\"6b0e7763-73d4\"",
+    "lastModified": "Tue, 01 Dec 2026 07:29:39 GMT"
   },
   "https://www.keycloak.org/securing-apps/specifications": {
-    "etag": "W/\"6afeb66e-915b\"",
-    "lastModified": "Thu, 19 Nov 2026 08:42:22 GMT"
+    "etag": "W/\"6b0e7763-9187\"",
+    "lastModified": "Tue, 01 Dec 2026 07:29:39 GMT"
   },
   "https://www.keycloak.org/securing-apps/token-exchange": {
-    "etag": "W/\"6afeb66a-21e4d\"",
-    "lastModified": "Thu, 19 Nov 2026 08:42:18 GMT"
+    "etag": "W/\"6b0e7763-21e79\"",
+    "lastModified": "Tue, 01 Dec 2026 07:29:39 GMT"
   },
   "https://www.nist.gov/super-intelligence/si-agent-standards-initiative": {},
   "https://www.postman.com/customer-stories/postman-passport/": {
-    "lastModified": "Wed, 18 Nov 2026 13:31:56 GMT"
+    "lastModified": "Tue, 01 Dec 2026 00:13:21 GMT"
   },
   "https://www.pulumi.com/blog/eliminating-ci-secrets-with-pulumi-esc/": {
-    "etag": "W/\"76b8f936dd9da6bd7f97ea364517e2ce\"",
-    "lastModified": "Thu, 19 Nov 2026 18:53:30 GMT"
+    "etag": "W/\"a5acfda1e985342378703e440d282106\""
   },
   "https://www.rfc-editor.org/rfc/rfc10017.json": {
     "etag": "\"9480003fab1f5427f54d6874f2ddcbce\""
@@ -1041,7 +1038,7 @@
     "etag": "\"a46da0074c30a9e371f877404b785e66\""
   },
   "https://www.spaceandtime.io/blog/biscuit-authorization": {
-    "lastModified": "Thu, 19 Nov 2026 12:30:32 GMT"
+    "lastModified": "Tue, 01 Dec 2026 18:08:05 GMT"
   },
   "https://www.uber.com/en-US/blog/our-journey-adopting-spiffe-spire/": {},
   "https://www.w3.org/TR/did-1.1/": {
@@ -1051,7 +1048,7 @@
     "lastModified": "Mon, 05 May 2025 13:24:09 GMT"
   },
   "https://www.w3.org/TR/vc-data-model-2.1/": {
-    "lastModified": "Thu, 22 Oct 2026 04:21:15 GMT"
+    "lastModified": "Sun, 29 Nov 2026 21:57:33 GMT"
   },
   "https://yoto.dev/authentication/device-code-migration/": {
     "etag": "W/\"8fba8c17dacc2f748b96c8ce540c0ee4-ssl\""
@@ -1060,9 +1057,9 @@
     "etag": "W/\"a8dff722ed27b26a3c603295466fe1f2-ssl\""
   },
   "https://zuplo.com/docs/policies/authzen-inbound": {
-    "etag": "W/\"eea289b53b7d0d446d911f4b6a44d6bc\""
+    "etag": "W/\"00025a01e8a143809836c1ff479b7859\""
   },
   "https://zuplo.com/docs/policies/web-bot-auth-inbound": {
-    "etag": "W/\"18ef431ebffddddea37f6bcd619e7007\""
+    "etag": "W/\"b4b09f422ff48174f0b3008525af0353\""
   }
 }
