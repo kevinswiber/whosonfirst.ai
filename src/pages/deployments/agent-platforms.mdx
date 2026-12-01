@@ -12,7 +12,7 @@ section:
 <div class="callout">
   <p class="callout-title">How to read this page</p>
   <p>
-    This is a survey compiled from vendor documentation and announcements, reviewed in November 2026. Nothing here was
+    This is a survey compiled from vendor documentation and announcements, reviewed in December 2026. Nothing here was
     tested, product names change, and features move between preview and general availability month to month. Use it
     to learn what to look for, then read the vendor’s current documentation.
   </p>
@@ -41,7 +41,7 @@ Most products deliver some of these well and the rest partially. The table is a 
 
 **AWS: Amazon Bedrock AgentCore Identity.** Each agent gets a workload identity in a directory. The agent presents a workload token to the identity service and receives outbound credentials from a token vault: OAuth access tokens, either user-delegated or client-credentials, or API keys. Inbound requests are validated against your identity provider's tokens or with IAM. In 2026 AWS added an on-behalf-of exchange that turns a user's token into a narrower one carrying both the user's and the agent's identity.
 
-**Microsoft: Entra Agent ID.** Agents become first-class directory objects, with an unusual structure. A **blueprint** holds the credentials. An **agent identity** created from it has none of its own; the blueprint's credential is used to get tokens for it. In delegated flows the token's subject is the human and the actor is the agent identity; in autonomous flows the agent identity is the subject. For systems that insist on a user account, an agent identity can have an optional **agent's user account**.
+**Microsoft: Entra Agent ID.** Agents become first-class directory objects, with an unusual structure. A **blueprint** holds the credentials. An **agent identity** created from it has none of its own; the blueprint's credential is used to get tokens for it. That is a blueprint for many agents. In preview, a blueprint can instead stand for one agent, which uses the blueprint's own client ID, and an agent running locally as a public client sends no client credential. In delegated flows the token's subject is the human and the actor is the agent identity; in autonomous flows the agent identity is the subject. For systems that insist on a user account, an agent identity can have an optional **agent's user account**.
 
 **Google Cloud: Agent Identity.** Each deployed agent gets a SPIFFE ID and an automatically rotated X.509 certificate, and is an IAM principal in its own right, not a service account. This is the closest of the three to the IETF position that agents are workloads.
 
@@ -51,7 +51,7 @@ All three converge on the same model: a workload identity for the agent, exchang
 
 **Okta.** Cross App Access is Okta's name for the [ID-JAG](/flows/cross-app-access/) pattern: the enterprise identity provider issues a grant that another application's authorization server exchanges for an access token, so administrators govern which agents connect to which apps. A separate offering covers registering, discovering and governing agents.
 
-**Auth0.** Auth0 for AI Agents bundles four pieces: user authentication; a token vault that holds users' third-party tokens and exchanges the agent's token for them on demand; asynchronous authorization through [CIBA](/flows/ciba/); and relationship-based authorization for filtering what retrieval returns to each user.
+**Auth0.** Auth0 for AI Agents, which its documentation now heads “AI Identity for B2B”, bundles four pieces: user authentication; a token vault that holds users' third-party tokens and exchanges the agent's token for them on demand; asynchronous authorization through [CIBA](/flows/ciba/); and relationship-based authorization for filtering what retrieval returns to each user.
 
 **Keycloak.** The open-source option, and a useful reality check on what is implementable today. In the 26.x line, standard token exchange and DPoP are supported. The JWT authorization grant and federated client authentication, including with Kubernetes ServiceAccount tokens, became supported in 26.6. Client ID Metadata Documents and ID-JAG are experimental, the latter only in the receiving role. Token-exchange delegation with the `act` [claim](/glossary/#claim) is in preview, with agents named as the use case.
 

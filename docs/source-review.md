@@ -85,7 +85,7 @@ Also report:
 
 ### Other drafts and versioned specifications
 
-Entries that are neither IETF documents nor finished: `coaz-framework`, `coaz-mcp`, `authzen-access-request`, `authzen-obligations`, `mcp-dpop`, `ap2`, `verifiable-intent`, `acp-commerce`, `visa-tap`. Check the linked `url` for a new version, a change of maintainer or standards body, and a change of stage. For `mcp-dpop`, whether SEP-1932 or ext-auth pull request 38 has merged, and whether the MCP TypeScript SDK's server package now checks proofs: the DPoP page's note says it does not.
+Entries that are neither IETF documents nor finished: `coaz-framework`, `coaz-mcp`, `authzen-access-request`, `authzen-obligations`, `mcp-dpop`, `ap2`, `verifiable-intent`, `acp-commerce`, `visa-tap`. Check the linked `url` for a new version, a change of maintainer or standards body, and a change of stage. For `mcp-dpop`, whether SEP-1932 has merged, whether the profile has left the experimental stage in ext-auth, where pull request 38 put it on 1 December 2026, and whether the MCP TypeScript SDK's server package now checks proofs: the DPoP page's note says it does not.
 
 And the specifications that publish dated or numbered revisions:
 
@@ -154,7 +154,11 @@ Statements about the future, or about a process that was unfinished at the last 
 | HTTP Signature-Key: the AAuth Working Group was to decide whether to adopt it, unless the HTTP working group does first                  | `standards.ts` (`signature-key`)                                                      |
 | AAuth (Hardt): draft implementations are exploratory; the explorer and SDK must be checked separately against the pinned protocol        | `flows/aauth.ts` (cautions and source review); `docs/reviews/aauth-2026-11-12.md`     |
 | Mission-bound and actor drafts: individual, not adopted                                                                                  | `standards.ts` (`mission-bound`, `actor-profile`, `txn-tokens-agents`, `scim-agents`) |
-| Workload Authorization Grant: individual, not adopted; presented to WIMSE at IETF 127, no adoption decision recorded                     | `standards.ts` (`wag`); `flows/workload-identity-federation.ts` (notes)               |
+| Workload Authorization Grant: individual, not adopted; a poll at IETF 127 supported a call for adoption, and none has been issued        | `standards.ts` (`wag`); `flows/workload-identity-federation.ts` (notes)               |
+| Actor profile: a poll at IETF 127 supported bringing it for adoption in OAuth, and no call has been issued                               | `standards.ts` (`actor-profile`)                                                      |
+| SD-JWT VC: approved by the IESG on December 1, 2026, in the RFC Editor queue; no RFC number yet                                          | `standards.ts` (`rfc9901`)                                                            |
+| AuthZEN obligations: split into a core and a standard types profile; the working group’s specifications page still links the old address | `standards.ts` (`authzen-obligations`)                                                |
+| MCP DPoP profile: an experimental extension in ext-auth; SEP-1932 has not merged, and it is in no released revision                      | `standards.ts` (`mcp-dpop`); `flows/dpop.ts` (notes)                                  |
 | RFC 9700: an update draft is in progress                                                                                                 | `standards.ts` (`rfc9700`)                                                            |
 | RFC 8693: no revision is in progress                                                                                                     | `standards.ts` (`rfc8693`)                                                            |
 | MCP: the next release is targeted for March 30, 2027                                                                                     | `standards.ts` (`mcp-authorization`)                                                  |
@@ -168,9 +172,8 @@ Statements about the future, or about a process that was unfinished at the last 
 | AP2: donated to the FIDO Alliance; no FIDO-published draft yet                                                                           | `standards.ts` (`ap2`, `verifiable-intent`)                                           |
 | An OWASP MCP Top 10 is in beta                                                                                                           | `standards.ts` (`owasp-agentic`)                                                      |
 | The NIST concept paper is a draft; NIST's site titles its agent initiative the SI Agent Standards Initiative                             | `standards.ts` (`nist-agent-identity`)                                                |
-| Google's agent identity for external workloads is in Preview                                                                             | `flows/workload-identity-federation.ts` (documented implementations)                  |
 | Microsoft Entra's flexible federated identity credentials are in preview                                                                 | `standards.ts` (`entra-wif`)                                                          |
-| agentproto and DAWN: neither is chartered to define a new authentication or authorization mechanism                                      | `pages/standards/index.astro` (`moved`)                                               |
+| agentproto and DAWN: neither is chartered to define a new authentication or authorization mechanism                                      | `history/2026-11.ts` (the two groups’ events)                                         |
 
 To catch statements this table has missed, search `src/` for: `reported`, `planned`, `targeted`, `not confirmed`, `in progress`, `yet`, `still`, `expected`, `headed`.
 

@@ -167,7 +167,7 @@ DPoP: eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7…`,
     },
     {
       title: "DPoP in MCP",
-      body: `[MCP’s authorization](/flows/mcp-authorization/) sends a bearer token with every request. A profile that adds DPoP to MCP as an optional extension, [SEP-1932](/standards/#mcp-dpop), is a draft, and in no released revision of MCP. It uses RFC 9449 unchanged. A client gets its tokens with a proof and retries when a server asks for a nonce, and an MCP server refuses a proof whose \`iat\` is more than five minutes from its own clock. The MCP TypeScript SDK’s client already sends proofs. Its server package lists no checking of them, so an MCP server that accepts DPoP tokens checks them itself, as step 6 does.`,
+      body: `[MCP’s authorization](/flows/mcp-authorization/) sends a bearer token with every request. A profile that adds DPoP to MCP as an optional extension, [SEP-1932](/standards/#mcp-dpop), is a draft, and in no released revision of MCP. Since 1 December 2026 MCP’s authorization extensions repository carries it as an experimental extension, which may change or be withdrawn without notice. It uses RFC 9449 unchanged. A client gets its tokens with a proof and retries when a server asks for a nonce, and an MCP server refuses a proof whose \`iat\` is more than five minutes from its own clock. The MCP TypeScript SDK’s client already sends proofs. Its server package lists no checking of them, so an MCP server that accepts DPoP tokens checks them itself, as step 6 does.`,
     },
   ],
 };

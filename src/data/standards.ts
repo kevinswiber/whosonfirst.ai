@@ -10,7 +10,7 @@ import type { Standard, StandardEntry } from "./types";
  * on where it is in its body's process. `standards`, at the end of this file,
  * puts the two together. An entry's `detail` holds only a note that lasts.
  *
- * Status and revision details were checked in November 2026 (see data/site.ts).
+ * Status and revision details were checked in December 2026 (see data/site.ts).
  * IETF revision numbers, dates and process states ("in last call", "with the
  * RFC Editor") were read from the IETF datatracker and the RFC Editor, and
  * other revisions from specification repositories. A state worded as
@@ -1355,8 +1355,10 @@ const entries: StandardEntry[] = [
   },
   // Read on 17 November 2026: the proposal's own text at the head of its pull
   // request, which says "Status: Draft" and "Created: 2025-12-05", and the pull
-  // requests themselves, both open. The authorization extensions repository's
-  // README on main lists stable extensions only, and no DPoP.
+  // requests themselves, both open. Read again on 1 December 2026: the
+  // authorization extensions repository merged its pull request 38 that day,
+  // and its README on main lists the profile under "Experimental". The
+  // proposal's own pull request has not merged.
   {
     id: "mcp-dpop",
     name: "MCP DPoP Profile",
@@ -1372,7 +1374,13 @@ const entries: StandardEntry[] = [
         name: "Mark DPoP as experimental extension (ext-auth pull request 38)",
         url: "https://github.com/modelcontextprotocol/ext-auth/pull/38",
         kind: "source",
-        note: "Open in November 2026. It would publish the profile as an experimental extension, the stage MCP keeps for prototypes.",
+        note: "Merged on December 1, 2026. It publishes the profile as an experimental extension, the stage MCP keeps for prototypes.",
+      },
+      {
+        name: "DPoP Profile for MCP, as an experimental extension",
+        url: "https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/experimental/dpop.mdx",
+        kind: "source",
+        note: "The profile’s text in the authorization extensions repository. Experimental extensions may change or be withdrawn at any time, without notice.",
       },
     ],
     topics: ["agent-protocol", "proof-of-possession"],
@@ -1562,17 +1570,23 @@ const entries: StandardEntry[] = [
   },
   {
     id: "authzen-obligations",
-    name: "AuthZEN Obligations Profile",
-    ref: "OpenID AuthZEN Profile for Obligations 1.0",
+    name: "AuthZEN Obligations Core",
+    ref: "OpenID AuthZEN Obligations Core 1.0",
     body: "OpenID Foundation",
     topics: ["authorization"],
     summary:
-      "Lets a decision point attach mandatory actions to a decision, which the enforcement point must perform to honor it. Defines step-up, notification and session-termination obligations, and how the two sides agree on the ones they support.",
+      "Lets a decision point attach mandatory actions to a decision, which the enforcement point must perform to honor it, and says how the two sides agree on the ones they support. A companion profile defines the step-up, notification and session-termination obligations.",
     agents:
       "A way for a policy decision to require more than yes or no, such as a step-up before an agent’s action goes ahead.",
-    url: "https://openid.github.io/authzen/authzen-obligations-profile-1_0.html",
+    url: "https://openid.github.io/authzen/authzen-obligations-core-1_0.html",
     related: [
       { kind: "builds-on", entry: "authzen" },
+      {
+        kind: "companion",
+        name: "AuthZEN Obligations Core: Standard Types Profile",
+        url: "https://openid.github.io/authzen/authzen-obligations-standard-types-profile-1_0.html",
+        note: "Draft 1, dated 6 October 2026. Defines the step-up, notification and session-termination obligations. Until 19 November 2026 these were in one document with the core, the Profile for Obligations.",
+      },
       {
         kind: "source",
         name: "AuthZEN working group specifications",
@@ -1676,7 +1690,7 @@ const entries: StandardEntry[] = [
         name: "SD-JWT-based Verifiable Digital Credentials (SD-JWT VC)",
         url: draft("draft-ietf-oauth-sd-jwt-vc"),
         kind: "companion",
-        note: "A draft, in IESG evaluation.",
+        note: "A draft, approved by the IESG on 1 December 2026 and in the RFC Editor queue. No RFC number yet.",
       },
     ],
     topics: ["credentials"],
@@ -1715,7 +1729,7 @@ const entries: StandardEntry[] = [
         name: "Verifiable Credentials Data Model 2.1",
         url: "https://www.w3.org/TR/vc-data-model-2.1/",
         kind: "version",
-        note: "W3C Working Draft, 22 October 2026.",
+        note: "W3C Working Draft, 29 November 2026.",
       },
       {
         name: "Decentralized Identifiers (DIDs) 1.1",

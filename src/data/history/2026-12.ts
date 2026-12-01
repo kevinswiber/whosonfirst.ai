@@ -4,6 +4,10 @@ import type { HistoryEvent } from "../../lib/history.ts";
  * Events recorded in December 2026, in the order the site reported them.
  */
 
+const history = (name: string) =>
+  `https://datatracker.ietf.org/doc/${name}/history/`;
+const archive = (name: string) => `https://www.ietf.org/archive/id/${name}.txt`;
+
 /** The OpenID Foundation's page for its AAuth Working Group, with the notice of its first meeting. */
 const AAUTH_WG = "https://openid.net/wg/aauth/";
 
@@ -39,5 +43,98 @@ export const events: HistoryEvent[] = [
     standing:
       "Individual draft. A call for adoption in the HTTP working group ended in September 2026 with no consensus to adopt it at this time. The OpenID Foundation’s AAuth Working Group was to decide at its first meeting, on November 30, 2026, whether to adopt it. The outcome has not been published.",
     source: AAUTH_WG,
+  },
+  /* ───────────── The source review of 1 December 2026 ───────────── */
+  {
+    entry: "wimse-httpsig",
+    kind: "version",
+    date: "2026-11-20",
+    recorded: "2026-12-01",
+    summary: "draft-ietf-wimse-http-signature-09.",
+    source: history("draft-ietf-wimse-http-signature"),
+    version: {
+      label: "-09",
+      name: "draft-ietf-wimse-http-signature-09",
+      url: archive("draft-ietf-wimse-http-signature-09"),
+    },
+    changes: [
+      "A request may carry a nonce the server generated, taken from Accept-Signature, when it meets the uniqueness and entropy requirements.",
+      "For CONNECT, @authority leaves out a default port, as RFC 9421 does.",
+      "The introduction names HTTP in its first sentence and says why signatures at the application layer help across TLS hops.",
+      "The example nonces are noted as illustrative and below the entropy floor.",
+      "Cross-references for validating a workload identity token and for deployment architecture point at the right sections of the workload credentials draft.",
+    ],
+    changesSource: archive("draft-ietf-wimse-http-signature-09"),
+  },
+  {
+    entry: "wimse-practices",
+    kind: "version",
+    date: "2026-11-23",
+    recorded: "2026-12-01",
+    summary: "draft-ietf-wimse-workload-identity-practices-09.",
+    source: history("draft-ietf-wimse-workload-identity-practices"),
+    version: {
+      label: "-09",
+      name: "draft-ietf-wimse-workload-identity-practices-09",
+      url: archive("draft-ietf-wimse-workload-identity-practices-09"),
+    },
+    changes: [
+      "Proof of possession may be attached by trusted infrastructure components.",
+      "Inconsistencies between a sidecar and a proxy were clarified.",
+    ],
+    changesSource: archive("draft-ietf-wimse-workload-identity-practices-09"),
+  },
+  {
+    entry: "actor-profile",
+    kind: "discussion",
+    date: "2026-11-19",
+    recorded: "2026-12-01",
+    summary:
+      "At IETF 127, a poll on whether there is support to bring draft-mcguinness-oauth-actor-profile for adoption in the OAuth working group had 30 for, 1 against and 9 with no opinion. No call for adoption has been issued. The draft was revised to -02 on November 26.",
+    standing:
+      "Individual drafts. Neither is adopted. A poll at IETF 127 supported bringing draft-mcguinness-oauth-actor-profile for adoption in the OAuth working group, and no call for adoption has been issued. That draft is at -02, of November 26, 2026, and draft-mw-oauth-actor-chain at -03.",
+    source: "https://datatracker.ietf.org/doc/polls-127-wimse-202611191400/",
+  },
+  {
+    entry: "authzen-obligations",
+    kind: "succession",
+    date: "2026-11-19",
+    recorded: "2026-12-01",
+    summary:
+      "The working group replaced the Profile for Obligations with two documents: Obligations Core, and a Standard Types Profile that defines the step-up, notification and session-termination obligations. The profile’s own address no longer answers.",
+    standing:
+      "Working group draft. Replaced on November 19, 2026 by two documents, Obligations Core and its Standard Types Profile, each Draft 1 and dated October 6, 2026.",
+    source: "https://github.com/openid/authzen/commit/86c9281",
+    version: {
+      label: "1.0, Core Draft 1",
+      url: "https://openid.github.io/authzen/authzen-obligations-core-1_0.html",
+    },
+    notable: true,
+  },
+  {
+    entry: "agentgateway",
+    kind: "version",
+    date: "2026-11-30",
+    recorded: "2026-12-01",
+    summary: "Version 1.8.0. Version 1.8.1 followed on December 1.",
+    standing:
+      "Version 1.8 in November 2026. A Linux Foundation project, which the Agentic AI Foundation lists among its projects.",
+    source: "https://github.com/agentgateway/agentgateway/releases/tag/v1.8.0",
+    version: {
+      label: "1.8",
+      url: "https://github.com/agentgateway/agentgateway/releases/tag/v1.8.0",
+    },
+  },
+  {
+    entry: "mcp-dpop",
+    kind: "publication",
+    date: "2026-12-01",
+    recorded: "2026-12-01",
+    summary:
+      "MCP’s authorization extensions repository published the DPoP profile as an experimental extension, the stage it keeps for prototypes. SEP-1932 itself has not merged, and the profile is in no released revision of MCP.",
+    standing:
+      "An experimental extension in MCP’s authorization extensions repository since December 1, 2026, which may change or be withdrawn without notice. The proposal it comes from, SEP-1932, is still a draft, and the profile is in no released revision of MCP.",
+    source:
+      "https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/experimental/dpop.mdx",
   },
 ];

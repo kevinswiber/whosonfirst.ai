@@ -367,7 +367,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "dpop",
-    reviewedOn: "2026-11-19",
+    reviewedOn: "2026-12-01",
     scope:
       "OAuth DPoP at the application layer. Proof generation, token binding and resource-server enforcement are separate roles; mTLS and JWT client authentication are outside this record.",
     searchNote:
@@ -459,7 +459,7 @@ export const profiles: ImplementationProfile[] = [
           stage: "supported",
           label: "In the stable reference",
           detail:
-            "The reference identifies 7.1.2 as stable; the API marks the provider as available since 6.5. The first release day was not established.",
+            "The reference identifies 7.2.0 as stable; the API marks the provider as available since 6.5. The first release day was not established.",
         },
         id: "dpop-spring",
         parties: ["api"],
@@ -487,7 +487,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-01",
           rationale:
             "Primary documentation read for this product, role and mechanism. Release wording is limited to what the cited source states.",
         },
@@ -933,7 +933,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "mcp-authorization",
-    reviewedOn: "2026-11-19",
+    reviewedOn: "2026-12-01",
     scope:
       "Remote HTTP MCP authorization, with the site’s 28 July 2026 revision as context. Each entry covers the named role and features; it is not a claim of complete revision conformance.",
     searchNote:
@@ -1185,12 +1185,12 @@ export const profiles: ImplementationProfile[] = [
             publisher: "Auth0",
             section: "Register applications with CIMD",
             quote:
-              "When dynamic CIMD registration is enabled, applications register themselves at runtime via their CIMD URL with Auth0.",
+              "When CIMD with Dynamic Registration is enabled, applications register themselves at runtime via their CIMD URL with Auth0.",
           },
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-01",
           rationale:
             "The vendor’s dated GA announcement and its product documentation read for this role and mechanism. The stage comes from “General Availability” in the announcement.",
         },
@@ -1323,7 +1323,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "workload-identity-federation",
-    reviewedOn: "2026-11-19",
+    reviewedOn: "2026-12-01",
     scope:
       "A workload presents a runtime-established identity across a trust boundary to obtain short-lived access. Issuer, receiving token service and broker roles are distinct.",
     searchNote:
@@ -1455,7 +1455,7 @@ export const profiles: ImplementationProfile[] = [
         summary:
           "Lets an AWS workload request a short-lived, signed JWT from AWS STS with GetWebIdentityToken, for an external service to verify against keys published at the account’s issuer URL.",
         limits:
-          "The feature has to be enabled per account. The external service’s exchange and trust rules are its own, and the pages read do not name services that accept the tokens.",
+          "The feature has to be enabled per account. The external service’s exchange and trust rules are its own, and the pages read do not name services that accept the tokens. The same page describes a separate feature in preview, identities for agents and workloads under a SPIFFE scheme, which this entry does not cover.",
         sources: [
           {
             title: "Federating AWS identities to external services",
@@ -1478,7 +1478,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-01",
           rationale:
             "The maker documents its platform issuing workload identity credentials for receivers in other trust domains, and its launch post gives the date and availability. The ‘ ,’ spacing in the second quote is the page’s, from link markup. The user guide’s sentence naming GetWebIdentityToken was read in the HTML but the check fetches a Markdown rendering where the name is a link, so a neighbouring sentence is quoted.",
         },
@@ -2500,7 +2500,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "client-credentials",
-    reviewedOn: "2026-11-19",
+    reviewedOn: "2026-12-01",
     scope:
       "OAuth client credentials for access on an application’s own authority. Separate the grant from client authentication. The illustrated flow uses a signed JWT assertion and a resource indicator.",
     searchNote:
@@ -2551,9 +2551,9 @@ export const profiles: ImplementationProfile[] = [
         product: "Okta OAuth service apps",
         role: "Authorization server",
         summary:
-          "Requires private_key_jwt for client_credentials requests from service apps accessing Okta APIs.",
+          "Service apps that get access tokens with Okta scopes through client_credentials authenticate with private_key_jwt or with a SPIFFE JWT-SVID. A client secret is not among the methods.",
         limits:
-          "This guide covers access to Okta APIs under configured scopes and admin roles. It does not establish the same client authentication requirement for every custom authorization server.",
+          "This guide covers access to Okta APIs under configured scopes and admin roles, and walks through private_key_jwt alone. It does not establish the same client authentication methods for every custom authorization server. Until November 2026 the guide gave private_key_jwt as the only supported method.",
         sources: [
           {
             publisher: "Okta",
@@ -2561,7 +2561,7 @@ export const profiles: ImplementationProfile[] = [
             url: "https://developer.okta.com/docs/guides/implement-oauth-for-okta-serviceapp/main/",
             section: "Generate the JWK using the API",
             quote:
-              "The private_key_jwt client authentication method is the only supported method for OAuth service apps that want to get access tokens with Okta scopes.",
+              "OAuth service apps that want to get access tokens with Okta scopes can use the private_key_jwt or spiffe_jwt client authentication method.",
           },
         ],
         release: {
@@ -2572,7 +2572,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-01",
           rationale:
             "The publisher documents this role and mechanism. Availability is stated only within the cited release conditions.",
         },
@@ -2741,7 +2741,7 @@ export const profiles: ImplementationProfile[] = [
           stage: "supported",
           label: "In the stable reference",
           detail:
-            "The checked Spring Security reference lists 7.1.2 as the latest Stable version.",
+            "The checked Spring Security reference lists 7.2.0 as the latest Stable version.",
         },
         summary:
           "Requests client credentials tokens from a token endpoint, and can authenticate the client with a JWT signed by its private key in the client_assertion parameter.",
@@ -2767,7 +2767,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-01",
           rationale:
             "The publisher documents the client role for the grant and for signed client authentication in its current stable reference.",
         },
@@ -2995,7 +2995,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "token-exchange",
-    reviewedOn: "2026-11-19",
+    reviewedOn: "2026-12-01",
     scope:
       "RFC 8693 exchanges of an incoming subject token for downstream access. Keep issuer and client roles separate, and distinguish the base grant, actor delegation, and explicitly documented service-specific variants.",
     genericParties: ["agent"],
@@ -3113,11 +3113,11 @@ export const profiles: ImplementationProfile[] = [
           stage: "supported",
           label: "In the stable reference",
           detail:
-            "The checked Spring Security reference identifies 7.1.2 as Stable. The grant’s first release date was not established.",
+            "The checked Spring Security reference identifies 7.2.0 as Stable. The grant’s first release date was not established.",
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-01",
           rationale:
             "The publisher documents this role and mechanism. Availability is stated only within the cited release conditions.",
         },
@@ -3264,7 +3264,7 @@ export const profiles: ImplementationProfile[] = [
         summary:
           "Spring Authorization Server 1.3 added the RFC 8693 grant to its token endpoint. The project’s announcement of the preview says impersonation and delegation are both supported.",
         limits:
-          "The application decides which tokens may be exchanged and what the new token says. The sources do not show an issued act claim. The authorization server is now documented in the Spring Security reference, whose stable 7.1.2 edition lists the token-exchange grant at the token endpoint.",
+          "The application decides which tokens may be exchanged and what the new token says. The sources do not show an issued act claim. The authorization server is now documented in the Spring Security reference, whose stable 7.2.0 edition lists the token-exchange grant at the token endpoint.",
         sources: [
           {
             title: "Spring Authorization Server 1.3 goes GA",
@@ -3301,7 +3301,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-01",
           rationale:
             "The project’s own release announcement and engineering post document this role and mechanism.",
         },
@@ -4468,33 +4468,33 @@ export const profiles: ImplementationProfile[] = [
         id: "xaa-claude",
         parties: ["client"],
         qualification:
-          "Team and Enterprise; Claude-issued assertions are beta.",
+          "Team and Enterprise; identity provider-issued assertions only from Okta.",
         organization: "Anthropic",
         product: "Claude",
         role: "MCP client",
         summary:
           "Claude documents obtaining an identity assertion and presenting it at the connector’s token endpoint under MCP Enterprise-Managed Authorization.",
         limits:
-          "Anthropic lists Team and Enterprise plans. It documents customer-IdP assertions and separately labels Claude-issued assertions beta. The guide does not establish IETF draft revision conformance.",
+          "Anthropic lists Team and Enterprise plans. It documents assertions issued by an identity provider and assertions issued by Claude, and says Claude supports identity provider-issued assertions only from Okta. The page gives no release stage for either. The guide does not establish IETF draft revision conformance.",
         sources: [
           {
             publisher: "Anthropic",
             title: "Enterprise Managed Auth for connectors",
             url: "https://claude.com/docs/connectors/building/enterprise-managed-auth",
-            section: "Enterprise Managed Auth for connectors",
+            section: "Understand how Enterprise Managed Auth works",
             quote:
-              "Claude presents your authorization server with an identity assertion instead: a signed JSON Web Token (JWT) issued by the customer’s identity provider or by Claude.",
+              "Claude presents your authorization server with a signed JSON Web Token (JWT) called an identity assertion. Your authorization server validates it and returns an access token.",
           },
         ],
         release: {
           stage: "unspecified",
           label: "Available on Team and Enterprise",
           detail:
-            "Anthropic names these plans for Enterprise Managed Auth. The separate Claude-issued assertion option is beta.",
+            "Anthropic names these plans for Enterprise Managed Auth. The page no longer labels the Claude-issued assertion option beta, as it did in November 2026, and does not call it generally available.",
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-01",
           rationale:
             "Primary documentation identifies the product, role and mechanism. Support is scoped to the behavior and conditions described by the publisher.",
         },
@@ -5251,7 +5251,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "oauth-mtls",
-    reviewedOn: "2026-11-19",
+    reviewedOn: "2026-12-01",
     scope:
       "RFC 8705 certificate-bound OAuth access tokens. Issuer binding, presentation of the same client certificate and enforcement by the protected resource are distinct from mTLS client authentication at the token endpoint.",
     searchNote:
@@ -5514,9 +5514,9 @@ export const profiles: ImplementationProfile[] = [
         parties: ["api"],
         release: {
           stage: "unspecified",
-          label: "Documented for API Management 4.13",
+          label: "Documented for API Management 4.14",
           detail:
-            "The JWT plan page for 4.13 lists the option without a release stage.",
+            "The JWT plan page, now for 4.14, lists the option without a release stage, as the page for 4.13 did.",
         },
         summary:
           "A JWT plan can check the certificate thumbprint in the access token against the certificate the client presents, or one passed in a header by a proxy that ends mTLS.",
@@ -5534,7 +5534,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-01",
           rationale:
             "The maker’s own plan documentation read for this role and mechanism. No release stage is stated.",
         },
@@ -6950,7 +6950,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "tool-call-authorization",
-    reviewedOn: "2026-11-19",
+    reviewedOn: "2026-12-01",
     scope:
       "AuthZEN evaluations for individual requests. A policy enforcement point maps the request and enforces the response. A policy decision point evaluates it. The draft COAZ mapping for MCP is a separate part of the flow.",
     genericParties: ["agent"],
@@ -7192,7 +7192,7 @@ export const profiles: ImplementationProfile[] = [
           },
           {
             title: "Gravitee Gamma 4.13 release notes",
-            url: "https://documentation.gravitee.io/platform-management/gamma-release-notes.md",
+            url: "https://documentation.gravitee.io/platform-management/4.13/gamma-release-notes.md",
             publisher: "Gravitee",
             publishedOn: "2026-10-22",
             section: "Authorization Management",
@@ -7205,12 +7205,12 @@ export const profiles: ImplementationProfile[] = [
             publisher: "Gravitee",
             section: "Ask for a decision",
             quote:
-              "The Authorization PEP policy and the AuthZEN PDP policy always ask the default engine of the gateway.",
+              "The Authorization PEP policy, the Authorization List Filter policy, and the AuthZEN PDP policy always ask the default engine of the gateway.",
           },
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-01",
           rationale:
             "The maker’s guide and release notes. The HTML pages build their text by script, so the Markdown versions Gravitee publishes at the same paths with .md are cited and were read.",
         },
@@ -8398,7 +8398,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "credential-broker",
-    reviewedOn: "2026-11-23",
+    reviewedOn: "2026-12-01",
     scope:
       "An intermediary holds the upstream secret outside the agent’s execution environment and attaches it only to selected outbound requests. The intermediary can be a sandbox egress proxy or a service that brokers a specific API.",
     genericParties: ["agent", "api"],
@@ -8463,12 +8463,12 @@ export const profiles: ImplementationProfile[] = [
             publisher: "Docker",
             section: "Manage credentials",
             quote:
-              "An HTTP/HTTPS proxy on your host intercepts outbound requests from the sandbox, looks up the matching credential on the host, and overwrites the auth header before forwarding.",
+              "An HTTP/HTTPS proxy on your host intercepts outbound requests from the sandbox, looks up the matching credential on the host, and overwrites the auth header on HTTPS requests before forwarding.",
           },
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-01",
           rationale:
             "The local credential guide specifies host-side interception and which modes can pass a real credential through.",
         },
@@ -8727,7 +8727,7 @@ export const profiles: ImplementationProfile[] = [
         kind: "implementation",
         id: "credential-broker-agentgateway",
         organization: "agentgateway project",
-        product: "agentgateway 1.7, standalone",
+        product: "agentgateway 1.8, standalone",
         role: "Self-hosted egress proxy and gateway",
         parties: ["proxy"],
         release: {
@@ -8786,9 +8786,9 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-23",
+          checkedOn: "2026-12-01",
           rationale:
-            "The project’s own documentation, read for the egress proxy, its TLS termination and static backend keys. Its documentation index names it open source and lists 1.7.x as the latest version. The entry claims no more than each page states, and says that the pages do not combine them.",
+            "The project’s own documentation, read for the egress proxy, its TLS termination and static backend keys. Its documentation index names it open source and lists 1.8.x as the latest version. It listed 1.7.x when the entry was first read, and each passage was found again on the pages for 1.8.x. The entry claims no more than each page states, and says that the pages do not combine them.",
         },
       },
     ],
