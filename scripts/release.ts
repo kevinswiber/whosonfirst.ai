@@ -260,7 +260,36 @@ async function pagesAreLive(marker: Marker, origin: string) {
     );
 }
 
+/**
+ * What one try at the search got, fit for a public log: the status, whether
+ * Workers Cache had the answer, whether this build sent it, and how many
+ * results came back. Nothing of the question's answer is in it.
+ */
+export async function observed(
+  marker: Marker,
+  response: Response,
+): Promise<string> {
+  const seen = [
+    String(response.status),
+    `cache ${response.headers.get("Cf-Cache-Status") ?? "not stated"}`,
+    servedBy(marker, response) ? "this build" : "another build",
+  ];
+  try {
+    const { results } = (await response.clone().json()) as {
+      results?: unknown;
+    };
+    seen.push(
+      Array.isArray(results) ? `${results.length} results` : "no results",
+    );
+  } catch {
+    seen.push("not JSON");
+  }
+  return seen.join(", ");
+}
+
 async function smoke(marker: Marker, origin: string) {
+  // What each try got, so that a failure says more than that it failed.
+  const tries: string[] = [];
   const answered = await eventually(async () => {
     // The search address, as the search box asks it. This build is the one
     // answering by now, and Workers Cache keeps answers for each build, so
@@ -270,16 +299,22 @@ async function smoke(marker: Marker, origin: string) {
       q: "How does a device with no browser sign in?",
       format: "json",
     }).toString();
-    const response = await fetch(address, {
-      headers: { Accept: "application/json" },
-      redirect: "error",
-      signal: AbortSignal.timeout(15000),
-    });
-    return answeredBy(marker, origin, response);
+    try {
+      const response = await fetch(address, {
+        headers: { Accept: "application/json" },
+        redirect: "error",
+        signal: AbortSignal.timeout(15000),
+      });
+      tries.push(await observed(marker, response));
+      return answeredBy(marker, origin, response);
+    } catch (error) {
+      tries.push(error instanceof Error ? error.name : "no answer");
+      throw error;
+    }
   });
   if (!answered)
     throw new Error(
-      "The guide was deployed, but a search did not return passages from this release. Check the Worker’s deployment and its SEARCH_DAILY_BUDGET secret, then retry or go back.",
+      `The guide was deployed, but a search did not return passages from this release. Check the Worker’s deployment and its SEARCH_DAILY_BUDGET secret, then retry or go back. Each try got: ${tries.join("; ")}.`,
     );
 }
 

@@ -5,6 +5,7 @@ import {
   deployArguments,
   failureReport,
   missingFromSearch,
+  observed,
   releasable,
   sameRelease,
   servedBy,
@@ -175,4 +176,35 @@ test("a search answers for a release only with its commit, its passages and a re
     answer([{ href: "https://elsewhere.example/" }]),
   ])
     assert.equal(await answeredBy(marker, origin, other), false);
+});
+
+test("a failed search says what each try got, and nothing of what was found", async () => {
+  const ours = {
+    "X-Guide-Search-Commit": marker.commit,
+    "X-Guide-Search-Revision": marker.revision,
+  };
+  const found = new Response(
+    JSON.stringify({ results: [{ href: "/flows/dpop/", title: "DPoP" }] }),
+    { headers: { ...ours, "Cf-Cache-Status": "MISS" } },
+  );
+  assert.equal(
+    await observed(marker, found),
+    "200, cache MISS, this build, 1 results",
+  );
+  // The answer can still be read after it has been described.
+  assert.equal(await answeredBy(marker, origin, found), true);
+  assert.equal(
+    await observed(
+      marker,
+      new Response(JSON.stringify({ error: "spent" }), {
+        status: 503,
+        headers: { "X-Guide-Search-Commit": "c".repeat(40) },
+      }),
+    ),
+    "503, cache not stated, another build, no results",
+  );
+  assert.equal(
+    await observed(marker, new Response("<html>", { status: 502 })),
+    "502, cache not stated, another build, not JSON",
+  );
 });
