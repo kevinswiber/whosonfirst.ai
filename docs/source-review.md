@@ -18,7 +18,7 @@ A run can start by asking which sources have changed at all:
 npm run sources:changed
 ```
 
-This asks each source the data links to, on a tracker entry, in its `related`, in a flow’s `sources` or in implementation evidence, whether it has changed since the last review, using the `ETag` or `Last-Modified` value recorded then in `docs/source-validators.json`. It reads nothing and changes nothing. How to read its answer:
+This asks each source the data links to, on a tracker entry, in its `related`, in a flow’s `sources`, in implementation evidence or as where an event in the log was read, whether it has changed since the last review, using the `ETag` or `Last-Modified` value recorded then in `docs/source-validators.json`. It reads nothing and changes nothing. How to read its answer:
 
 - **Not modified** is a finding from the source itself: the page is as it was when it was last checked, and its items are unchanged.
 - **Changed since recorded** means only “read this one”. A page can change without the fact on the site changing: the datatracker's record changes whenever a document's metadata does.
@@ -237,7 +237,7 @@ Every entry the tracker shows as guidance. Check for a new edition and that the 
 
 ### Links
 
-Every `url` in the tracker, on an entry or on an item in its `related`, and every `href` in a flow's `sources` should resolve without an error and without redirecting to something else. Example hosts (`*.example`, `*.example.com`, `*.example.org`) are not links.
+Every `url` in the tracker, on an entry or on an item in its `related`, every `href` in a flow's `sources`, and the `source` and `changesSource` of every event in the log should resolve without an error and without redirecting to something else. `npm run sources:changed` asks all of them on every run and lists any that do not answer under “Not reached”. A version's own `url` in the log is not asked: a revision that has been replaced may be gone. Example hosts (`*.example`, `*.example.com`, `*.example.org`) are not links.
 
 ## What may be missing
 

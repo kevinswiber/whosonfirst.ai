@@ -6,6 +6,7 @@
 // Node strips the types from the data files as it loads them.
 import { readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { history } from "../src/data/history/index.ts";
 import { publishProfile } from "../src/data/implementations/model.ts";
 import { profiles } from "../src/data/implementations/records.ts";
 import { standards } from "../src/data/standards.ts";
@@ -50,8 +51,10 @@ export const flows = async () => {
 };
 
 /**
- * Source address -> where the site rests on it: a tracker entry's `id`, or
- * `flows/<slug>` for a link in a flow's `sources`.
+ * Source address -> where the site rests on it: a tracker entry's `id`,
+ * `flows/<slug>` for a link in a flow's `sources`, or `history/<entry>` for
+ * where an event in the log was read. A version's own address is left out:
+ * a revision that has been replaced may be gone, and that is no fault.
  */
 export const sources = async () => {
   const all = new Map();
@@ -62,6 +65,11 @@ export const sources = async () => {
   for (const s of standards) {
     add(s.url, s.id);
     for (const r of s.related ?? []) if ("url" in r) add(r.url, s.id);
+  }
+  for (const event of history) {
+    const where = `history/${event.entry ?? event.subject}`;
+    for (const url of [event.source, event.changesSource])
+      if (url) add(url, where);
   }
   for (const f of await flows()) {
     const hrefs = JSON.stringify(f).match(/"href":"https:[^"]+/g) ?? [];

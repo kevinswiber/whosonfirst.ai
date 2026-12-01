@@ -102,6 +102,7 @@
   "https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/doc.json": {
     "etag": "W/\"1be401ca2a91b7592abd0d34268f69ff\""
   },
+  "https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/history/": {},
   "https://datatracker.ietf.org/doc/draft-hardt-httpbis-signature-key/doc.json": {
     "etag": "W/\"f4b41deb7d4a5dc2cecb164ed5a6a960\""
   },
@@ -114,9 +115,11 @@
   "https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/doc.json": {
     "etag": "W/\"59591b5dc93500ba811991d53054edb7\""
   },
+  "https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/history/": {},
   "https://datatracker.ietf.org/doc/draft-ietf-oauth-deferred-token-response/doc.json": {
     "etag": "W/\"121c9f64c656da013bdb57b1506a5d76\""
   },
+  "https://datatracker.ietf.org/doc/draft-ietf-oauth-deferred-token-response/history/": {},
   "https://datatracker.ietf.org/doc/draft-ietf-oauth-delegate-sd-jwt/doc.json": {
     "etag": "W/\"ac53a03dec0b56a1bc03a016a277e521\""
   },
@@ -126,9 +129,11 @@
   "https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-assertion-authz-grant/doc.json": {
     "etag": "W/\"9e3e469411707b3da2a495641ec7a403\""
   },
+  "https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-assertion-authz-grant/history/": {},
   "https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining/doc.json": {
     "etag": "W/\"6a33b70d1b12516139a3f27188b6cae9\""
   },
+  "https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining/history/": {},
   "https://datatracker.ietf.org/doc/draft-ietf-oauth-rar-metadata-remediation/doc.json": {
     "etag": "W/\"ae7b874ed43e46f39fe6d783b75cdca7\""
   },
@@ -153,18 +158,23 @@
   "https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/doc.json": {
     "etag": "W/\"5eb5097fb841c0cf3bed72988e78d263\""
   },
+  "https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/history/": {},
   "https://datatracker.ietf.org/doc/draft-ietf-webbotauth-httpsig-protocol/doc.json": {
     "etag": "W/\"ad2d67226c67e0b8efb1424d6aad44ae\""
   },
+  "https://datatracker.ietf.org/doc/draft-ietf-webbotauth-httpsig-protocol/history/": {},
   "https://datatracker.ietf.org/doc/draft-ietf-wimse-aims/doc.json": {
     "etag": "W/\"3cd299a0614dc6b1e0c959d6ce39554c\""
   },
+  "https://datatracker.ietf.org/doc/draft-ietf-wimse-aims/history/": {},
   "https://datatracker.ietf.org/doc/draft-ietf-wimse-arch/doc.json": {
     "etag": "W/\"46380f5d1c9afea8eb14dd187ecd1a06\""
   },
+  "https://datatracker.ietf.org/doc/draft-ietf-wimse-arch/history/": {},
   "https://datatracker.ietf.org/doc/draft-ietf-wimse-http-signature/doc.json": {
     "etag": "W/\"94631726124e13e64f838db46fdba6e4\""
   },
+  "https://datatracker.ietf.org/doc/draft-ietf-wimse-http-signature/history/": {},
   "https://datatracker.ietf.org/doc/draft-ietf-wimse-identifier/doc.json": {
     "etag": "W/\"5a3fee4a423e0980d6be2eac0cf89d9a\""
   },
@@ -177,6 +187,7 @@
   "https://datatracker.ietf.org/doc/draft-ietf-wimse-workload-identity-practices/doc.json": {
     "etag": "W/\"90c7cb34b60356c1484509320ceee98b\""
   },
+  "https://datatracker.ietf.org/doc/draft-ietf-wimse-workload-identity-practices/history/": {},
   "https://datatracker.ietf.org/doc/draft-ietf-wimse-wpt/doc.json": {
     "etag": "W/\"9f74feae3eb59962e04957e5f4bac99d\""
   },
@@ -202,9 +213,17 @@
   "https://datatracker.ietf.org/doc/minutes-interim-2026-wimse-02-202610071600/doc.json": {
     "etag": "W/\"968abf23aae52de43a61f742860de587\""
   },
+  "https://datatracker.ietf.org/doc/polls-127-wimse-202611181400/doc.json": {
+    "etag": "W/\"9cb92a496c2d722f767f4eea4b95b34c\""
+  },
+  "https://datatracker.ietf.org/doc/polls-127-wimse-202611191400/doc.json": {
+    "etag": "W/\"cbcdddac3aeab89790fc866cd7201719\""
+  },
   "https://datatracker.ietf.org/doc/polls-interim-2026-wimse-02-202610071700/doc.json": {
     "etag": "W/\"607db319d9475431d41f1255fe6e8797\""
   },
+  "https://datatracker.ietf.org/group/agentproto/history/": {},
+  "https://datatracker.ietf.org/group/dawn/history/": {},
   "https://developer.atlassian.com/cloud/rovo-a2a/": {},
   "https://developer.atlassian.com/cloud/rovo-a2a/authentication/": {},
   "https://developer.bankid.no/bankid-with-biometrics/flows/ciba": {
@@ -472,6 +491,7 @@
   "https://github.com/Infisical/agent-vault/blob/main/README.md": {},
   "https://github.com/TwigBush/TwigBush/blob/main/README.md": {},
   "https://github.com/a2aproject/A2A/blob/main/README.md": {},
+  "https://github.com/a2aproject/A2A/releases/tag/v1.0.0": {},
   "https://github.com/a2aproject/A2A/releases/tag/v1.1.0-rc": {},
   "https://github.com/a2aproject/a2a-python": {},
   "https://github.com/aauth-dev/aauth-go/blob/main/CHANGELOG.md": {},
@@ -484,6 +504,7 @@
   "https://github.com/aauth-dev/packages-js/blob/main/bootstrap/README.md": {},
   "https://github.com/aauth-dev/packages-js/blob/main/protocol/README.md": {},
   "https://github.com/agentgateway/agentgateway": {},
+  "https://github.com/agentgateway/agentgateway/releases/tag/v1.8.0": {},
   "https://github.com/agntcy/identity": {},
   "https://github.com/alibaba/open-agent-auth/blob/main/README.md": {},
   "https://github.com/alibaba/open-agent-auth/blob/main/docs/architecture/01-token.md": {},
@@ -509,6 +530,7 @@
   "https://github.com/garyillyes/web-bot-auth-apache/blob/main/README.md": {},
   "https://github.com/github/github-mcp-server/blob/main/docs/host-integration.md": {},
   "https://github.com/google-agentic-commerce/AP2/blob/v0.2.0/code/sdk/python/ap2/sdk/README.md": {},
+  "https://github.com/google-agentic-commerce/AP2/releases": {},
   "https://github.com/google-agentic-commerce/AP2/releases/tag/v0.2.0": {},
   "https://github.com/google-github-actions/auth/blob/main/README.md": {},
   "https://github.com/interledger/open-payments-java/blob/main/README.md": {},
@@ -520,9 +542,12 @@
   "https://github.com/kubernetes/enhancements/tree/master/keps/sig-auth/3221-structured-authorization-configuration": {},
   "https://github.com/modelcontextprotocol/ext-auth": {},
   "https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/experimental/dpop.mdx": {},
+  "https://github.com/modelcontextprotocol/ext-auth/commits/main/specification/stable": {},
+  "https://github.com/modelcontextprotocol/ext-auth/pull/29": {},
   "https://github.com/modelcontextprotocol/ext-auth/pull/38": {},
   "https://github.com/modelcontextprotocol/modelcontextprotocol/pull/1932": {},
   "https://github.com/modelcontextprotocol/typescript-sdk/blob/main/packages/client/CHANGELOG.md": {},
+  "https://github.com/openid/authzen/commit/86c9281": {},
   "https://github.com/panva/oauth4webapi/blob/main/README.md": {},
   "https://github.com/panva/oauth4webapi/blob/main/docs/README.md": {},
   "https://github.com/panva/openid-client": {},
@@ -530,6 +555,7 @@
   "https://github.com/spiffe/go-spiffe/blob/main/CHANGELOG.md": {},
   "https://github.com/spiffe/go-spiffe/blob/main/README.md": {},
   "https://github.com/spiffe/spire": {},
+  "https://github.com/spiffe/spire/releases/tag/v1.16.0": {},
   "https://github.com/tokenetes/tokenetes/releases": {},
   "https://github.com/twogenidentity/apisix-authzen/blob/main/README.md": {},
   "https://github.com/visa/trusted-agent-protocol": {},
@@ -564,6 +590,9 @@
   },
   "https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates-removed/": {
     "etag": "W/\"b07a5868b689198175504d277442783b-ssl\""
+  },
+  "https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/": {
+    "etag": "W/\"7fb4157000ece92a434aef416bc12882-ssl\""
   },
   "https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/": {
     "etag": "W/\"b642c0928d936cf5bd974edd2bc8087f-ssl\""
@@ -637,6 +666,9 @@
   },
   "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization": {},
   "https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr": {},
+  "https://modelcontextprotocol.io/specification/2026-07-28/changelog": {
+    "lastModified": "Tue, 01 Dec 2026 19:18:39 GMT"
+  },
   "https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation": {},
   "https://modelcontextprotocol.io/specification/2026-07-28/deprecated": {},
   "https://openfga.dev/docs/interacting/authzen": {},
@@ -853,6 +885,19 @@
   "https://www.ietf.org/archive/id/draft-hardt-oauth-aauth-protocol-11.html": {
     "lastModified": "Fri, 25 Sep 2026 16:53:10 GMT"
   },
+  "https://www.ietf.org/archive/id/draft-ietf-wimse-arch-09.txt": {
+    "etag": "W/\"6afbba79-176f6\"",
+    "lastModified": "Tue, 17 Nov 2026 02:22:49 GMT"
+  },
+  "https://www.ietf.org/archive/id/draft-ietf-wimse-http-signature-09.txt": {
+    "etag": "W/\"6b00cf17-fa0d\"",
+    "lastModified": "Fri, 20 Nov 2026 22:52:07 GMT"
+  },
+  "https://www.ietf.org/archive/id/draft-ietf-wimse-workload-identity-practices-09.txt": {
+    "etag": "W/\"6b0436b1-112d7\"",
+    "lastModified": "Mon, 23 Nov 2026 12:50:57 GMT"
+  },
+  "https://www.ietf.org/meeting/127/": {},
   "https://www.keycloak.org/2025/04/keycloak-2620-released": {
     "etag": "W/\"6b0e7765-15c41\"",
     "lastModified": "Tue, 01 Dec 2026 07:29:41 GMT"
