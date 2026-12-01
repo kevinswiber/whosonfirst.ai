@@ -239,7 +239,12 @@ const examples = [
         const request = new AbortController();
         pending = request;
         results.setAttribute('aria-busy', 'true');
-        status.textContent = 'Searching…';
+        status.textContent = 'Searching the full guide…';
+        const reminder = window.setTimeout(() => {
+          if (pending === request && !quickList.childElementCount) {
+            status.textContent = 'Still searching. You can edit your question.';
+          }
+        }, 4000);
         const deadline = window.setTimeout(() => request.abort(), 12000);
         try {
           // The one address the Worker answers for this question, as
@@ -282,6 +287,7 @@ const examples = [
             : 'Guide results are temporarily unavailable.';
           retry.hidden = false;
         } finally {
+          window.clearTimeout(reminder);
           window.clearTimeout(deadline);
           if (pending === request) {
             pending = undefined;
@@ -290,7 +296,7 @@ const examples = [
         }
       };
 
-      const update = (immediate: boolean, withQuick = true) => {
+      const update = (immediate: boolean) => {
         clear.hidden = !input.value;
         if (composing) return;
         input.setCustomValidity('');
@@ -300,7 +306,7 @@ const examples = [
         if (key !== draft) {
           clearResults();
           draft = key;
-          if (withQuick && length >= 2) void showQuick(query, revision);
+          if (length >= 2) void showQuick(query, revision);
         } else if (!immediate) return;
         window.clearTimeout(timer);
         if (immediate && !length) {
@@ -345,7 +351,7 @@ const examples = [
         const touch = keyboardShown() || ['touch', 'pen'].includes((event as PointerEvent).pointerType);
         if (touch) resultsSection.focus({ preventScroll: true });
         else input.focus();
-        update(true, false);
+        update(true);
       });
       const reset = () => {
         input.value = '';
