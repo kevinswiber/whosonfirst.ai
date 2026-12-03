@@ -871,3 +871,155 @@ for (const javaScriptEnabled of [false, true])
       named.press("Enter"),
     ]);
   });
+
+const published = profiles.map(publishProfile);
+const wordsOf = (text) =>
+  text
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean);
+/**
+ * The flows a chosen name has implementation entries in, and the parties they
+ * fill there: an entry matches when its product and maker contain every word.
+ */
+const productIn = (name) => {
+  const flows = new Map();
+  for (const profile of published)
+    for (const entry of profile.implementations) {
+      const has = new Set(wordsOf(`${entry.organization} ${entry.product}`));
+      if (!wordsOf(name).every((word) => has.has(word))) continue;
+      flows.set(profile.slug, [
+        ...new Set([...(flows.get(profile.slug) ?? []), ...entry.parties]),
+      ]);
+    }
+  return flows;
+};
+
+test("the product filter keeps the flows a product is in, and says which part it fills", async (t) => {
+  const ctx = await site.context();
+  t.after(() => ctx.close());
+  const page = await ctx.newPage();
+  await open(page, site.url("/implementations/"));
+  const add = page.getByRole("combobox", {
+    name: "Add a product or its maker",
+  });
+  const expected = productIn("Keycloak");
+  assert.ok(expected.size > 2, "Keycloak is in several flows");
+
+  await add.fill("keycloak");
+  await add.press("Enter");
+  assert.equal(await add.inputValue(), "", "the field empties once added");
+  assert.ok(
+    await page
+      .getByRole("checkbox", { name: "Keycloak", exact: true })
+      .isChecked(),
+  );
+  assert.match(page.url(), /[?&]product=Keycloak(&|$)/);
+  assert.equal(
+    await page.getByRole("status").textContent(),
+    `${expected.size} flows shown`,
+  );
+  const shown = await page
+    .locator(records)
+    .evaluateAll((rows) => rows.map((row) => row.id).sort());
+  assert.deepEqual(shown, [...expected.keys()].sort());
+
+  for (const [slug, parties] of expected) {
+    const record = page.locator(`#${slug}`);
+    const labels = JSON.parse(await record.getAttribute("data-parties"));
+    const filled = await record
+      .locator(".evidence-stack-parts > div")
+      .evaluateAll((rows) =>
+        rows
+          .filter((row) => row.querySelector("dd a"))
+          .map((row) => row.querySelector("dt").textContent),
+      );
+    assert.deepEqual(
+      filled.sort(),
+      parties.map((id) => labels.find((p) => p.id === id).label).sort(),
+      slug,
+    );
+    assert.match(
+      await record.locator(".evidence-stack-caveat").textContent(),
+      /not tested together, unless a deployment report says so/,
+      slug,
+    );
+  }
+});
+
+test("chosen products come back from the address, a part none fills says so, and clearing drops them", async (t) => {
+  const ctx = await site.context();
+  t.after(() => ctx.close());
+  const page = await ctx.newPage();
+  await open(
+    page,
+    site.url("/implementations/?product=Keycloak&product=Auth0"),
+  );
+  const flows = new Set([
+    ...productIn("Keycloak").keys(),
+    ...productIn("Auth0").keys(),
+  ]);
+  assert.equal(
+    await page.getByRole("status").textContent(),
+    `${flows.size} flows shown`,
+  );
+  assert.ok(
+    (await page.locator(".evidence-stack:visible .evidence-none").count()) > 0,
+    "some part of some flow is filled by neither",
+  );
+  const gaps = await page
+    .locator(".evidence-stack:visible .evidence-none")
+    .allTextContents();
+  assert.ok(gaps.every((text) => text === "None of your products"));
+
+  await page.getByRole("checkbox", { name: "Auth0", exact: true }).uncheck();
+  assert.equal(
+    await page.getByRole("status").textContent(),
+    `${productIn("Keycloak").size} flows shown`,
+  );
+  assert.doesNotMatch(page.url(), /Auth0/);
+
+  // A name no record gives is not added.
+  const add = page.getByRole("combobox", {
+    name: "Add a product or its maker",
+  });
+  await add.fill("No such product");
+  await add.press("Enter");
+  assert.equal(
+    await page.locator('input[name="product"]').count(),
+    2,
+    "only the two products from the address",
+  );
+
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  assert.equal(await page.locator('input[name="product"]').count(), 0);
+  assert.equal(await page.locator(".evidence-stack:visible").count(), 0);
+  assert.equal(
+    await page.getByRole("status").textContent(),
+    `${FLOWS.length} flows shown`,
+  );
+});
+
+test("a full record says, without scripts, which parts of the flow each product fills", async (t) => {
+  const ctx = await site.context({ javaScriptEnabled: false });
+  t.after(() => ctx.close());
+  const page = await ctx.newPage();
+  for (const profile of published.filter((p) => p.implementations.length)) {
+    await open(page, site.url(`/implementations/${profile.slug}/`));
+    for (const entry of profile.implementations) {
+      const line = await page
+        .locator(`#field-${entry.id} .evidence-entry-parts`)
+        .textContent();
+      const words = entry.parties.length === 1 ? "Part" : "Parts";
+      assert.ok(
+        line.startsWith(`${words} of the flow it fills: `),
+        `${entry.id}: ${line}`,
+      );
+      assert.equal(
+        line.slice(line.indexOf(": ") + 2).split(" · ").length,
+        entry.parties.length,
+        entry.id,
+      );
+    }
+  }
+});

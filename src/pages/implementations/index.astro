@@ -21,6 +21,40 @@ const groups = byGroup().map((group) => ({
 const reviewed = groups
   .flatMap((group) => group.entries)
   .filter(({ profile }) => profile).length;
+// What the product picker offers: every product the records name, with its maker, and every
+// maker, which stands for all its products. The records do not name one product the same way
+// in every flow ("Keycloak", "Keycloak Standard Token Exchange V2"), so a choice matches an
+// entry whose product and maker together contain each of its words.
+const entries = groups
+  .flatMap((group) => group.entries)
+  .flatMap(({ profile }) => profile?.implementations ?? []);
+const choices = new Map<string, { value: string; label: string }>();
+for (const { product, organization } of entries)
+  choices.set(product.toLowerCase(), {
+    value: product,
+    label: product === organization ? "" : organization,
+  });
+for (const { organization } of entries)
+  if (!choices.has(organization.toLowerCase()))
+    choices.set(organization.toLowerCase(), {
+      value: organization,
+      label: "Everything it makes",
+    });
+const products = [...choices.values()].sort((a, b) =>
+  a.value.localeCompare(b.value, "en", { sensitivity: "base" }),
+);
+// The parties of a flow's diagram that a product can fill. A party that needs nothing
+// particular to the flow is not counted as a gap (genericParties in the record).
+const partiesOf = (entry: (typeof groups)[number]["entries"][number]) =>
+  JSON.stringify(
+    entry.flow.participants
+      .filter((p) => p.role !== "human")
+      .map((p) => ({
+        id: p.id,
+        label: p.label,
+        generic: entry.profile?.genericParties?.includes(p.id) ?? false,
+      })),
+  );
 ---
 
 <Base
@@ -61,6 +95,17 @@ const reviewed = groups
               </label>
             ))}
           </fieldset>
+          <fieldset class="evidence-products">
+            <legend>Your products</legend>
+            <label class="evidence-search evidence-product-add">
+              Add a product or its maker
+              <input type="text" name="add" list="evidence-product-names" placeholder="e.g. Keycloak" autocomplete="off" autocorrect="off" spellcheck="false" />
+            </label>
+            <datalist id="evidence-product-names">
+              {products.map(({ value, label }) => <option value={value} label={label || undefined} />)}
+            </datalist>
+            <ul class="evidence-chosen" role="list"></ul>
+          </fieldset>
           <button class="btn small ghost" type="reset">Clear filters</button>
         </details>
       </form>
@@ -80,6 +125,8 @@ const reviewed = groups
                   id={flow.slug}
                   data-flow-text={`${flow.title} ${flow.short} ${flow.slug} ${flow.tagline} ${group.title}`}
                   data-flow-identity={`${flow.title} ${flow.short} ${flow.slug}`}
+                  data-parties={profile ? partiesOf({ flow, profile, href }) : undefined}
+                  data-deployments={profile ? profile.deployments.length : undefined}
                 >
                   <header class="evidence-identity">
                     <h3>{flow.short}</h3>
@@ -90,6 +137,7 @@ const reviewed = groups
                         : 'Not reviewed'}
                     </p>
                   </header>
+                  {profile && <div class="evidence-stack" hidden></div>}
                   {profile && (
                     <>
                       <dl class="evidence-overview">
@@ -140,6 +188,18 @@ const reviewed = groups
           </section>
         ))}
       </div>
+      <template class="evidence-parts-templates">
+        <div data-part="panel">
+          <p class="evidence-section-title">Your products in this flow</p>
+          <dl class="evidence-stack-parts"></dl>
+          <p class="evidence-stack-caveat">Each product documents its own part. Products in different parts were not tested together, unless a deployment report says so.</p>
+        </div>
+        <div data-part="row"><dt></dt><dd></dd></div>
+        <p data-part="filler"><a></a><span class="evidence-stack-note"></span></p>
+        <p data-part="none" class="evidence-none">None of your products</p>
+        <a data-part="reports"></a>
+        <li data-part="chosen"><label class="evidence-opt"><input type="checkbox" name="product" checked /><span></span></label></li>
+      </template>
     </implementation-directory>
   </div>
 </Base>
@@ -147,11 +207,91 @@ const reviewed = groups
 <script>
   const searchText = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ');
 
+  interface Party { id: string; label: string; generic: boolean }
+
+  /**
+   * The pieces the script puts together, rendered with the page so its styles reach them.
+   * Each copy is filled with words, never with markup.
+   */
+  const piece = (from: DocumentFragment, name: string) => {
+    const element = from.querySelector<HTMLElement>(`[data-part="${name}"]`)!.cloneNode(true) as HTMLElement;
+    element.removeAttribute('data-part');
+    return element;
+  };
+
+  /**
+   * Which of the reader's products fills each part of a flow, and the parts none of
+   * them fills, from the record's own entries.
+   */
+  const stackPanel = (from: DocumentFragment, parties: Party[], ours: HTMLElement[], deployments: number, record: string) => {
+    const panel = piece(from, 'panel');
+    const list = panel.querySelector('dl')!;
+    for (const party of parties) {
+      const fillers = ours.filter((item) => (item.dataset.parties ?? '').split(' ').includes(party.id));
+      if (party.generic && fillers.length === 0) continue;
+      const row = piece(from, 'row');
+      row.querySelector('dt')!.textContent = party.label;
+      const parts = row.querySelector('dd')!;
+      if (fillers.length === 0) parts.append(piece(from, 'none'));
+      for (const item of fillers) {
+        const line = piece(from, 'filler');
+        const link = line.querySelector('a')!;
+        link.textContent = item.dataset.name ?? '';
+        link.href = item.querySelector('a')?.getAttribute('href') ?? record;
+        const note = line.querySelector<HTMLElement>('.evidence-stack-note')!;
+        if (item.dataset.note) note.textContent = ` · ${item.dataset.note}`;
+        else note.remove();
+        parts.append(line);
+      }
+      list.append(row);
+    }
+    const caveat = panel.querySelector('.evidence-stack-caveat')!;
+    if (deployments === 0) caveat.append(' This record has no deployment report.');
+    else {
+      const reports = piece(from, 'reports') as HTMLAnchorElement;
+      reports.textContent = `${deployments} deployment ${deployments === 1 ? 'report' : 'reports'}`;
+      reports.href = `${record}#field-production`;
+      caveat.append(' This record has ', reports, '.');
+    }
+    return [...panel.childNodes];
+  };
+
   class ImplementationDirectory extends HTMLElement {
     connectedCallback() {
       const form = this.querySelector<HTMLFormElement>('form')!;
       const input = form.querySelector<HTMLInputElement>('input[type="search"]')!;
       const checks = [...form.querySelectorAll<HTMLInputElement>('input[name="group"]')];
+      const add = form.querySelector<HTMLInputElement>('input[name="add"]')!;
+      const chosen = form.querySelector<HTMLUListElement>('.evidence-chosen')!;
+      const pieces = this.querySelector<HTMLTemplateElement>('.evidence-parts-templates')!.content;
+      const known = new Map(
+        [...form.querySelectorAll<HTMLOptionElement>('#evidence-product-names option')].map((option) => [
+          option.value.toLowerCase(),
+          option.value,
+        ]),
+      );
+      const picked = () =>
+        [...chosen.querySelectorAll<HTMLInputElement>('input[name="product"]')]
+          .filter((check) => check.checked)
+          .map((check) => check.value);
+      // A product is added once, as a box that can be unticked, and only if a record names it.
+      const choose = (typed: string) => {
+        const name = known.get(typed.trim().toLowerCase());
+        if (!name) return false;
+        const existing = [...chosen.querySelectorAll<HTMLInputElement>('input[name="product"]')].find(
+          (check) => check.value === name,
+        );
+        if (existing) existing.checked = true;
+        else {
+          const item = piece(pieces, 'chosen');
+          const check = item.querySelector('input')!;
+          check.value = name;
+          check.checked = true;
+          item.querySelector('span')!.textContent = name;
+          chosen.append(item);
+        }
+        return true;
+      };
       const facets = form.querySelector<HTMLDetailsElement>('.evidence-facets')!;
       const active = form.querySelector<HTMLElement>('.evidence-active')!;
       const narrow = window.matchMedia('(max-width: 57.99rem)');
@@ -165,9 +305,21 @@ const reviewed = groups
           const identity = record.dataset.flowIdentity ?? '';
           const source = record.querySelector('template')?.content.querySelector('ul');
           const matches = record.querySelector<HTMLElement>('.evidence-matches');
+          const stack = record.querySelector<HTMLElement>('.evidence-stack');
+          const parties: Party[] = JSON.parse(record.dataset.parties ?? '[]');
+          const deployments = Number(record.dataset.deployments ?? 0);
+          const page = record.querySelector('.evidence-details-link')?.getAttribute('href') ?? '';
+          const products = Array.from(
+            source?.querySelectorAll<HTMLElement>('li[data-parties]') ?? [],
+          );
           const matchList = matches?.querySelector<HTMLElement>('.evidence-match-list');
           return {
             record,
+            stack,
+            parties,
+            deployments,
+            page,
+            products,
             matches,
             matchList,
             source,
@@ -184,21 +336,31 @@ const reviewed = groups
       const filter = (updateURL = true) => {
         const selected = checks.filter((check) => check.checked).map((check) => check.value);
         const words = searchText(input.value).split(/\s+/).filter(Boolean);
+        const mine = new Set(picked());
         const contains = (text: string) => words.every((word) => text.includes(word));
         let shown = 0;
         for (const { element, counter, entries } of groups) {
           const matchesGroup = selected.length === 0 || selected.includes(element.dataset.group ?? '');
           let hasMatch = false;
           let queryMatches = 0;
-          for (const { record, matches, matchList, source, flowText, candidates } of entries) {
+          for (const { record, stack, parties, deployments, page, products, matches, matchList, source, flowText, candidates } of entries) {
             const matchesFlow = contains(flowText);
             const matchingEntries = words.length > 0
               ? candidates.filter((candidate) => contains(candidate.text))
               : [];
-            const matchesQuery = matchesFlow || matchingEntries.length > 0;
+            const ours = products.filter((item) => {
+              const has = new Set(searchText(`${item.dataset.owner ?? ''} ${item.dataset.name ?? ''}`).split(/\s+/));
+              return [...mine].some((name) => searchText(name).split(/\s+/).filter(Boolean).every((word) => has.has(word)));
+            });
+            const matchesProducts = mine.size === 0 || ours.length > 0;
+            const matchesQuery = (matchesFlow || matchingEntries.length > 0) && matchesProducts;
             // Count flows before group selection, including those with several matching entries.
             if (matchesQuery) queryMatches++;
             const show = matchesGroup && matchesQuery;
+            if (stack) {
+              stack.hidden = ours.length === 0;
+              stack.replaceChildren(...(ours.length ? stackPanel(pieces, parties, ours, deployments, page) : []));
+            }
             record.toggleAttribute('data-filtered', !show);
             record.toggleAttribute('data-matching', matchingEntries.length > 0);
             if (matches && matchList) {
@@ -221,11 +383,12 @@ const reviewed = groups
         }
         count.textContent = `${shown} ${shown === 1 ? 'flow' : 'flows'} shown`;
         empty.hidden = shown > 0;
-        active.textContent = selected.length ? `${selected.length} on` : '';
+        active.textContent = selected.length + mine.size ? `${selected.length + mine.size} on` : '';
         if (updateURL) {
           const params = new URLSearchParams();
           if (input.value.trim()) params.set('q', input.value.trim());
           for (const group of selected) params.append('group', group);
+          for (const product of mine) params.append('product', product);
           const query = params.toString();
           history.replaceState(null, '', `${location.pathname}${query ? `?${query}` : ''}${location.hash}`);
         }
@@ -235,8 +398,9 @@ const reviewed = groups
       input.value = params.get('q') ?? '';
       const selected = params.getAll('group');
       for (const check of checks) check.checked = selected.includes(check.value);
+      for (const product of params.getAll('product')) choose(product);
       const place = () => {
-        facets.open = !narrow.matches || checks.some((check) => check.checked);
+        facets.open = !narrow.matches || checks.some((check) => check.checked) || picked().length > 0;
       };
       narrow.addEventListener('change', place);
       place();
@@ -244,9 +408,25 @@ const reviewed = groups
       const clear = () => {
         input.value = '';
         for (const check of checks) check.checked = false;
+        add.value = '';
+        chosen.replaceChildren();
         filter();
       };
-      form.addEventListener('submit', (event) => event.preventDefault());
+      const adding = () => {
+        if (choose(add.value)) {
+          add.value = '';
+          filter();
+        }
+      };
+      add.addEventListener('change', adding);
+      // Choosing a suggestion adds it at once; typing waits for Enter or leaving the field.
+      add.addEventListener('input', (event) => {
+        if (!(event instanceof InputEvent) || event.inputType === 'insertReplacementText') adding();
+      });
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (document.activeElement === add) adding();
+      });
       form.addEventListener('input', () => {
         filter();
         // Keep results in view when the sticky sidebar narrows a long list.
@@ -476,6 +656,29 @@ const reviewed = groups
   .evidence-actions p { margin: 0; }
   .evidence-details-link { font-weight: 600; }
   .evidence-matches { margin-top: 0.8rem; }
+  .evidence-product-add { margin-top: 0.1rem; }
+  .evidence-chosen { margin: 0.4rem 0 0; padding: 0; list-style: none; }
+  .evidence-stack {
+    margin-top: 0.8rem;
+    padding: 0.8rem 0 0.2rem;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .evidence-stack-parts { margin: 0.55rem 0 0; }
+  .evidence-stack-parts > div {
+    display: grid;
+    grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+    gap: 0.2rem 1rem;
+    padding: 0.35rem 0;
+  }
+  .evidence-stack-parts dt { font-weight: 600; }
+  .evidence-stack-parts dd { margin: 0; }
+  .evidence-stack-parts dd p { margin: 0; }
+  .evidence-stack-note,
+  .evidence-stack-caveat { color: var(--fg-muted); }
+  .evidence-stack-caveat { margin: 0.55rem 0 0; font-size: 0.9rem; }
+  @media (max-width: 36rem) {
+    .evidence-stack-parts > div { grid-template-columns: minmax(0, 1fr); }
+  }
   .evidence-matches > p { margin-bottom: 0.55rem; }
 
   @media screen {
@@ -483,7 +686,7 @@ const reviewed = groups
     [data-matching] .evidence-overview { display: none; }
   }
   @media print {
-    .evidence-controls, .evidence-count, .evidence-empty, .evidence-matches { display: none; }
+    .evidence-controls, .evidence-count, .evidence-empty, .evidence-matches, .evidence-stack { display: none; }
     .evidence-record { break-inside: avoid; }
   }
 </style>

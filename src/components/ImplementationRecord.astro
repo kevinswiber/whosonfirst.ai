@@ -10,9 +10,14 @@ import { evidenceGloss, marked } from "../lib/gloss";
 
 interface Props {
   profile: ImplementationProfile;
+  /** The label of each party in the flow's diagram, by id. */
+  parties: Record<string, string>;
 }
 
-const { profile } = Astro.props;
+const { profile, parties } = Astro.props;
+/** The parts of the flow's diagram an implementation fills, in words. */
+const fills = (ids: string[]) =>
+  `${ids.length === 1 ? "Part" : "Parts"} of the flow it fills: ${ids.map((id) => parties[id] ?? id).join(" · ")}`;
 const categories = [
   {
     id: "field-implementations",
@@ -83,6 +88,7 @@ const evidenceNames = new Map(
                   <>
                     <h3>{entry.product}</h3>
                     <p class="evidence-entry-role">{entry.role}</p>
+                    <p class="evidence-entry-parts">{fills(entry.parties)}</p>
                   </>
                 )}
                 {entry.kind === 'deployment' && (
@@ -214,6 +220,11 @@ const evidenceNames = new Map(
   .evidence-claim p { margin-top: 0.45rem; }
   .evidence-claim .evidence-entry-role {
     margin: 0.12rem 0 0.5rem;
+    font-size: 0.95rem;
+  }
+  .evidence-claim .evidence-entry-parts {
+    margin: -0.3rem 0 0.5rem;
+    color: var(--fg-muted);
     font-size: 0.95rem;
   }
   .evidence-limits {

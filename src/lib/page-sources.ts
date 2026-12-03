@@ -224,10 +224,12 @@ export const NOT_FOLLOWED: Record<string, Record<string, string>> = {
       "the questions of the comparisons it links to",
   },
   "src/pages/implementations/index.astro": {
-    "src/data/flows/index.ts": "the names and groups of the flows it links to",
+    "src/data/flows/index.ts":
+      "the names and groups of the flows it links to, and the names of their parties",
   },
   "src/pages/implementations/[slug].astro": {
-    "src/data/flows/index.ts": "the name of the flow it links to",
+    "src/data/flows/index.ts":
+      "the name of the flow it links to, and the names of its parties",
   },
   "src/pages/learn/index.astro": {
     "src/data/flows/index.ts": "a count of the flows",
