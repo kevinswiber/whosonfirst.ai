@@ -121,6 +121,7 @@ The workflow names each action by commit, not by tag. `.github/dependabot.yml` o
 | `src/lib/page-sources.ts`              | What each page is made from, file by file and entry by entry, and so which dates are its own       |
 | `src/integrations/social-cards.mjs`    | Draws each page's card for where its link is shared, and the home-screen icon                      |
 | `src/integrations/markdown-pages.mjs`  | Writes each page again as Markdown, and `llms.txt` and `llms-full.txt` from those                  |
+| `src/pages/data/*.json.ts`             | The site's data as JSON at `/data/`, for a program: what each file holds is in its own opening     |
 | `src/worker.ts`                        | The Worker in front of the pages: sends a page's Markdown copy to a request that asks for it       |
 | `src/lib/markdown-negotiation.ts`      | Reads an `Accept` header as RFC 9110 defines it, and chooses between a page and its copy           |
 | `cloudflare.config.ts` (Worker config) | Names the Worker, its asset binding and the routes it handles                                      |
@@ -368,6 +369,8 @@ The workflow can be run by hand from the Actions tab, for every page, or for the
 
 - `/llms.txt` says what the site is and links to every page's Markdown, in reading order.
 - `/llms-full.txt` is all of the pages in one file.
+
+The records the pages are built from are also written as JSON, by the routes in `src/pages/data/`: `/data/flows.json`, `/data/standards.json`, `/data/history.json` and `/data/implementations.json`. Each opens the same way, from `src/lib/data-files.ts`: what it holds, the month the data was last checked, the license and where the source is. `/llms.txt` lists them from that opening, in a section of its own. A file says only what its pages say: what is kept for a record's reviewers, such as a source's copied passage, is left out. Any origin may read them, by a rule in `public/_headers`. `test/build/data-files.test.mjs` checks that every reference in them resolves, and `test/worker/negotiation.test.mjs` how they are sent.
 
 A reader is offered the copy too. The footer of every page that has one links to it, and with the script a button copies it, for pasting into an assistant. On the documentation sites that have published what their readers press, copying the page as Markdown is pressed far more than anything else offered beside it. The button is not printed.
 
