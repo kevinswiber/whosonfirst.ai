@@ -111,9 +111,10 @@ npm run standards:citations
 
 A flow page that names a version in its own sentence reads the name from the log, with `current`, `currentDate` and `cited` from `src/data/history/says.ts`, so it needs no edit when a draft moves. One thing is still stated by hand, because it is neither: the revisions a flow page was reviewed against.
 
-| The site says                                                                                                           | Where                                                                                                              |
-| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| AAuth is at revision -11, which added the person token and the five access modes, and builds on HTTP Signature Keys -09 | `standards.ts` (`aauth-hardt`, `signature-key`); `flows/aauth.ts` (every step, the comparison, cautions and notes) |
+| The site says                                                                                                                    | Where                                                                                                              |
+| -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| AAuth is at revision -11, which added the person token and the five access modes, and builds on HTTP Signature Keys -09          | `standards.ts` (`aauth-hardt`, `signature-key`); `flows/aauth.ts` (every step, the comparison, cautions and notes) |
+| Attestation-based client authentication -12 lets a DPoP proof serve as its proof of possession, as `attest_jwt_client_auth_dpop` | `standards.ts` (`attestation-client-auth`); `flows/dpop.ts` (notes)                                                |
 
 ### Projects with releases
 
