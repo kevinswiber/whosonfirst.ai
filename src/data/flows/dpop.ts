@@ -23,7 +23,7 @@ Demonstrating Proof of Possession (DPoP) fixes the cash problem at the applicati
   watchOut: [
     "DPoP protects the token, not the key. If the private key sits in the same file as the token, the thief takes both. Use a platform keystore or non-exportable key where one exists.",
     "It does not stop a compromised agent from *using* its own key. It stops a token from being useful somewhere else.",
-    "DPoP does not say which software is calling. Any program can make a key pair, and RFC 9449 says the mechanism “is not a client authentication method”. A proof shows that the sender holds the key a token was bound to, and nothing about what the sender is.",
+    "DPoP does not tell a server which software is calling. Any program can make a key pair, and RFC 9449 says DPoP “is not a client authentication method”. [Client attestation](#dpop-and-client-attestation) is one way to add that.",
     "Both the authorization server and the resource server must support it. A resource server that ignores the binding and accepts the token as a plain bearer token has gained nothing.",
     "Keep the signing operation away from the model, not only the key. An agent that can be talked into signing can make proofs in advance for someone else to use. A nonce from the server limits how far ahead a proof can be made.",
     "Proofs are tied to method and URL, and servers may require a nonce. Clock skew and proxies that rewrite URLs are the usual sources of trouble.",
@@ -161,7 +161,7 @@ DPoP: eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7…`,
     rfc8705: "optional", // mutual TLS, offered as the other way to bind a token to a key; no step uses it
     rfc9700: "background", // recommends sender-constrained tokens, by this or by mutual TLS; not named on this page
     "mcp-dpop": "background", // a draft profile of this flow for MCP, in the note; no step depends on it
-    "attestation-client-auth": "optional", // an addition: an attester vouches for the DPoP key, in the note; no step uses it
+    "attestation-client-auth": "optional", // an addition: the publisher’s backend vouches for the DPoP key, in the note; no step uses it
   },
   related: [
     "authorization-code-pkce",
@@ -177,11 +177,11 @@ DPoP: eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7…`,
     },
     {
       title: "DPoP and client attestation",
-      body: `A DPoP key says nothing about the software that holds it. [Attestation-Based Client Authentication](/standards/#attestation-client-auth), a draft of the OAuth working group, adds that part. A client attester, such as the client’s own backend, issues a statement that names the client and carries a public key. The installed copy then proves that it holds the private key. The draft counts a client that authenticates this way as confidential.
+      body: `A DPoP proof shows that the caller holds a key. It does not show which software the caller is. [Attestation-Based Client Authentication](/standards/#attestation-client-auth), a draft of the OAuth working group, adds that. The agent’s publisher runs a backend that signs a statement vouching for one instance of the agent and its public key. The instance sends that statement to the authorization server and proves that it holds the private key.
 
-In ${current("attestation-client-auth")} that proof can be the DPoP proof itself. The attested key and the DPoP key are then one key pair, and a request carries one proof where it would carry two. The access token is then bound to a key the attester vouched for, and the draft requires the refresh token to be bound to that key too. An authorization server advertises this as \`attest_jwt_client_auth_dpop\`, among the client authentication methods in its metadata. The draft names the cost: client authentication and token binding share a key, which may not suit every deployment. The two also work side by side, with the draft’s own proof and a DPoP key that need not be the attested one.
+A DPoP proof can be that proof. One key then does both jobs, and the token is bound to a key the publisher’s backend vouched for. An authorization server advertises support in its metadata, as the client authentication method \`attest_jwt_client_auth_dpop\`. The draft names the cost: client authentication and token binding share a key, which may not suit every deployment.
 
-The draft does not say what evidence the copy gives its attester, or how an authorization server comes to trust one. No step on this page depends on it.`,
+The draft does not say how the backend checks an instance before it vouches for it, or how an authorization server comes to trust the backend. This note follows ${current("attestation-client-auth")}. No step on this page depends on the draft.`,
     },
     {
       title: "DPoP in MCP",
