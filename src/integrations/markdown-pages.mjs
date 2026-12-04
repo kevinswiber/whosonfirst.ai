@@ -7,7 +7,8 @@
  * address the page's own `<link rel="alternate" type="text/markdown">` names:
  * /flows/dpop/ has /flows/dpop/index.md. Two more files are made from those:
  *
- *   /llms.txt        what the site is and a link to every page's Markdown
+ *   /llms.txt        what the site is, a link to every page's Markdown, and
+ *                    the site's data as JSON, from src/pages/data/
  *   /llms-full.txt   all of the pages in one file, in reading order
  *
  * The Markdown is made from the page as built, never from the data behind it, so
@@ -16,7 +17,13 @@
  * what is kept. One drawing has a form in text of its own: a sequence diagram
  * is given again as Mermaid, read from the drawing, above the steps in words.
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import rehypeParse from "rehype-parse";
@@ -696,6 +703,30 @@ const SECTIONS = [
   { title: "Optional", match: /^\/about\/$/ },
 ];
 
+/**
+ * The site's data as JSON, each file with the description it opens with, for
+ * /llms.txt. The files are written by src/pages/data/ before this runs. It
+ * goes before "Optional", the section a reader may skip.
+ */
+function dataSection(root, site) {
+  const dir = join(root, "data");
+  if (!existsSync(dir)) return [];
+  const files = readdirSync(dir)
+    .filter((name) => name.endsWith(".json"))
+    .sort();
+  const lines = files.map((name) => {
+    const { description } = JSON.parse(readFileSync(join(dir, name), "utf8"));
+    if (!description)
+      throw new Error(`markdown-pages: /data/${name} has no description`);
+    return `- [${name}](${new URL(`/data/${name}`, site).href}): ${description}`;
+  });
+  return lines.length
+    ? [
+        `## Data\n\nThe records the pages are built from, as JSON. Each file says the month it was last checked against its sources, and links each record to the page it is on.\n\n${lines.join("\n")}`,
+      ]
+    : [];
+}
+
 export default function markdownPages() {
   let site;
   return {
@@ -750,7 +781,10 @@ export default function markdownPages() {
           `Each link below is the Markdown form of a page on the site. The same address without \`index.md\` is the page itself, and is the one to cite. All of the pages in one file: ${new URL("/llms-full.txt", site).href}`,
           ...sections
             .filter((s) => s.pages.length)
-            .map((s) => `## ${s.title}\n\n${s.pages.map(link).join("\n")}`),
+            .flatMap((s) => [
+              ...(s.title === "Optional" ? dataSection(root, site) : []),
+              `## ${s.title}\n\n${s.pages.map(link).join("\n")}`,
+            ]),
         ].join("\n\n");
         writeFileSync(join(root, "llms.txt"), `${llms}\n`);
 

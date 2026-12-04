@@ -199,6 +199,21 @@ test("a file answers as itself, whatever the request asks for", async () => {
   }
 });
 
+test("the site's data answers as JSON, which a page on any origin may read", async () => {
+  for (const name of ["flows", "standards", "history", "implementations"]) {
+    const path = `/data/${name}.json`;
+    const answer = await ask(path, {
+      Accept: "text/markdown",
+      Origin: "https://example.com",
+    });
+    const body = await answer.json();
+    assert.equal(answer.status, 200, path);
+    assert.ok(type(answer).startsWith("application/json"), path);
+    assert.equal(answer.headers.get("access-control-allow-origin"), "*", path);
+    assert.ok(body.description, `${path} says what it holds`);
+  }
+});
+
 test("only a reading is negotiated", async () => {
   const answer = await ask(FLOW, { Accept: "text/markdown" }, "POST");
   await answer.arrayBuffer();

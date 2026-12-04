@@ -44,6 +44,10 @@
   Content-Type: application/atom+xml; charset=utf-8
   X-Robots-Tag: noindex
 
+# The site's data as JSON, which a page on any origin may read.
+/data/*
+  Access-Control-Allow-Origin: *
+
 # What each page is made from, for scripts/indexnow.mjs. It is not for reading.
 /sitemap-sources.json
   X-Robots-Tag: noindex
