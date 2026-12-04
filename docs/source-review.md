@@ -157,7 +157,7 @@ Statements about the future, or about a process that was unfinished at the last 
 | AAuth (Hardt): draft implementations are exploratory; the explorer and SDK must be checked separately against the pinned protocol        | `flows/aauth.ts` (cautions and source review); `docs/reviews/aauth-2026-11-12.md`     |
 | Mission-bound and actor drafts: individual, not adopted                                                                                  | `standards.ts` (`mission-bound`, `actor-profile`, `txn-tokens-agents`, `scim-agents`) |
 | Workload Authorization Grant: individual, not adopted; a poll at IETF 127 supported a call for adoption, and none has been issued        | `standards.ts` (`wag`); `flows/workload-identity-federation.ts` (notes)               |
-| Actor profile: a poll at IETF 127 supported bringing it for adoption in OAuth, and no call has been issued                               | `standards.ts` (`actor-profile`)                                                      |
+| Actor Profile: the OAuth adoption call opened December 3, 2026, with replies due December 17. The call covers Actor Profile only.        | `history/2026-12.ts` (`actor-profile`)                                                |
 | SD-JWT VC: approved by the IESG on December 1, 2026, in the RFC Editor queue; no RFC number yet                                          | `standards.ts` (`rfc9901`)                                                            |
 | AuthZEN obligations: split into a core and a standard types profile; the working group’s specifications page still links the old address | `standards.ts` (`authzen-obligations`)                                                |
 | MCP DPoP profile: an experimental extension in ext-auth; SEP-1932 has not merged, and it is in no released revision                      | `standards.ts` (`mcp-dpop`); `flows/dpop.ts` (notes)                                  |
@@ -310,6 +310,7 @@ The hosts a run reads from, one per line, in the form a Claude Code environment'
 
 ```text
 datatracker.ietf.org
+mailarchive.ietf.org
 author-tools.ietf.org
 www.rfc-editor.org
 openid.net
