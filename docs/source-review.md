@@ -114,7 +114,7 @@ A flow page that names a version in its own sentence reads the name from the log
 | The site says                                                                                                                    | Where                                                                                                              |
 | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | AAuth is at revision -11, which added the person token and the five access modes, and builds on HTTP Signature Keys -09          | `standards.ts` (`aauth-hardt`, `signature-key`); `flows/aauth.ts` (every step, the comparison, cautions and notes) |
-| Attestation-based client authentication -12 lets a DPoP proof serve as its proof of possession, as `attest_jwt_client_auth_dpop` | `standards.ts` (`attestation-client-auth`); `flows/dpop.ts` (notes)                                                |
+| Attestation-based client authentication -12 lets a DPoP proof serve as its proof of possession, as `attest_jwt_client_auth_dpop` | `standards.ts` (`attestation-client-auth`); `flows/dpop.ts` (notes); `pages/deployments/local.mdx`                 |
 
 ### Projects with releases
 
@@ -208,7 +208,7 @@ These pages describe products, and products change stage and name without notice
 
 **`src/pages/deployments/kubernetes.mdx`.** The table of features and stages, including the two rows marked Beta.
 
-**`src/pages/deployments/local.mdx`.** GitHub's default subject claim format for new repositories.
+**`src/pages/deployments/local.mdx`.** GitHub's default subject claim format for new repositories. Apple's statement that App Attest is not supported in an app running on a Mac: the page for `isSupported` on `DCAppAttestService`. What the page says of MCP belongs to the revision named in `mcp-authorization`: when the revision changes, reread that an authorization server may require “additional attestation mechanisms” and that the specification names none (authorization, security considerations).
 
 **`src/pages/deployments/gateways.mdx`.** Two kinds of claim.
 
@@ -347,6 +347,7 @@ auth0.com
 www.keycloak.org
 developer.hashicorp.com
 developers.cloudflare.com
+developer.apple.com
 platform.claude.com
 www.anthropic.com
 developers.openai.com
