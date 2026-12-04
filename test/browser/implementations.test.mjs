@@ -1027,7 +1027,8 @@ test("chosen products come back from the address, a part none fills says so, and
     await page.getByRole("status").textContent(),
     `${productIn("Keycloak").size} flows shown`,
   );
-  assert.doesNotMatch(page.url(), /Auth0/);
+  assert.doesNotMatch(page.url(), /product=Auth0/);
+  assert.match(page.url(), /[?&]hidden=Auth0(&|$)/, "unticked, still listed");
 
   // A name no record gives is not added: it stays a search.
   const search = page.getByRole("combobox", {
@@ -1052,6 +1053,99 @@ test("chosen products come back from the address, a part none fills says so, and
   assert.equal(
     await page.getByRole("status").textContent(),
     `${FLOWS.length} flows shown`,
+  );
+});
+
+test("an unticked product stays in the list after a reload, and a removed one does not", async (t) => {
+  const ctx = await site.context();
+  t.after(() => ctx.close());
+  const page = await ctx.newPage();
+  await open(
+    page,
+    site.url("/implementations/?product=Keycloak&product=Auth0&product=Okta"),
+  );
+  const yours = page.getByRole("group", { name: "Your products" });
+  const status = page.getByRole("status");
+  const listed = () =>
+    yours
+      .getByRole("checkbox")
+      .evaluateAll((boxes) => boxes.map((box) => [box.value, box.checked]));
+
+  await yours.getByRole("checkbox", { name: "Auth0", exact: true }).uncheck();
+  await open(page, page.url());
+  assert.deepEqual(await listed(), [
+    ["Keycloak", true],
+    ["Auth0", false],
+    ["Okta", true],
+  ]);
+  const shownBoth = new Set([
+    ...productIn("Keycloak").keys(),
+    ...productIn("Okta").keys(),
+  ]).size;
+  assert.equal(await status.textContent(), `${shownBoth} flows shown`);
+  // ticking it again shows it again
+  await yours.getByRole("checkbox", { name: "Auth0", exact: true }).check();
+  assert.match(page.url(), /[?&]product=Auth0(&|$)/);
+  assert.doesNotMatch(page.url(), /hidden=/);
+
+  // Each product has a button, named for it, that takes it off the list from
+  // the keyboard, and focus moves to the next product's button.
+  const remove = yours.getByRole("button", { name: "Remove Auth0" });
+  await remove.focus();
+  await page.keyboard.press("Enter");
+  assert.deepEqual(await listed(), [
+    ["Keycloak", true],
+    ["Okta", true],
+  ]);
+  assert.ok(
+    await yours
+      .getByRole("button", { name: "Remove Okta" })
+      .evaluate((el) => el === document.activeElement),
+  );
+  assert.doesNotMatch(page.url(), /Auth0/);
+  assert.equal(await status.textContent(), `${shownBoth} flows shown`);
+  await open(page, page.url());
+  assert.deepEqual(await listed(), [
+    ["Keycloak", true],
+    ["Okta", true],
+  ]);
+
+  // The last one removed hides the list and returns focus to the search.
+  await yours.getByRole("button", { name: "Remove Okta" }).press("Enter");
+  await yours.getByRole("button", { name: "Remove Keycloak" }).press("Enter");
+  assert.equal(await yours.count(), 0);
+  assert.ok(
+    await page
+      .getByRole("combobox", { name: "Search by flow, product or role" })
+      .evaluate((el) => el === document.activeElement),
+  );
+  assert.equal(await status.textContent(), `${FLOWS.length} flows shown`);
+  assert.equal(new URL(page.url()).search, "");
+});
+
+test("a product hidden in the address is listed unticked, and shown wins when it is named both ways", async (t) => {
+  const ctx = await site.context();
+  t.after(() => ctx.close());
+  const page = await ctx.newPage();
+  await open(
+    page,
+    site.url("/implementations/?hidden=Auth0&hidden=Keycloak&product=Keycloak"),
+  );
+  const yours = page.getByRole("group", { name: "Your products" });
+  assert.equal(
+    await yours
+      .getByRole("checkbox", { name: "Auth0", exact: true })
+      .isChecked(),
+    false,
+  );
+  assert.ok(
+    await yours
+      .getByRole("checkbox", { name: "Keycloak", exact: true })
+      .isChecked(),
+  );
+  assert.equal(
+    await page.getByRole("status").textContent(),
+    `${productIn("Keycloak").size} flows shown`,
   );
 });
 
