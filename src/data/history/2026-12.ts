@@ -185,4 +185,16 @@ export const events: HistoryEvent[] = [
       "Discussed in the HTTP working group at IETF 127, after its call for adoption on the list had failed. The minutes end on it: “Will sync w/ other groups and come back here if it seems useful”.",
     source: "https://datatracker.ietf.org/doc/minutes-127-httpbis/",
   },
+  {
+    entry: "actor-profile",
+    kind: "call",
+    date: "2026-12-03",
+    recorded: "2026-12-03",
+    summary:
+      "The OAuth chairs asked the working group whether to adopt draft-mcguinness-oauth-actor-profile-02, with replies due December 17. The call covers Actor Profile only.",
+    standing:
+      "Both documents remain individual drafts. The OAuth chairs opened a call for adoption of draft-mcguinness-oauth-actor-profile-02 on December 3, 2026, with replies due December 17. The call does not cover draft-mw-oauth-actor-chain-03.",
+    source:
+      "https://mailarchive.ietf.org/arch/msg/oauth/p_KbUTNAYJU_6oSPv6gfKFOOr4A/",
+  },
 ];
