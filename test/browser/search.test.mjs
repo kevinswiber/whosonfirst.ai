@@ -655,7 +655,11 @@ test("the four directory filters stay local and open a fresh site-search dialog"
     "standards",
   ]) {
     await open(page, site.url(`/${directory}/`));
-    await page.getByRole("searchbox").fill("unrepresented-query-zzzz");
+    // The implementations search suggests products, so it is a combobox.
+    const filter = page.getByRole(
+      directory === "implementations" ? "combobox" : "searchbox",
+    );
+    await filter.fill("unrepresented-query-zzzz");
     const jump = page.getByRole("link", { name: "Search the whole guide" });
     await jump.waitFor();
     const directoryURL = page.url();
@@ -665,10 +669,7 @@ test("the four directory filters stay local and open a fresh site-search dialog"
     assert.equal(page.url(), directoryURL);
     assert.equal(await dialog.getByRole("searchbox").inputValue(), "");
     await dialog.getByRole("button", { name: "Close search" }).click();
-    assert.equal(
-      await page.getByRole("searchbox").inputValue(),
-      "unrepresented-query-zzzz",
-    );
+    assert.equal(await filter.inputValue(), "unrepresented-query-zzzz");
   }
   assert.deepEqual(sent, []);
   await ctx.close();

@@ -42,7 +42,7 @@ const title = `${guide.short} implementations and deployment reports`;
       </div>
     </div>
     <div class="wrap evidence-body">
-      <ImplementationRecord profile={profile} />
+      <ImplementationRecord profile={profile} parties={Object.fromEntries(guide.participants.map((p) => [p.id, p.label]))} />
     </div>
   </article>
 </Base>
