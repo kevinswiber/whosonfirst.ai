@@ -49,6 +49,8 @@ const HISTORY = "src/data/history/";
 const GLOSSARY = "src/data/glossary.ts";
 const LESSONS = "src/data/learn/lessons.ts";
 const RECORDS = "src/data/implementations/records.ts";
+/** Names the records give one product or one maker in different flows. */
+const NAMES = "src/data/implementations/names.ts";
 
 /**
  * The data a lesson's figure is drawn from, where it is kept apart from the
@@ -177,12 +179,24 @@ const MADE_FROM: [
     /^\/deployments\/$/,
     () => ["src/pages/deployments/index.astro", "src/data/deployments.ts"],
   ],
+  // The directory's product filter lists the parties of each reviewed flow's
+  // diagram, from the flow's own file, and its suggestions take their names
+  // from the records and NAMES.
   [
     /^\/implementations\/$/,
-    () => ["src/pages/implementations/index.astro", RECORDS],
+    (_, site) => [
+      "src/pages/implementations/index.astro",
+      RECORDS,
+      NAMES,
+      ...site.records.map((slug) => `src/data/flows/${slug}.ts`),
+    ],
   ],
-  // A record's page is its entry in the records, and is as old as that entry.
-  [/^\/implementations\/([^/]+)\/$/, (slug) => [`${RECORDS}#${slug}`]],
+  // A record's page is its entry in the records, and is as old as that entry,
+  // or as the flow's file, which names the parties each product fills.
+  [
+    /^\/implementations\/([^/]+)\/$/,
+    (slug) => [`${RECORDS}#${slug}`, `src/data/flows/${slug}.ts`],
+  ],
 ];
 
 /**
@@ -225,11 +239,11 @@ export const NOT_FOLLOWED: Record<string, Record<string, string>> = {
   },
   "src/pages/implementations/index.astro": {
     "src/data/flows/index.ts":
-      "the names and groups of the flows it links to, and the names of their parties",
+      "the names and groups of the flows it links to; their parties are followed in each flow's own file",
   },
   "src/pages/implementations/[slug].astro": {
     "src/data/flows/index.ts":
-      "the name of the flow it links to, and the names of its parties",
+      "the name of the flow it links to; its parties are followed in the flow's own file",
   },
   "src/pages/learn/index.astro": {
     "src/data/flows/index.ts": "a count of the flows",

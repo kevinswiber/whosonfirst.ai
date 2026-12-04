@@ -158,9 +158,10 @@ test("a page was published when its own file was, however old the entries it sho
 
 // A record's page shows the day its evidence was reviewed, and that is not the
 // day the page last changed: a correction after a review changes the page.
-test("a record's page is made from its entry in the records, is as old as the entry and moves when it does", () => {
+test("a record's page is made from its entry in the records and its flow's file, is as old as the entry and moves when either does", () => {
   assert.deepEqual(madeFrom("/implementations/dpop/", site), [
     "src/data/implementations/records.ts#dpop",
+    "src/data/flows/dpop.ts",
   ]);
   const dates = datesFor(madeFrom("/implementations/dpop/", site), {
     "src/data/implementations/records.ts": { first: day(8), last: day(16) },
@@ -176,6 +177,38 @@ test("a record's page is made from its entry in the records, is as old as the en
   assert.equal(dates.published, day(11));
   assert.equal(dates.modified, day(14));
   assert.equal(dates.source, "src/data/implementations/records.ts");
+  // the flow's file names the parties each product fills
+  const renamed = datesFor(madeFrom("/implementations/dpop/", site), {
+    "src/data/implementations/records.ts#dpop": {
+      first: day(11),
+      last: day(14),
+    },
+    "src/data/flows/dpop.ts": { first: day(2), last: day(17) },
+  });
+  assert.equal(renamed.published, day(11));
+  assert.equal(renamed.modified, day(17));
+  assert.equal(renamed.source, "src/data/flows/dpop.ts");
+});
+
+test("the directory of records moves when a reviewed flow's parties or the names of products do", () => {
+  const sources = madeFrom("/implementations/", site);
+  assert.ok(sources.includes("src/data/flows/dpop.ts"));
+  assert.ok(!sources.includes("src/data/flows/gnap.ts"), "gnap has no record");
+  assert.ok(sources.includes("src/data/implementations/names.ts"));
+  assert.equal(
+    changed("/implementations/", {
+      "src/pages/implementations/index.astro": 10,
+      "src/data/flows/dpop.ts": 17,
+    }).modified,
+    day(17),
+  );
+  assert.equal(
+    changed("/implementations/", {
+      "src/pages/implementations/index.astro": 10,
+      "src/data/flows/gnap.ts": 17,
+    }).modified,
+    day(10),
+  );
 });
 
 test("a page is no older for an entry it only shows", () => {
