@@ -45,4 +45,21 @@ export const citations: Citation[] = [
     source:
       "https://www.ietf.org/archive/id/draft-hardt-oauth-aauth-protocol-11.txt",
   },
+  {
+    from: "spiffe-client-auth@-03",
+    to: "attestation-client-auth@-12",
+    kind: "normative",
+    how: "profiles",
+    source:
+      "https://www.ietf.org/archive/id/draft-ietf-oauth-spiffe-client-auth-03.txt",
+    note: "For a WIT-SVID, which is sent as the client attestation with that draft’s proof of possession.",
+  },
+  {
+    from: "client-attesters@-01",
+    to: "attestation-client-auth@-12",
+    kind: "normative",
+    how: "builds on",
+    source:
+      "https://www.ietf.org/archive/id/draft-mcguinness-oauth-client-attesters-01.txt",
+  },
 ];

@@ -197,4 +197,20 @@ export const events: HistoryEvent[] = [
     source:
       "https://mailarchive.ietf.org/arch/msg/oauth/p_KbUTNAYJU_6oSPv6gfKFOOr4A/",
   },
+  /* ───────────── Added to the tracker on 4 December 2026 ───────────── */
+  {
+    entry: "client-attesters",
+    kind: "baseline",
+    date: "2026-12-04",
+    recorded: "2026-12-04",
+    status: "draft",
+    standing:
+      "Individual draft, first published in September 2026. Not adopted.",
+    version: {
+      label: "-01",
+      name: "draft-mcguinness-oauth-client-attesters-01",
+      url: "https://www.ietf.org/archive/id/draft-mcguinness-oauth-client-attesters-01.txt",
+      date: "2026-11-02",
+    },
+  },
 ];
