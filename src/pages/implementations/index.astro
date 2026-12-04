@@ -21,8 +21,8 @@ const groups = byGroup().map((group) => ({
 const reviewed = groups
   .flatMap((group) => group.entries)
   .filter(({ profile }) => profile).length;
-// What the product picker offers: every product the records name, with its maker, and every
-// maker, which stands for all its products. The records do not name one product the same way
+// What the search suggests: every product the records name, with its maker, and every maker,
+// which stands for all its products. Choosing one adds it to the reader's products. The records do not name one product the same way
 // in every flow ("Keycloak", "Keycloak Standard Token Exchange V2"), so a choice matches an
 // entry whose product and maker together contain each of its words.
 const entries = groups
@@ -78,8 +78,16 @@ const partiesOf = (entry: (typeof groups)[number]["entries"][number]) =>
       <form class="evidence-controls" role="search" aria-label="Implementation directory" hidden>
         <label class="evidence-search">
           Search by flow, product or role
-          <input type="search" name="q" placeholder="e.g. Keycloak or client library" autocomplete="off" autocorrect="off" spellcheck="false" />
+          <input type="search" name="q" list="evidence-product-names" aria-describedby="evidence-search-hint" placeholder="e.g. Keycloak or client library" autocomplete="off" autocorrect="off" spellcheck="false" />
         </label>
+        <p class="evidence-search-hint" id="evidence-search-hint">Choose a suggested product or maker to add it to your products and see which parts of each flow it fills.</p>
+        <datalist id="evidence-product-names">
+          {products.map(({ value, label }) => <option value={value} label={label || undefined} />)}
+        </datalist>
+        <fieldset class="evidence-products" hidden>
+          <legend>Your products</legend>
+          <ul class="evidence-chosen" role="list"></ul>
+        </fieldset>
         <details class="evidence-facets" open>
           <summary>
             <span>Filters</span>
@@ -94,17 +102,6 @@ const partiesOf = (entry: (typeof groups)[number]["entries"][number]) =>
                 <em data-count-for={group.id}><span class="evidence-group-total">{group.flows.length}</span><span class="visually-hidden"> matching flows</span></em>
               </label>
             ))}
-          </fieldset>
-          <fieldset class="evidence-products">
-            <legend>Your products</legend>
-            <label class="evidence-search evidence-product-add">
-              Add a product or its maker
-              <input type="text" name="add" list="evidence-product-names" placeholder="e.g. Keycloak" autocomplete="off" autocorrect="off" spellcheck="false" />
-            </label>
-            <datalist id="evidence-product-names">
-              {products.map(({ value, label }) => <option value={value} label={label || undefined} />)}
-            </datalist>
-            <ul class="evidence-chosen" role="list"></ul>
           </fieldset>
           <button class="btn small ghost" type="reset">Clear filters</button>
         </details>
@@ -261,8 +258,8 @@ const partiesOf = (entry: (typeof groups)[number]["entries"][number]) =>
       const form = this.querySelector<HTMLFormElement>('form')!;
       const input = form.querySelector<HTMLInputElement>('input[type="search"]')!;
       const checks = [...form.querySelectorAll<HTMLInputElement>('input[name="group"]')];
-      const add = form.querySelector<HTMLInputElement>('input[name="add"]')!;
       const chosen = form.querySelector<HTMLUListElement>('.evidence-chosen')!;
+      const yours = chosen.closest('fieldset')!;
       const pieces = this.querySelector<HTMLTemplateElement>('.evidence-parts-templates')!.content;
       const known = new Map(
         [...form.querySelectorAll<HTMLOptionElement>('#evidence-product-names option')].map((option) => [
@@ -290,6 +287,7 @@ const partiesOf = (entry: (typeof groups)[number]["entries"][number]) =>
           item.querySelector('span')!.textContent = name;
           chosen.append(item);
         }
+        yours.hidden = false;
         return true;
       };
       const facets = form.querySelector<HTMLDetailsElement>('.evidence-facets')!;
@@ -383,7 +381,7 @@ const partiesOf = (entry: (typeof groups)[number]["entries"][number]) =>
         }
         count.textContent = `${shown} ${shown === 1 ? 'flow' : 'flows'} shown`;
         empty.hidden = shown > 0;
-        active.textContent = selected.length + mine.size ? `${selected.length + mine.size} on` : '';
+        active.textContent = selected.length ? `${selected.length} on` : '';
         if (updateURL) {
           const params = new URLSearchParams();
           if (input.value.trim()) params.set('q', input.value.trim());
@@ -400,7 +398,7 @@ const partiesOf = (entry: (typeof groups)[number]["entries"][number]) =>
       for (const check of checks) check.checked = selected.includes(check.value);
       for (const product of params.getAll('product')) choose(product);
       const place = () => {
-        facets.open = !narrow.matches || checks.some((check) => check.checked) || picked().length > 0;
+        facets.open = !narrow.matches || checks.some((check) => check.checked);
       };
       narrow.addEventListener('change', place);
       place();
@@ -408,25 +406,17 @@ const partiesOf = (entry: (typeof groups)[number]["entries"][number]) =>
       const clear = () => {
         input.value = '';
         for (const check of checks) check.checked = false;
-        add.value = '';
         chosen.replaceChildren();
+        yours.hidden = true;
         filter();
       };
-      const adding = () => {
-        if (choose(add.value)) {
-          add.value = '';
-          filter();
-        }
-      };
-      add.addEventListener('change', adding);
-      // Choosing a suggestion adds it at once; typing waits for Enter or leaving the field.
-      add.addEventListener('input', (event) => {
-        if (!(event instanceof InputEvent) || event.inputType === 'insertReplacementText') adding();
+      // Choosing one of the search's suggestions adds that product to the reader's own and
+      // empties the box. Words typed stay a search, Enter included.
+      input.addEventListener('input', (event) => {
+        const suggestion = !(event instanceof InputEvent) || event.inputType === 'insertReplacementText';
+        if (suggestion && choose(input.value)) input.value = '';
       });
-      form.addEventListener('submit', (event) => {
-        event.preventDefault();
-        if (document.activeElement === add) adding();
-      });
+      form.addEventListener('submit', (event) => event.preventDefault());
       form.addEventListener('input', () => {
         filter();
         // Keep results in view when the sticky sidebar narrows a long list.
@@ -505,6 +495,8 @@ const partiesOf = (entry: (typeof groups)[number]["entries"][number]) =>
     color: var(--fg);
   }
   .evidence-search input::placeholder { color: var(--fg-subtle); }
+  /* The hint under the box says it suggests products; the arrow only narrows it. */
+  .evidence-search input::-webkit-calendar-picker-indicator { display: none !important; }
   .evidence-controls fieldset { border: 0; padding: 0; margin: 1.2rem 0 0; }
   .evidence-controls legend {
     font-family: var(--font-label);
@@ -575,7 +567,8 @@ const partiesOf = (entry: (typeof groups)[number]["entries"][number]) =>
       font-weight: 500;
       color: var(--fg-muted);
     }
-    .evidence-controls fieldset { display: flex; flex-wrap: wrap; gap: 0.1rem 1.1rem; }
+    .evidence-controls fieldset,
+    .evidence-chosen { display: flex; flex-wrap: wrap; gap: 0.1rem 1.1rem; }
     .evidence-opt em { margin-left: 0; }
   }
   .evidence-count {
@@ -656,8 +649,14 @@ const partiesOf = (entry: (typeof groups)[number]["entries"][number]) =>
   .evidence-actions p { margin: 0; }
   .evidence-details-link { font-weight: 600; }
   .evidence-matches { margin-top: 0.8rem; }
-  .evidence-product-add { margin-top: 0.1rem; }
-  .evidence-chosen { margin: 0.4rem 0 0; padding: 0; list-style: none; }
+  .evidence-search-hint {
+    margin: 0.35rem 0 0;
+    color: var(--fg-muted);
+    font-size: 0.82rem;
+  }
+  .evidence-controls .evidence-products { margin-top: 0.9rem; }
+  .evidence-controls .evidence-products[hidden] { display: none; }
+  .evidence-chosen { margin: 0; padding: 0; list-style: none; }
   .evidence-stack {
     margin-top: 0.8rem;
     padding: 0.8rem 0 0.2rem;

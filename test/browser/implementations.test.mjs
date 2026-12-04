@@ -142,7 +142,7 @@ test("search links to exact entries and keeps product and role together", async 
   t.after(() => ctx.close());
   const page = await ctx.newPage();
   await open(page, site.url("/implementations/"));
-  const input = page.getByRole("searchbox", {
+  const input = page.getByRole("combobox", {
     name: "Search by flow, product or role",
   });
   const count = page.getByRole("status");
@@ -191,10 +191,12 @@ test("directory search resets from the keyboard and print shows the full overvie
   t.after(() => ctx.close());
   const page = await ctx.newPage();
   await open(page, site.url("/implementations/"));
-  const input = page.getByRole("searchbox", {
+  const input = page.getByRole("combobox", {
     name: "Search by flow, product or role",
   });
-  assert.equal(await page.getByRole("combobox").count(), 0);
+  // The search is the only box: it suggests products, and nothing else does.
+  assert.equal(await page.getByRole("combobox").count(), 1);
+  assert.equal(await page.getByRole("textbox").count(), 0);
   const count = page.getByRole("status");
   await input.fill("no matching implementation");
   assert.equal(await count.textContent(), "0 flows shown");
@@ -238,7 +240,7 @@ test("search shows every matching entry, including when the query names the flow
   t.after(() => ctx.close());
   const page = await ctx.newPage();
   await open(page, site.url("/implementations/"));
-  const input = page.getByRole("searchbox", {
+  const input = page.getByRole("combobox", {
     name: "Search by flow, product or role",
   });
   await input.fill("dpop authorization server");
@@ -593,7 +595,7 @@ for (const viewport of [
     const page = await ctx.newPage();
     await open(page, site.url("/implementations/"));
     const facets = page.locator(".evidence-facets");
-    const input = page.getByRole("searchbox", {
+    const input = page.getByRole("combobox", {
       name: "Search by flow, product or role",
     });
     const groupIds = async () =>
@@ -712,7 +714,7 @@ for (const viewport of [
     const page = await ctx.newPage();
     await open(page, site.url("/implementations/"));
     await page
-      .getByRole("searchbox", { name: "Search by flow, product or role" })
+      .getByRole("combobox", { name: "Search by flow, product or role" })
       .fill("keycloak");
     const mcp = page.locator("#mcp-authorization");
     assert.ok(!(await mcp.locator(".evidence-overview").isVisible()));
@@ -753,7 +755,7 @@ for (const viewport of [
     assert.match(await page.locator(":target").textContent(), /Experimental/);
 
     await open(page, site.url("/implementations/"));
-    const input = page.getByRole("searchbox", {
+    const input = page.getByRole("combobox", {
       name: "Search by flow, product or role",
     });
     await input.fill("keycloak");
@@ -882,6 +884,21 @@ const wordsOf = (text) =>
  * The flows a chosen name has implementation entries in, and the parties they
  * fill there: an entry matches when its product and maker contain every word.
  */
+/**
+ * Choose one of the search's suggestions, as a browser does when a reader picks
+ * an option of its list: it puts the option's value in the box and says so.
+ */
+const suggest = (input, value) =>
+  input.evaluate((element, chosen) => {
+    element.value = chosen;
+    element.dispatchEvent(
+      new InputEvent("input", {
+        bubbles: true,
+        inputType: "insertReplacementText",
+        data: chosen,
+      }),
+    );
+  }, value);
 const productIn = (name) => {
   const flows = new Map();
   for (const profile of published)
@@ -895,26 +912,50 @@ const productIn = (name) => {
   return flows;
 };
 
-test("the product filter keeps the flows a product is in, and says which part it fills", async (t) => {
+test("a product chosen from the search's suggestions keeps the flows it is in, and says which part it fills", async (t) => {
   const ctx = await site.context();
   t.after(() => ctx.close());
   const page = await ctx.newPage();
   await open(page, site.url("/implementations/"));
-  const add = page.getByRole("combobox", {
-    name: "Add a product or its maker",
+  const search = page.getByRole("combobox", {
+    name: "Search by flow, product or role",
   });
+  const yours = page.getByRole("group", { name: "Your products" });
   const expected = productIn("Keycloak");
   assert.ok(expected.size > 2, "Keycloak is in several flows");
-
-  await add.fill("keycloak");
-  await add.press("Enter");
-  assert.equal(await add.inputValue(), "", "the field empties once added");
   assert.ok(
+    (await search.getAttribute("aria-describedby"))
+      .split(" ")
+      .includes(await page.locator(".evidence-search-hint").getAttribute("id")),
+    "the search says what choosing a suggestion does",
+  );
+  assert.equal(
     await page
+      .locator(
+        `datalist#${await search.getAttribute("list")} option[value="Keycloak"]`,
+      )
+      .count(),
+    1,
+  );
+  assert.equal(await yours.count(), 0, "no products until one is chosen");
+
+  // Words typed stay a search, Enter included.
+  await search.fill("keycloak");
+  await search.press("Enter");
+  assert.equal(await search.inputValue(), "keycloak");
+  assert.equal(await yours.count(), 0);
+  assert.doesNotMatch(page.url(), /product=/);
+  assert.equal(await page.locator(".evidence-stack:visible").count(), 0);
+
+  await suggest(search, "Keycloak");
+  assert.equal(await search.inputValue(), "", "the box empties once added");
+  assert.ok(
+    await yours
       .getByRole("checkbox", { name: "Keycloak", exact: true })
       .isChecked(),
   );
   assert.match(page.url(), /[?&]product=Keycloak(&|$)/);
+  assert.doesNotMatch(page.url(), /[?&]q=/);
   assert.equal(
     await page.getByRole("status").textContent(),
     `${expected.size} flows shown`,
@@ -979,21 +1020,26 @@ test("chosen products come back from the address, a part none fills says so, and
   );
   assert.doesNotMatch(page.url(), /Auth0/);
 
-  // A name no record gives is not added.
-  const add = page.getByRole("combobox", {
-    name: "Add a product or its maker",
+  // A name no record gives is not added: it stays a search.
+  const search = page.getByRole("combobox", {
+    name: "Search by flow, product or role",
   });
-  await add.fill("No such product");
-  await add.press("Enter");
+  await suggest(search, "No such product");
   assert.equal(
     await page.locator('input[name="product"]').count(),
     2,
     "only the two products from the address",
   );
+  assert.equal(await search.inputValue(), "No such product");
+  assert.equal(await page.getByRole("status").textContent(), "0 flows shown");
 
   await page.getByRole("button", { name: "Clear filters" }).click();
   assert.equal(await page.locator('input[name="product"]').count(), 0);
   assert.equal(await page.locator(".evidence-stack:visible").count(), 0);
+  assert.equal(
+    await page.getByRole("group", { name: "Your products" }).count(),
+    0,
+  );
   assert.equal(
     await page.getByRole("status").textContent(),
     `${FLOWS.length} flows shown`,
