@@ -3,6 +3,7 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { publishProfile } from "../../src/data/implementations/model.ts";
+import { entriesFor } from "../../src/data/implementations/names.ts";
 import { profiles } from "../../src/data/implementations/records.ts";
 import { open, useBrowser } from "../support/browser.mjs";
 import { FLOWS } from "../support/site.mjs";
@@ -875,15 +876,6 @@ for (const javaScriptEnabled of [false, true])
   });
 
 const published = profiles.map(publishProfile);
-const wordsOf = (text) =>
-  text
-    .toLowerCase()
-    .split(/[^\p{L}\p{N}]+/u)
-    .filter(Boolean);
-/**
- * The flows a chosen name has implementation entries in, and the parties they
- * fill there: an entry matches when its product and maker contain every word.
- */
 /**
  * Choose one of the search's suggestions, as a browser does when a reader picks
  * an option of its list: it puts the option's value in the box and says so.
@@ -899,12 +891,22 @@ const suggest = (input, value) =>
       }),
     );
   }, value);
+/**
+ * The flows a chosen name has implementation entries in, and the parties they
+ * fill there: the product under each name the records give it, or everything
+ * its maker makes.
+ */
 const productIn = (name) => {
+  const chosen = new Set(
+    entriesFor(
+      name,
+      published.flatMap((profile) => profile.implementations),
+    ),
+  );
   const flows = new Map();
   for (const profile of published)
     for (const entry of profile.implementations) {
-      const has = new Set(wordsOf(`${entry.organization} ${entry.product}`));
-      if (!wordsOf(name).every((word) => has.has(word))) continue;
+      if (!chosen.has(entry.id)) continue;
       flows.set(profile.slug, [
         ...new Set([...(flows.get(profile.slug) ?? []), ...entry.parties]),
       ]);
@@ -940,12 +942,19 @@ test("a product chosen from the search's suggestions keeps the flows it is in, a
   assert.equal(await yours.count(), 0, "no products until one is chosen");
 
   // Words typed stay a search, Enter included.
+  const add = page.getByRole("button", {
+    name: "Add “Keycloak” to your products",
+  });
+  await search.fill("keyc");
+  assert.equal(await add.count(), 0, "nothing to add for part of a name");
   await search.fill("keycloak");
   await search.press("Enter");
   assert.equal(await search.inputValue(), "keycloak");
   assert.equal(await yours.count(), 0);
   assert.doesNotMatch(page.url(), /product=/);
   assert.equal(await page.locator(".evidence-stack:visible").count(), 0);
+  // A name typed in full is offered, as choosing its own suggestion changes nothing.
+  assert.ok(await add.isVisible());
 
   await suggest(search, "Keycloak");
   assert.equal(await search.inputValue(), "", "the box empties once added");
@@ -982,7 +991,7 @@ test("a product chosen from the search's suggestions keeps the flows it is in, a
     );
     assert.match(
       await record.locator(".evidence-stack-caveat").textContent(),
-      /not tested together, unless a deployment report says so/,
+      /^Each product documents its own part\. Listing products in different parts does not establish that they were tested together\./,
       slug,
     );
   }
@@ -1044,6 +1053,164 @@ test("chosen products come back from the address, a part none fills says so, and
     await page.getByRole("status").textContent(),
     `${FLOWS.length} flows shown`,
   );
+});
+
+test("a name typed in full is added with its button, and the box empties", async (t) => {
+  const ctx = await site.context();
+  t.after(() => ctx.close());
+  const page = await ctx.newPage();
+  await open(page, site.url("/implementations/"));
+  const search = page.getByRole("combobox", {
+    name: "Search by flow, product or role",
+  });
+  await search.fill("Keycloak");
+  await page
+    .getByRole("button", { name: "Add “Keycloak” to your products" })
+    .click();
+  assert.equal(await search.inputValue(), "");
+  assert.ok(
+    await page
+      .getByRole("group", { name: "Your products" })
+      .getByRole("checkbox", { name: "Keycloak", exact: true })
+      .isChecked(),
+  );
+  assert.ok(await search.evaluate((el) => el === document.activeElement));
+  assert.equal(
+    await page.getByRole("button", { name: /to your products$/ }).count(),
+    0,
+  );
+  // nor is a product already chosen offered again
+  await search.fill("keycloak");
+  assert.equal(
+    await page.getByRole("button", { name: /to your products$/ }).count(),
+    0,
+  );
+  assert.equal(
+    await search.inputValue(),
+    "keycloak",
+    "the words stay a search",
+  );
+  assert.match(page.url(), /[?&]q=keycloak(&|$)/);
+});
+
+test("every suggestion's label starts with its own name, which Firefox shows and filters by", async (t) => {
+  const ctx = await site.context();
+  t.after(() => ctx.close());
+  const page = await ctx.newPage();
+  await open(page, site.url("/implementations/"));
+  const options = await page
+    .locator("#evidence-product-names option")
+    .evaluateAll((all) => all.map((o) => [o.value, o.label]));
+  assert.ok(options.length > 100);
+  for (const [value, label] of options)
+    assert.ok(label.startsWith(`${value} · `), `${value}: ${label}`);
+  const labels = new Map(options);
+  assert.equal(labels.get("AWS CLI v2"), "AWS CLI v2 · Amazon Web Services");
+  assert.equal(
+    labels.get("Amazon Web Services"),
+    "Amazon Web Services · everything it makes",
+  );
+});
+
+test("a choice matches a product by its names and a maker by its organization, not by words", async (t) => {
+  const ctx = await site.context();
+  t.after(() => ctx.close());
+  const page = await ctx.newPage();
+  const shown = () =>
+    page
+      .locator(records)
+      .evaluateAll((rows) => rows.map((row) => row.id).sort());
+  /** What each of a flow's parts is filled by, as its panel says. A product can fill several. */
+  const panel = (slug) =>
+    page
+      .locator(`#${slug} .evidence-stack-parts > div`)
+      .evaluateAll((rows) =>
+        Object.fromEntries(
+          rows
+            .filter((row) => row.querySelector("dd a"))
+            .map((row) => [
+              row.querySelector("dt").textContent,
+              [...row.querySelectorAll("dd a")].map((a) => a.textContent),
+            ]),
+        ),
+      );
+
+  // "Google" and "agent" are both in Agent Mesh's maker and in Agent
+  // Development Kit's, but neither is Google-Agent.
+  await open(page, site.url("/implementations/?product=Google-Agent"));
+  assert.deepEqual(await shown(), ["web-bot-auth"]);
+  assert.deepEqual(
+    [...new Set(Object.values(await panel("web-bot-auth")).flat())],
+    ["Google-Agent"],
+  );
+
+  // The device authorization record names the product "AWS CLI", for 2.22.0 and later.
+  await open(page, site.url("/implementations/?product=AWS%20CLI%20v2"));
+  assert.deepEqual(await shown(), [
+    "authorization-code-pkce",
+    "device-authorization",
+  ]);
+  assert.deepEqual(
+    [...new Set(Object.values(await panel("device-authorization")).flat())],
+    ["AWS CLI"],
+  );
+
+  // A maker is its organization: Google's open-source Agent Mesh project is not Google.
+  await open(page, site.url("/implementations/?product=Google"));
+  assert.deepEqual(await shown(), [
+    "access-revocation",
+    "agent-to-agent",
+    "dpop",
+    "web-bot-auth",
+    "workload-identity-federation",
+  ]);
+});
+
+test("the panel gives each product's release label and qualification, once", async (t) => {
+  const ctx = await site.context();
+  t.after(() => ctx.close());
+  const page = await ctx.newPage();
+  await open(
+    page,
+    site.url(
+      "/implementations/?product=oauth4webapi&product=Amazon%20Cognito%20user%20pools&product=Keycloak",
+    ),
+  );
+  const lines = await page
+    .locator("#authorization-code-pkce .evidence-stack-parts dd p")
+    .allTextContents();
+  for (const line of [
+    "oauth4webapi · v3.x supported",
+    "Amazon Cognito user pools · Stage unspecified",
+    "Keycloak · Supported",
+  ])
+    assert.ok(lines.includes(line), `${line} in ${lines.join(" | ")}`);
+  // an experimental release with a qualification: each said once
+  const exchange = await page
+    .locator("#cross-app-access .evidence-stack-parts dd p")
+    .allTextContents();
+  assert.ok(
+    exchange.includes(
+      "Keycloak ID-JAG receiver · Experimental receiver · Draft -01 receiver.",
+    ),
+    exchange.join(" | "),
+  );
+});
+
+test("the panel does not say products in different parts were not tested together", async (t) => {
+  const ctx = await site.context();
+  t.after(() => ctx.close());
+  const page = await ctx.newPage();
+  // The cli/oauth record says the project tested the library with GitHub.
+  await open(page, site.url("/implementations/?product=GitHub"));
+  const caveat = await page
+    .locator("#device-authorization .evidence-stack-caveat")
+    .textContent();
+  assert.match(
+    caveat,
+    /Listing products in different parts does not establish that they were tested together\./,
+  );
+  assert.doesNotMatch(caveat, /were not tested together/);
 });
 
 test("a full record says, without scripts, which parts of the flow each product fills", async (t) => {

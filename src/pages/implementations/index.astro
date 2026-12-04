@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import ImplementationEntries from "../../components/ImplementationEntries.astro";
 import {
+  entriesFor,
   evidenceDate,
   implementationProfile,
 } from "../../data/implementations";
@@ -22,24 +23,28 @@ const reviewed = groups
   .flatMap((group) => group.entries)
   .filter(({ profile }) => profile).length;
 // What the search suggests: every product the records name, with its maker, and every maker,
-// which stands for all its products. Choosing one adds it to the reader's products. The records do not name one product the same way
-// in every flow ("Keycloak", "Keycloak Standard Token Exchange V2"), so a choice matches an
-// entry whose product and maker together contain each of its words.
+// which stands for all its products. Choosing one adds it to the reader's products. Each
+// suggestion carries the entries it stands for (entriesFor), so a choice matches a product by
+// its name, or by another name the records give it in another flow, and a maker by its
+// organization. A label starts with the suggestion's own name: Firefox shows and filters by it.
 const entries = groups
   .flatMap((group) => group.entries)
   .flatMap(({ profile }) => profile?.implementations ?? []);
-const choices = new Map<string, { value: string; label: string }>();
+const makers = new Set(entries.map((entry) => entry.organization));
+const choices = new Map<
+  string,
+  { value: string; label: string; ids: string }
+>();
 for (const { product, organization } of entries)
-  choices.set(product.toLowerCase(), {
-    value: product,
-    label: product === organization ? "" : organization,
-  });
-for (const { organization } of entries)
-  if (!choices.has(organization.toLowerCase()))
-    choices.set(organization.toLowerCase(), {
-      value: organization,
-      label: "Everything it makes",
-    });
+  for (const name of [product, organization])
+    if (!choices.has(name.toLowerCase()))
+      choices.set(name.toLowerCase(), {
+        value: name,
+        label: makers.has(name)
+          ? `${name} · everything it makes`
+          : `${name} · ${organization}`,
+        ids: entriesFor(name, entries).join(" "),
+      });
 const products = [...choices.values()].sort((a, b) =>
   a.value.localeCompare(b.value, "en", { sensitivity: "base" }),
 );
@@ -81,8 +86,9 @@ const partiesOf = (entry: (typeof groups)[number]["entries"][number]) =>
           <input type="search" name="q" list="evidence-product-names" aria-describedby="evidence-search-hint" placeholder="e.g. Keycloak or client library" autocomplete="off" autocorrect="off" spellcheck="false" />
         </label>
         <p class="evidence-search-hint" id="evidence-search-hint">Choose a suggested product or maker to add it to your products and see which parts of each flow it fills.</p>
+        <p class="evidence-add" aria-live="polite"><button class="btn small ghost" type="button" hidden></button></p>
         <datalist id="evidence-product-names">
-          {products.map(({ value, label }) => <option value={value} label={label || undefined} />)}
+          {products.map(({ value, label, ids }) => <option value={value} label={label} data-entries={ids} />)}
         </datalist>
         <fieldset class="evidence-products" hidden>
           <legend>Your products</legend>
@@ -189,7 +195,7 @@ const partiesOf = (entry: (typeof groups)[number]["entries"][number]) =>
         <div data-part="panel">
           <p class="evidence-section-title">Your products in this flow</p>
           <dl class="evidence-stack-parts"></dl>
-          <p class="evidence-stack-caveat">Each product documents its own part. Products in different parts were not tested together, unless a deployment report says so.</p>
+          <p class="evidence-stack-caveat">Each product documents its own part. Listing products in different parts does not establish that they were tested together.</p>
         </div>
         <div data-part="row"><dt></dt><dd></dd></div>
         <p data-part="filler"><a></a><span class="evidence-stack-note"></span></p>
@@ -235,8 +241,10 @@ const partiesOf = (entry: (typeof groups)[number]["entries"][number]) =>
         const link = line.querySelector('a')!;
         link.textContent = item.dataset.name ?? '';
         link.href = item.querySelector('a')?.getAttribute('href') ?? record;
+        // Its release label and qualification, each once, as the record gives them.
         const note = line.querySelector<HTMLElement>('.evidence-stack-note')!;
-        if (item.dataset.note) note.textContent = ` · ${item.dataset.note}`;
+        const words = [item.dataset.release, item.dataset.qualification].filter(Boolean);
+        if (words.length) note.textContent = ` · ${words.join(' · ')}`;
         else note.remove();
         parts.append(line);
       }
@@ -261,19 +269,21 @@ const partiesOf = (entry: (typeof groups)[number]["entries"][number]) =>
       const chosen = form.querySelector<HTMLUListElement>('.evidence-chosen')!;
       const yours = chosen.closest('fieldset')!;
       const pieces = this.querySelector<HTMLTemplateElement>('.evidence-parts-templates')!.content;
+      // Each suggestion, by its name in lower case, with the entries it stands for.
       const known = new Map(
         [...form.querySelectorAll<HTMLOptionElement>('#evidence-product-names option')].map((option) => [
           option.value.toLowerCase(),
-          option.value,
+          { name: option.value, ids: (option.dataset.entries ?? '').split(' ').filter(Boolean) },
         ]),
       );
+      const offer = form.querySelector<HTMLButtonElement>('.evidence-add button')!;
       const picked = () =>
         [...chosen.querySelectorAll<HTMLInputElement>('input[name="product"]')]
           .filter((check) => check.checked)
           .map((check) => check.value);
       // A product is added once, as a box that can be unticked, and only if a record names it.
       const choose = (typed: string) => {
-        const name = known.get(typed.trim().toLowerCase());
+        const name = known.get(typed.trim().toLowerCase())?.name;
         if (!name) return false;
         const existing = [...chosen.querySelectorAll<HTMLInputElement>('input[name="product"]')].find(
           (check) => check.value === name,
@@ -334,7 +344,7 @@ const partiesOf = (entry: (typeof groups)[number]["entries"][number]) =>
       const filter = (updateURL = true) => {
         const selected = checks.filter((check) => check.checked).map((check) => check.value);
         const words = searchText(input.value).split(/\s+/).filter(Boolean);
-        const mine = new Set(picked());
+        const mine = new Set(picked().flatMap((name) => known.get(name.toLowerCase())?.ids ?? []));
         const contains = (text: string) => words.every((word) => text.includes(word));
         let shown = 0;
         for (const { element, counter, entries } of groups) {
@@ -346,11 +356,8 @@ const partiesOf = (entry: (typeof groups)[number]["entries"][number]) =>
             const matchingEntries = words.length > 0
               ? candidates.filter((candidate) => contains(candidate.text))
               : [];
-            const ours = products.filter((item) => {
-              const has = new Set(searchText(`${item.dataset.owner ?? ''} ${item.dataset.name ?? ''}`).split(/\s+/));
-              return [...mine].some((name) => searchText(name).split(/\s+/).filter(Boolean).every((word) => has.has(word)));
-            });
-            const matchesProducts = mine.size === 0 || ours.length > 0;
+            const ours = products.filter((item) => mine.has(item.dataset.id ?? ''));
+            const matchesProducts = picked().length === 0 || ours.length > 0;
             const matchesQuery = (matchesFlow || matchingEntries.length > 0) && matchesProducts;
             // Count flows before group selection, including those with several matching entries.
             if (matchesQuery) queryMatches++;
@@ -382,11 +389,16 @@ const partiesOf = (entry: (typeof groups)[number]["entries"][number]) =>
         count.textContent = `${shown} ${shown === 1 ? 'flow' : 'flows'} shown`;
         empty.hidden = shown > 0;
         active.textContent = selected.length ? `${selected.length} on` : '';
+        // A name typed in full can be added with a button: choosing a suggestion that is
+        // already what the box holds changes nothing, so a browser reports no choice.
+        const typed = known.get(input.value.trim().toLowerCase())?.name;
+        offer.hidden = !typed || picked().includes(typed);
+        offer.textContent = typed ? `Add “${typed}” to your products` : '';
         if (updateURL) {
           const params = new URLSearchParams();
           if (input.value.trim()) params.set('q', input.value.trim());
           for (const group of selected) params.append('group', group);
-          for (const product of mine) params.append('product', product);
+          for (const product of picked()) params.append('product', product);
           const query = params.toString();
           history.replaceState(null, '', `${location.pathname}${query ? `?${query}` : ''}${location.hash}`);
         }
@@ -415,6 +427,11 @@ const partiesOf = (entry: (typeof groups)[number]["entries"][number]) =>
       input.addEventListener('input', (event) => {
         const suggestion = !(event instanceof InputEvent) || event.inputType === 'insertReplacementText';
         if (suggestion && choose(input.value)) input.value = '';
+      });
+      offer.addEventListener('click', () => {
+        if (choose(input.value)) input.value = '';
+        filter();
+        input.focus();
       });
       form.addEventListener('submit', (event) => event.preventDefault());
       form.addEventListener('input', () => {
@@ -654,6 +671,9 @@ const partiesOf = (entry: (typeof groups)[number]["entries"][number]) =>
     color: var(--fg-muted);
     font-size: 0.82rem;
   }
+  .evidence-add { margin: 0; }
+  .evidence-controls .evidence-add .btn { margin-top: 0.5rem; }
+  .evidence-add .btn[hidden] { display: none; }
   .evidence-controls .evidence-products { margin-top: 0.9rem; }
   .evidence-controls .evidence-products[hidden] { display: none; }
   .evidence-chosen { margin: 0; padding: 0; list-style: none; }

@@ -27,8 +27,10 @@ const Entry = cards ? "a" : "div";
         data-name={searchable ? (entry.kind === 'implementation' ? entry.product : entry.organization) : undefined}
         data-owner={searchable && entry.kind === 'implementation' ? entry.organization : undefined}
         data-role={searchable ? (entry.kind === 'implementation' ? entry.role : entry.setting) : undefined}
+        data-id={searchable ? entry.id : undefined}
         data-parties={searchable && entry.kind === 'implementation' ? entry.parties.join(' ') : undefined}
-        data-note={searchable && qualification ? qualification : undefined}
+        data-release={searchable && entry.kind === 'implementation' ? entry.release.label : undefined}
+        data-qualification={searchable && entry.qualification ? entry.qualification : undefined}
       >
         <Entry class={cards ? "card" : undefined} href={cards ? href : undefined}>
           {cards ? (
