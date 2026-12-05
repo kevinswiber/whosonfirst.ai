@@ -11,6 +11,7 @@ import { agentToAgent } from "./agent-to-agent";
 import { authorizationCodePkce } from "./authorization-code-pkce";
 import { biscuitDelegation } from "./biscuit-delegation";
 import { ciba } from "./ciba";
+import { clientAttestation } from "./client-attestation";
 import { clientCredentials } from "./client-credentials";
 import { credentialBroker } from "./credential-broker";
 import { crossAppAccess } from "./cross-app-access";
@@ -56,6 +57,7 @@ export const flows: Flow[] = [
   oauthMtls,
   toolCallAuthorization,
   accessRevocation,
+  clientAttestation,
   credentialBroker,
 ];
 

@@ -216,9 +216,10 @@ test("directory search resets from the keyboard and print shows the full overvie
   await page.emulateMedia({ media: "print" });
   assert.equal(await page.locator(records).count(), FLOWS.length);
   assert.equal(await page.locator(".evidence-matches:visible").count(), 0);
+  // A flow outside the review says “Not reviewed” and has no overview to show.
   assert.equal(
     await page.locator(".evidence-overview:visible").count(),
-    FLOWS.length,
+    profiles.length,
   );
   assert.equal(
     await page

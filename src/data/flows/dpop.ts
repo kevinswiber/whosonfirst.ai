@@ -166,6 +166,7 @@ DPoP: eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7…`,
   related: [
     "authorization-code-pkce",
     "oauth-mtls",
+    "client-attestation",
     "spiffe-workload-identity",
     "wimse-workload-tokens",
     "credential-broker",
@@ -181,7 +182,7 @@ DPoP: eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7…`,
 
 A DPoP proof can be that proof. One key then does both jobs, and the token is bound to a key the publisher’s backend vouched for. An authorization server advertises support in its metadata, as the client authentication method \`attest_jwt_client_auth_dpop\`. The draft names the cost: client authentication and token binding share a key, which may not suit every deployment.
 
-The draft does not say how the backend checks an instance before it vouches for it, or how an authorization server comes to trust the backend. This note follows ${current("attestation-client-auth")}. No step on this page depends on the draft.`,
+The draft does not say how the backend checks an instance before it vouches for it, or how an authorization server comes to trust the backend. [Client attestation](/flows/client-attestation/) draws this arrangement step by step. This note follows ${current("attestation-client-auth")}. No step on this page depends on the draft.`,
     },
     {
       title: "DPoP in MCP",
