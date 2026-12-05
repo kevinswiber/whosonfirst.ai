@@ -11,10 +11,12 @@ const manifestPath = new URL("../.astro/search/manifest.json", import.meta.url);
 const indexed = (item) => item?.status === "completed" && item.chunks_count > 0;
 const pending = (item) => ["queued", "running"].includes(item?.status);
 
-// How long an item may stay in a failed state before the run gives up on it.
+// How long an item may stay at status "error" before the run gives up on it.
 // AI Search reports a passing failure, such as a rate limit in its vector
-// store, as status "error", and indexes the item again by itself: on 5
+// store, as that status, and indexes the item again by itself: on 5
 // December 2026 it did so about five minutes after each of two such errors.
+// Any other outcome that is not an indexed passage, such as "skipped" or
+// "completed" with no chunks, is final and stops the run at once.
 const ERROR_GRACE = 15 * 60_000;
 
 function checkRecords(records) {
@@ -95,8 +97,8 @@ function upload(record) {
 // unrelated items may already exist. Only this release is required to finish.
 // Then clear AI Search's cache: an answer cached from the earlier index can
 // leave out passages this release added, and new passages do not clear it.
-// An item that fails is given time to be indexed again before the run stops:
-// only one that stays failed is a failure of this release.
+// An item at status "error" is given time to be indexed again before the run
+// stops: only one that stays there is a failure of this release.
 export async function syncSearch(
   records,
   request,
@@ -129,6 +131,10 @@ export async function syncSearch(
         failedSince.delete(key);
         continue;
       }
+      if (item.status !== "error")
+        throw new Error(
+          `Indexing failed for ${key} (status ${item.status}). Rerun after correcting the item.`,
+        );
       if (!failedSince.has(key)) failedSince.set(key, now());
       if (now() - failedSince.get(key) >= ERROR_GRACE)
         throw new Error(

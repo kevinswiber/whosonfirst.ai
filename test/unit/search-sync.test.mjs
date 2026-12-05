@@ -130,6 +130,34 @@ test("an item Cloudflare reports as an error and then indexes again passes the p
   assert.match(lines.at(-1), /^Indexed 1 passages/);
 });
 
+test("an outcome other than an error is final, and stops the run at once", async () => {
+  for (const [status, chunks_count] of [
+    ["skipped", 0],
+    ["completed", 0],
+  ]) {
+    let reads = 0;
+    const lines = [];
+    const request = async (_path, options) => {
+      assert.equal(options, undefined);
+      return page([
+        ++reads === 1
+          ? { key: record.key, status: "running", chunks_count: 0 }
+          : { key: record.key, status, chunks_count },
+      ]);
+    };
+    await assert.rejects(
+      () =>
+        syncSearch([record], request, {
+          log: (line) => lines.push(line),
+          ...clock(),
+        }),
+      new RegExp(`Indexing failed for .* \\(status ${status}\\)\\. Rerun`),
+    );
+    assert.equal(reads, 2);
+    assert.doesNotMatch(lines.join("\n"), /reported an error/);
+  }
+});
+
 test("an item that fails twice is given the whole wait each time", async () => {
   // Eight minutes failed, indexing again, eight minutes failed, then indexed:
   // sixteen minutes failed in all, and never fifteen in a row.
