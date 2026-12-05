@@ -464,6 +464,7 @@ const usedKinds = [...new Set(steps.map((s) => s.kind))];
     narrative = false;
     timer: number | undefined;
     panelResize: ResizeObserver | undefined;
+    stepsResize: ResizeObserver | undefined;
     narrow = window.matchMedia('(max-width: 47.99rem)');
 
     connectedCallback() {
@@ -555,6 +556,19 @@ const usedKinds = [...new Set(steps.map((s) => s.kind))];
         width = next;
       });
       this.panelResize.observe(panel);
+      // A browser rounds the panel and the steps in it to whole pixels, each from
+      // a different corner. Where either is a fraction of a pixel tall, the two
+      // sums can differ by one on where the steps end, and a wheel turned at the
+      // last step stays in the panel and is not handed on to the page. The style
+      // sheet makes the panel a whole number of pixels tall. This does the same
+      // for what it holds, with a margin of less than a pixel after the steps.
+      const steps = this.querySelector<HTMLElement>('.flow-steps')!;
+      this.stepsResize = new ResizeObserver(() => {
+        const end = steps.getBoundingClientRect().bottom - panel.getBoundingClientRect().top - panel.clientTop + panel.scrollTop;
+        steps.style.marginBottom = `${Math.ceil(end) - end}px`;
+      });
+      this.stepsResize.observe(steps);
+      this.stepsResize.observe(this.querySelector('.flow-bar')!);
     }
 
     /** Set while the diagram, opened on a phone, has an entry of its own in the history. */
@@ -791,6 +805,7 @@ const usedKinds = [...new Set(steps.map((s) => s.kind))];
     disconnectedCallback() {
       this.stop();
       this.panelResize?.disconnect();
+      this.stepsResize?.disconnect();
       this.narrow.removeEventListener('change', this.setMode);
       window.removeEventListener('popstate', this.popped);
     }
@@ -812,6 +827,8 @@ const usedKinds = [...new Set(steps.map((s) => s.kind))];
   @media screen and (min-width: 48rem) {
     .flow[data-js]:not([data-all]) .flow-panel {
       max-height: calc(100dvh - 5.4rem - var(--here, 0rem));
+      /* a whole number of pixels, where a browser can round: the script above says why */
+      max-height: round(down, calc(100dvh - 5.4rem - var(--here, 0rem)), 1px);
       overflow-y: auto;
       scrollbar-width: thin;
     }

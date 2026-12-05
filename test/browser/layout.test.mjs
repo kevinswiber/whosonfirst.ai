@@ -142,6 +142,29 @@ for (const width of [768, 900, 1087]) {
         await page.mouse.wheel(0, 400);
         await page.waitForFunction((y) => scrollY > y, before);
       });
+      // A browser rounds the panel and the steps in it from different corners.
+      // Where either is a fraction of a pixel tall, the two sums can differ on
+      // where the steps end, and a wheel there stays in the panel. Whether it
+      // does depends on the fraction of a pixel the page happens to put the
+      // panel at, so the test above alone passes or fails by where that is.
+      test("the panel and the steps in it are each a whole number of pixels tall", async () => {
+        const tall = await page.evaluate(() => {
+          const panel = document.querySelector(".flow-panel");
+          const steps = panel.querySelector(".flow-steps");
+          return {
+            panel: panel.getBoundingClientRect().height,
+            steps:
+              steps.getBoundingClientRect().bottom +
+              Number.parseFloat(getComputedStyle(steps).marginBottom) -
+              panel.getBoundingClientRect().top +
+              panel.scrollTop,
+          };
+        });
+        assert.ok(
+          Number.isInteger(tall.panel) && Number.isInteger(tall.steps),
+          JSON.stringify(tall),
+        );
+      });
       // A diagram selection uses the same bounded narrative panel.
       test("diagram selection aligns its explanation inside the scrolling panel", async () => {
         await page.locator('svg .step[data-step="1"]').first().click();
