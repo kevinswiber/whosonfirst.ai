@@ -32,6 +32,10 @@ for (const theme of THEMES) {
         await open(page, site.url(FLOW));
         // with the supporting details open, as a reader who has read them has it
         await page.click("main .doc-details summary");
+        // The pointer is left where it pressed, and the page moves under it. A
+        // term that comes to rest there shows its own definition as soon as the
+        // one covering it closes, so the pointer waits in the corner, on no term.
+        await page.mouse.move(0, 0);
         count = await page.evaluate(() =>
           Number(document.querySelector(".flow").dataset.count),
         );
