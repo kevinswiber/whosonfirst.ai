@@ -281,7 +281,8 @@ const detailGroups = [
   <article>
   {/* The title and the opening in one column, and beside them the flow at a glance and when
       to use it. Each column stacks by itself, so the opening starts under the title however
-      tall the figure is. On a narrow screen they are one column, in this order. */}
+      tall the figure is. On a narrow screen they are one column, in this order. The Markdown
+      copy has no columns: it sets the figure's list after the opening (markdown-pages.mjs). */}
   <div class="wrap top">
     <div class="page-head">
       <h1>{flow.title}</h1>
@@ -292,6 +293,34 @@ const detailGroups = [
       <div class="prose">
         <Fragment set:html={block(flow.summary, g)} />
         <DocMeta based={based} lead={flow.noBasis} reviewed={REVIEWED} subject="Guide" groups={detailGroups} />
+        {
+          (taught || likened || compared.length > 0) && (
+            <ul class="ways-in">
+              {taught && (
+                <li>
+                  <strong>New to this?</strong>{' '}
+                  <a href={`/learn/${taught.slug}/`}>
+                    Lesson {lessons.indexOf(taught) + 1}: {taught.title}
+                  </a>{' '}
+                  covers the ground this builds on, in plain words.
+                </li>
+              )}
+              {likened && (
+                <li>
+                  <strong>Know <a href={`/flows/${likened.slug}/`}>{likened.short}</a>?</strong>{' '}
+                  This is the same, except that <Fragment set:html={inline(flow.like?.except ?? '')} />
+                </li>
+              )}
+              {compared.map((c) => (
+                <li>
+                  <strong>Weighing it against {c.other.short}?</strong>{' '}
+                  <a href={c.href}>{c.question}</a>{' '}
+                  answers that first, then sets the two against each other.
+                </li>
+              ))}
+            </ul>
+          )
+        }
       </div>
     </div>
     <div class="side">
@@ -301,34 +330,6 @@ const detailGroups = [
           {flow.fits.map((x) => <li set:html={inline(x, g)} />)}
         </ul>
       </section>
-      {
-        (taught || likened || compared.length > 0) && (
-          <ul class="ways-in">
-            {taught && (
-              <li>
-                <strong>New to this?</strong>{' '}
-                <a href={`/learn/${taught.slug}/`}>
-                  Lesson {lessons.indexOf(taught) + 1}: {taught.title}
-                </a>{' '}
-                covers the ground this builds on, in plain words.
-              </li>
-            )}
-            {likened && (
-              <li>
-                <strong>Know <a href={`/flows/${likened.slug}/`}>{likened.short}</a>?</strong>{' '}
-                This is the same, except that <Fragment set:html={inline(flow.like?.except ?? '')} />
-              </li>
-            )}
-            {compared.map((c) => (
-              <li>
-                <strong>Weighing it against {c.other.short}?</strong>{' '}
-                <a href={c.href}>{c.question}</a>{' '}
-                answers that first, then sets the two against each other.
-              </li>
-            ))}
-          </ul>
-        )
-      }
     </div>
   </div>
 
@@ -660,7 +661,7 @@ const detailGroups = [
     margin: 1.4rem 0 0;
     padding: 0;
     border-top: 1px solid var(--border);
-    font-size: 0.96rem;
+    font-size: 0.98rem;
   }
   .ways-in li {
     margin: 0;

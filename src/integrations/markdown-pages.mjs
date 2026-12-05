@@ -433,6 +433,21 @@ function prepare(main, page, site) {
     }
   });
 
+  // A flow at a glance stands beside the page's title, ahead of its opening.
+  // Text has no beside: read straight down, the opening would come under the
+  // figure's heading and read as part of it. Here it follows the opening.
+  visit(main, "element", (node) => {
+    const at = node.children.findIndex((c) => has(c, "section.glance"));
+    const opening = node.children.findIndex(
+      (c, i) => i > at && has(c, "div.intro"),
+    );
+    if (at < 0 || opening < 0) return;
+    const [glance] = node.children.splice(at, 1);
+    // with the figure out, this is the place after the opening
+    node.children.splice(opening, 0, glance);
+    return SKIP;
+  });
+
   // The sequence diagram is a drawing with a form in text: Mermaid.
   visit(main, "element", (node, index, parent) => {
     if (!has(node, "flow-stage")) return;
