@@ -245,6 +245,17 @@ function passages(page) {
       ]);
       return;
     }
+    // A flow's parts at a glance sit beside its title, before its opening.
+    // They are a record of their own, and leave the opening the page's.
+    if (has(node, "glance")) {
+      const heading = byTag(node, "h2");
+      add(
+        content(heading),
+        heading.properties.id,
+        (byTag(node, "ol")?.children ?? []).map(content).filter(Boolean),
+      );
+      return;
+    }
     if (has(node, "flow-step")) {
       add(content(byTag(node, "h3")), id, [
         content(byClass(node, "step-body")),

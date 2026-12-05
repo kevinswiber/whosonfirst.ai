@@ -2,7 +2,8 @@
 import { Code } from "astro:components";
 import Base from "../../layouts/Base.astro";
 import FlowDiagram from "../../components/FlowDiagram.astro";
-import FlowOverview from "../../components/FlowOverview.astro";
+import FlowGlance from "../../components/FlowGlance.astro";
+import FlowParts from "../../components/FlowParts.astro";
 import FlowCredentials from "../../components/FlowCredentials.astro";
 import FlowCard from "../../components/FlowCard.astro";
 import StandardCard from "../../components/StandardCard.astro";
@@ -278,14 +279,16 @@ const detailGroups = [
   here={{ trail: [{ label: 'Flows', href: '/flows/' }, { label: group.title }], current: flow.short }}
 >
   <article>
-  <div class="page-head">
-    <div class="wrap">
+  {/* The title and the opening in one column, and beside them the flow at a glance and when
+      to use it. Each column stacks by itself, so the opening starts under the title however
+      tall the figure is. On a narrow screen they are one column, in this order. The Markdown
+      copy has no columns: it sets the figure's list after the opening (markdown-pages.mjs). */}
+  <div class="wrap top">
+    <div class="page-head">
       <h1>{flow.title}</h1>
       <p class="lede">{flow.tagline}</p>
     </div>
-  </div>
-
-  <div class="wrap body">
+    {flow.phases && <FlowGlance flow={flow} />}
     <div class="intro">
       <div class="prose">
         <Fragment set:html={block(flow.summary, g)} />
@@ -319,6 +322,8 @@ const detailGroups = [
           )
         }
       </div>
+    </div>
+    <div class="side">
       <section class="fit">
         <h2>Use it when</h2>
         <ul>
@@ -326,16 +331,10 @@ const detailGroups = [
         </ul>
       </section>
     </div>
+  </div>
 
+  <div class="wrap body">
     {flow.credentials && <FlowCredentials credentials={flow.credentials} gloss={g} />}
-
-    {
-      (flow.phases || flow.parts) && (
-        <div class="overview">
-          <FlowOverview flow={flow} gloss={g} />
-        </div>
-      )
-    }
 
     <section aria-labelledby="walkthrough">
       <div class="section-head stacked">
@@ -346,7 +345,7 @@ const detailGroups = [
         </p>
       </div>
       {flow.illustrated && (
-        <div class="prose drawn">
+        <div class="prose drawn" id="arrangement">
           <div set:html={block(flow.illustrated.steps, g)} />
           {flow.illustrated.preconditions && (
             <>
@@ -366,6 +365,8 @@ const detailGroups = [
       </aside>
       <FlowDiagram flow={flow} />
     </section>
+
+    <FlowParts flow={flow} gloss={g} />
 
     {
       flow.comparison && (
@@ -582,8 +583,77 @@ const detailGroups = [
       display: none;
     }
   }
+  /* The top of the page: two columns that each stack by themselves, which floats do and a grid
+     does not. The title and the opening are one; the flow at a glance and when to use it are
+     the other. */
+  .top {
+    display: flow-root;
+    padding-top: clamp(2.2rem, 6vw, 4rem);
+  }
+  /* the rule under the title runs the width of its column, not of the page: the page goes on */
+  .top > .page-head {
+    padding-block: 0 clamp(1.4rem, 3vw, 2rem);
+  }
+  .top > :global(.glance) {
+    margin-top: 1.8rem;
+  }
+  .top > .intro,
+  .top > .side {
+    margin-top: clamp(1.6rem, 4vw, 2.2rem);
+  }
+  /* A phone's first screen is short, and the first part of the drawing belongs on it: less
+     space above the title and around the rule under it. On the narrowest the title and the
+     line under it are set smaller, in step with the screen, so that a long title takes three
+     lines and not four. A sheet of paper is short too. The drawing is kept whole on it, so
+     the same spacing lets the longest one follow its title on the first sheet. */
+  @media (max-width: 29.99rem), print {
+    .top {
+      padding-top: 1rem;
+    }
+    .top > .page-head {
+      padding-bottom: 0.8rem;
+    }
+    .top > .page-head h1 {
+      font-size: min(calc(2.3rem * var(--display-scale)), 7.5vw);
+    }
+    .top > .page-head .lede {
+      font-size: min(1.1rem, 5.3vw);
+    }
+    .top > :global(.glance) {
+      margin-top: 0.9rem;
+    }
+  }
+  @media (min-width: 60rem) {
+    .top {
+      --side: 30rem;
+      --gap: 3.5rem;
+    }
+    .top > .page-head,
+    .top > .intro {
+      float: left;
+      clear: left;
+      width: calc(100% - var(--side) - var(--gap));
+    }
+    .top > :global(.glance),
+    .top > .side {
+      float: right;
+      clear: right;
+      width: var(--side);
+    }
+    .top > :global(.glance) {
+      margin-top: 0.4rem;
+    }
+  }
+  /* a laptop's screen is short too, and the whole drawing belongs on it */
+  @media (min-width: 60rem) and (max-height: 49.99rem) {
+    .top {
+      padding-top: 2.5rem;
+    }
+  }
+  /* “Who does what” is a section from a component of its own, which this page's styles do not
+     reach unless they say so */
   .body > section,
-  .body > .overview {
+  .body > :global(.parts) {
     margin-top: clamp(2.5rem, 5vw, 3.75rem);
   }
   /* ways in for a reader who is not ready for the steps */
@@ -602,18 +672,6 @@ const detailGroups = [
   .body h2 {
     margin-top: 0;
     font-size: 1.55rem;
-  }
-  .intro {
-    display: grid;
-    gap: 1.5rem 3rem;
-    grid-template-columns: minmax(0, 1fr);
-    margin-top: clamp(1.8rem, 4vw, 2.6rem);
-    align-items: start;
-  }
-  @media (min-width: 60rem) {
-    .intro {
-      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    }
   }
   .intro .prose {
     font-size: 1.08rem;
