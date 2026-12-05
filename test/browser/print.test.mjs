@@ -10,6 +10,8 @@ import { device, open, useBrowser, VIEWPORTS } from "../support/browser.mjs";
 import { FLOWS } from "../support/site.mjs";
 
 const SHEET = { width: 718, height: 979 }; // px at 96 to the inch
+// what a Letter page has inside margins of 0.6 inches: less than A4 does
+const SHORTEST = 941;
 const look = () => {
   // a closed disclosure keeps its content laid out, only not drawn
   const shown = (e) => e.checkVisibility({ visibilityProperty: true });
@@ -130,8 +132,8 @@ describe("every flow on paper", { concurrency: true }, () => {
                 !seen.small.headed &&
                   "a part of the small drawing may be cut from its name",
                 size &&
-                  seen.small.ends > SHEET.height &&
-                  `the small drawing ends ${Math.round(seen.small.ends - SHEET.height)}px below the first sheet`,
+                  seen.small.ends > SHORTEST &&
+                  `the small drawing ends ${Math.round(seen.small.ends - SHORTEST)}px below the first sheet`,
               ].filter(Boolean),
             );
           }

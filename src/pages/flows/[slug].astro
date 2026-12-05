@@ -604,8 +604,9 @@ const detailGroups = [
   /* A phone's first screen is short, and the first part of the drawing belongs on it: less
      space above the title and around the rule under it. On the narrowest the title and the
      line under it are set smaller, in step with the screen, so that a long title takes three
-     lines and not four. */
-  @media (max-width: 29.99rem) {
+     lines and not four. A sheet of paper is short too. The drawing is kept whole on it, so
+     the same spacing lets the longest one follow its title on the first sheet. */
+  @media (max-width: 29.99rem), print {
     .top {
       padding-top: 1rem;
     }
