@@ -229,6 +229,60 @@ test("every listing in a comparison's figure is one of its two flows' own, and b
   assert.deepEqual(some(wrong), []);
 });
 
+// A flow page has two columns at a desk, and its copy in Markdown has none.
+// There a heading has under it everything down to the next one, so the copy
+// has the opening under the title, as the page does: the introduction, the
+// line of facts and the ways in. “In short” and “Use it when” stand beside
+// those on the page, and in the copy each has only its own list under it.
+test("a flow's Markdown copy has its opening under its title, and under “In short” and “Use it when” only their lists", () => {
+  const wrong = [];
+  let arrangements = 0;
+  for (const path of FLOWS) {
+    const html = main(pageAt(path));
+    const [top, ...sections] = copy(path).split(/^## /m);
+    const under = (name) =>
+      sections
+        .find((s) => s.startsWith(`${name}\n`))
+        ?.slice(name.length)
+        .split("\n")
+        .filter((line) => line.trim()) ?? [`no “${name}”`];
+    const not = (name, test) =>
+      under(name)
+        .filter((line) => !test.test(line))
+        .map((line) => `${path}: under “${name}”, “${line.slice(0, 60)}”`);
+
+    if (sections[0]?.split("\n")[0] !== "In short")
+      wrong.push(`${path}: “In short” is not the copy's first section`);
+    const intro = /<div class="intro[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>/.exec(html);
+    if (!top.includes(plain(intro?.[1] ?? "no introduction").slice(0, 40)))
+      wrong.push(`${path}: the introduction is not under the title`);
+    if (!/Guide reviewed: /.test(top))
+      wrong.push(`${path}: the line of facts is not under the title`);
+    const way = /<ul class="ways-in[\s\S]*?href="([^"]+)"/.exec(html)?.[1];
+    if (way && !top.includes(`](https://whosonfirst.ai${way})`))
+      wrong.push(`${path}: the ways in are not under the title`);
+
+    // a flow whose diagram draws one arrangement says so over its parts too
+    const one =
+      /^One arrangement of the flow\. \[Which one\]\(\S+#arrangement\)$/;
+    const drawn = html.includes('id="arrangement"');
+    if (drawn) arrangements++;
+    if (under("In short").some((line) => one.test(line)) !== drawn)
+      wrong.push(
+        `${path}: “In short” ${drawn ? "does not say" : "says"} it is one arrangement`,
+      );
+    wrong.push(
+      ...not(
+        "In short",
+        new RegExp(`^\\d+\\. \\[|^\\[All \\d+ steps|${one.source}`),
+      ),
+      ...not("Use it when", /^[-*] /),
+    );
+  }
+  assert.deepEqual(some(wrong), []);
+  assert.ok(arrangements > 0, "no flow draws one arrangement of several");
+});
+
 // A word the glossary defines can be part of a longer name that means
 // something else. A "client certificate" is a TLS client's, not the OAuth
 // client's, so "client" is not marked as the glossary's term there.
