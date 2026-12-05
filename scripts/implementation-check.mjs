@@ -3,7 +3,8 @@
 // Run with `npm run implementations:check -- worksheet.json`, or with no file
 // to check every quote already in the records. `--emit` prints a worksheet's
 // accepted entries ready to paste into records.ts, and `--apply` writes them
-// there with the day's evidence-added event, and `--log` prints the
+// there with the day's evidence-added event, starting the record of a flow
+// that has none, and `--log` prints the
 // worksheets as a section of docs/adoption/evidence-review.md. `--hosts`
 // adds each host the records link to and docs/source-review.md does not list
 // to that document's list, as `--apply` does after writing. None of these
@@ -19,7 +20,6 @@ import {
   publishProfile,
   validateProfiles,
 } from "../src/data/implementations/model.ts";
-import { profiles } from "../src/data/implementations/records.ts";
 import { plain } from "./quote-text.mjs";
 import { flows as readFlows } from "./sources.mjs";
 
@@ -40,6 +40,9 @@ const RECORDS =
   );
 const freshRecords = async () =>
   (await import(`${pathToFileURL(RECORDS).href}?${Date.now()}`)).profiles;
+// Read from the same file a worksheet is applied to, so that the check and
+// the write agree on which flows have a record.
+const profiles = await freshRecords();
 const flows = await readFlows();
 const parties = Object.fromEntries(
   flows.map((f) => [
@@ -102,8 +105,27 @@ const check = async (id, source) => {
 const worksheet = (file) => {
   const sheet = JSON.parse(readFileSync(file, "utf8"));
   const problems = [];
-  const record = profiles.find((p) => p.slug === sheet.flow);
-  if (!record) return { sheet, problems: [`${file}: no flow ${sheet.flow}`] };
+  if (!flows.some((f) => f.slug === sheet.flow))
+    return {
+      sheet,
+      problems: [
+        `${file}: no published flow named ${sheet.flow} in src/data/flows/`,
+      ],
+    };
+  // A flow with no record yet: its first worksheet says what the record
+  // covers, and applying it starts the record.
+  const first = !profiles.some((p) => p.slug === sheet.flow);
+  const said = (value) => typeof value === "string" && value.trim() !== "";
+  if (first && !(said(sheet.scope) && said(sheet.searchNote)))
+    return {
+      sheet,
+      problems: [
+        `${sheet.flow}: has no record yet, so its first worksheet gives the record's scope and searchNote`,
+      ],
+    };
+  const record = first
+    ? { slug: sheet.flow, scope: sheet.scope, searchNote: sheet.searchNote }
+    : profiles.find((p) => p.slug === sheet.flow);
   const all = [...(sheet.implementations ?? []), ...(sheet.deployments ?? [])];
   // An excluded candidate needs only its source and the reason. Everything
   // else is held to what the build would accept.
@@ -150,7 +172,7 @@ const worksheet = (file) => {
   } catch (e) {
     problems.push(e.message);
   }
-  return { sheet, problems, entries };
+  return { sheet, problems, entries, first };
 };
 
 const literal = (value, indent = "") => {
@@ -174,10 +196,32 @@ const literal = (value, indent = "") => {
  * Writes a worksheet's accepted entries after the flow's existing ones, with
  * the day of the run as its review date and an evidence-added event. It rests
  * on the file being formatted as `npm run fmt` leaves it; run that afterwards.
+ * A flow with no record is given one first, after the others, with the
+ * worksheet's scope and search note and nothing in it.
  */
 const write = (sheet, accepted) => {
-  const text = readFileSync(RECORDS, "utf8");
-  const start = text.indexOf(`\n    slug: "${sheet.flow}",`);
+  const before = readFileSync(RECORDS, "utf8");
+  let text = before;
+  const mark = `\n    slug: "${sheet.flow}",`;
+  if (!text.includes(mark)) {
+    const last = text.lastIndexOf("\n];");
+    if (last === -1)
+      throw new Error("records.ts: no list of profiles to add to");
+    const empty = [
+      "  {",
+      `    slug: ${JSON.stringify(sheet.flow)},`,
+      `    reviewedOn: ${JSON.stringify(sheet.checkedOn)},`,
+      `    scope: ${JSON.stringify(sheet.scope.trim())},`,
+      `    searchNote: ${JSON.stringify(sheet.searchNote.trim())},`,
+      "    implementations: [],",
+      "    deployments: [],",
+      "    observations: [],",
+      "    events: [],",
+      "  },",
+    ].join("\n");
+    text = `${text.slice(0, last)}\n${empty}${text.slice(last)}`;
+  }
+  const start = text.indexOf(mark);
   const next = text.indexOf("\n    slug: ", start + 1);
   const end = next === -1 ? text.length : next;
   let block = text.slice(start, end);
@@ -251,7 +295,7 @@ const write = (sheet, accepted) => {
       () => `reviewedOn: "${sheet.checkedOn}"`,
     );
   writeFileSync(RECORDS, text.slice(0, start) + block + text.slice(end));
-  return text;
+  return before;
 };
 
 const lower = (text) => text.charAt(0).toLowerCase() + text.slice(1);
@@ -345,13 +389,18 @@ if (files.length === 0) {
         if (source.quote) queue.push([entry.id, source]);
 } else {
   for (const file of files) {
-    const { sheet, problems, entries = [] } = worksheet(file);
+    const { sheet, problems, entries = [], first } = worksheet(file);
     for (const problem of problems) console.error(`Refused: ${problem}`);
     refused += problems.length;
     const accepted = entries.filter((e) => e.review?.state === "accepted");
     if (apply) {
       const generic = sheet.generic ?? [];
-      if (
+      if (problems.length === 0 && first && accepted.length === 0) {
+        // A record is dated by the evidence in it, so none is started empty.
+        console.log(
+          `${sheet.flow}: has no record yet and the worksheet accepts nothing to start one with. Nothing written.`,
+        );
+      } else if (
         problems.length === 0 &&
         (accepted.length > 0 || generic.length > 0)
       ) {
@@ -369,7 +418,7 @@ if (files.length === 0) {
         const marked =
           generic.length > 0 ? `; generic parties: ${generic.join(", ")}` : "";
         console.log(
-          `${sheet.flow}: ${accepted.length} entries written${marked}.`,
+          `${sheet.flow}: ${first ? "record started; " : ""}${accepted.length} entries written${marked}.`,
         );
       }
       continue;

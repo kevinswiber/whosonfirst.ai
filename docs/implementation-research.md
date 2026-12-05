@@ -33,6 +33,7 @@ This reads the records and the flows and reaches nothing else. For each flow it 
 - **Stage unspecified.** The source read did not say whether the feature is supported, in preview or experimental. A release note or a support page may.
 - **No passage recorded.** The entry’s sources carry no `quote`, so `npm run implementations:check` cannot ask whether the source still says it.
 - **Oldest check.** The earliest `checkedOn` in the record.
+- **Not reviewed: no record yet.** The flow is published and has no profile in `records.ts`. Every party is listed with no entry. The run that researches it [starts the record](#a-flow-with-no-record-yet).
 
 With a flow’s slug it prints that flow alone:
 
@@ -53,6 +54,12 @@ What a scope keeps apart, as examples:
 - URL elicitation from elicitation in general
 - An AuthZEN decision interface from an authorization engine that has its own
 - ID-JAG from single sign-on, and from a JWT bearer grant with no identity assertion behind it
+
+### A flow with no record yet
+
+A new flow has no profile, and the site shows it as “Not reviewed”. Nobody adds an empty profile to `records.ts` by hand. The flow’s first run writes the scope itself, after reading the flow’s file and before searching, and puts it in the worksheet as `scope`. It writes `searchNote` there too, when the search is done: what kinds of source were read, and what was looked for and not found. The second reader reads both with the entries.
+
+The check accepts a worksheet for any flow in `src/data/flows/` and refuses any other slug. For a flow with no record it refuses a worksheet that lacks `scope` or `searchNote`. Applying the worksheet adds the profile, with its accepted entries, at the end of `records.ts`. A first worksheet that accepts nothing is checked and logged like any other, but applying it writes nothing: a record is dated by its evidence, and the flow stays “Not reviewed”.
 
 An entry fills one or more **parties**: the `id` of a participant in the flow’s diagram. A product that is an authorization server and also verifies its own tokens at an API fills two. A library that only signs fills one. Fill in what the source documents and nothing more.
 
@@ -214,7 +221,8 @@ One JSON file per flow. It is not committed. Its entries have the shape of the r
 }
 ```
 
-- **`id`** starts with the prefix the flow’s existing entries use and is not reused. A published `id` is part of a link and does not change.
+- **`scope`** and **`searchNote`** are for [a flow with no record yet](#a-flow-with-no-record-yet), and its first worksheet has to carry both. For a flow that has a record they are not read: a run that finds the scope too loose or too tight says so in the worksheet and changes nothing.
+- **`id`** starts with the prefix the flow’s existing entries use and is not reused. A flow’s first run chooses the prefix, short and after the flow’s name. A published `id` is part of a link and does not change.
 - **`quote`** is a passage copied from the source, exactly, of one sentence or so and no more than 300 characters, that carries the claim. **`section`** is the heading it is under. Every source of a new entry has both. They are how the next reader finds the place, and how the check below asks whether the page still says it.
 - **`qualification`** is optional: one short sentence for a condition a reader of the compact card must not miss, and that the summary does not already state.
 - **An excluded candidate** goes in `implementations` or `deployments` with the others, by its kind, and needs only an `id`, its `kind`, the product or operator, one source’s `url` and title, and `review` with `"state": "excluded"` and the reason in `rationale`.
@@ -227,7 +235,7 @@ One JSON file per flow. It is not committed. Its entries have the shape of the r
 npm run implementations:check -- path/to/dpop.json
 ```
 
-Without the network, it refuses a worksheet whose entries the build would refuse, an `id` already in the records, a party the flow does not have, and a new entry’s source with no quote. Then it fetches each source and looks for each quote in the page.
+Without the network, it refuses a worksheet for a slug that is not a published flow, a worksheet whose entries the build would refuse, an `id` already in the records, a party the flow does not have, and a new entry’s source with no quote. It also refuses the first worksheet of [a flow with no record](#a-flow-with-no-record-yet) when it gives no `scope` or `searchNote`. Then it fetches each source and looks for each quote in the page.
 
 - **Found** means the page contains the passage today. It does not mean the passage supports the claim. That is the reader’s judgment, and the second reader’s.
 - **Not found** means read the page again. The passage may have been paraphrased or shortened, or the page may build its text with a script, which the check cannot run. Correct the quote from the page, or say in `review.rationale` how the page was read.
@@ -265,9 +273,11 @@ An entry that fails one is corrected from the source or excluded. The second rea
    npm run fmt
    ```
 
+   For [a flow with no record](#a-flow-with-no-record-yet) this adds the profile first, with the worksheet’s `scope` and `searchNote`, and says “record started”. `--emit` prints entries only, so a first record is made with `--apply`.
+
    This also adds each new source’s host to [Domains a run needs](source-review.md#domains-a-run-needs), sets the profile’s `reviewedOn` to the day of the run and adds an `evidence-added` event for that day naming the new entries. Earlier events and existing entries’ `checkedOn` stay as they are. It writes nothing from a worksheet the check refuses. With `--emit` in place of `--apply` it prints the entries and changes nothing, for pasting by hand.
 2. Add a `release` or `report-published` event only where a new entry’s source carries that date as `publishedOn`.
-3. Bring the profile’s `searchNote` up to date in a sentence or two: what kinds of source were read, and what was looked for and not found.
+3. Bring the profile’s `searchNote` up to date in a sentence or two: what kinds of source were read, and what was looked for and not found. A record just started has the worksheet’s.
 4. Write the run’s log to `docs/adoption/research-<date>.md`, and link it and correct the counts at the top of [the evidence review](adoption/evidence-review.md). `npm run implementations:check -- --log path/to/*.json` prints the body from the worksheets, to be read and edited before it goes in. Begin it with what the run started from and what it left, as [the first run’s log](adoption/research-2026-11-14.md) does. For each flow it gives what was accepted, what was held back or excluded and why, and the `looked`, `notFound` and `secondReading` lists.
 5. Record the new sources. Applying a worksheet has already listed their hosts; `npm run implementations:check -- --hosts` does that alone, for an entry added by hand.
 
