@@ -11,6 +11,12 @@ const manifestPath = new URL("../.astro/search/manifest.json", import.meta.url);
 const indexed = (item) => item?.status === "completed" && item.chunks_count > 0;
 const pending = (item) => ["queued", "running"].includes(item?.status);
 
+// How long an item may stay in a failed state before the run gives up on it.
+// AI Search reports a passing failure, such as a rate limit in its vector
+// store, as status "error", and indexes the item again by itself: on 5
+// December 2026 it did so about five minutes after each of two such errors.
+const ERROR_GRACE = 15 * 60_000;
+
 function checkRecords(records) {
   if (!Array.isArray(records) || !records.length)
     throw new Error("Empty search manifest.");
@@ -89,10 +95,12 @@ function upload(record) {
 // unrelated items may already exist. Only this release is required to finish.
 // Then clear AI Search's cache: an answer cached from the earlier index can
 // leave out passages this release added, and new passages do not clear it.
+// An item that fails is given time to be indexed again before the run stops:
+// only one that stays failed is a failure of this release.
 export async function syncSearch(
   records,
   request,
-  { purge, pause = sleep, log = console.log } = {},
+  { purge, pause = sleep, log = console.log, now = Date.now } = {},
 ) {
   checkRecords(records);
   const before = await listItems(request);
@@ -109,16 +117,22 @@ export async function syncSearch(
     if (accepted % 100 === 0) log(`Accepted ${accepted}/${changed.length}.`);
   });
   let highWater = 0;
-  let lastProgress = Date.now();
+  let lastProgress = now();
+  const failedSince = new Map();
   while (true) {
     const current = await listItems(request);
     let count = 0;
     for (const { key } of records) {
       const item = current.get(key);
       if (indexed(item)) count++;
-      else if (item && !pending(item))
+      if (!item || indexed(item) || pending(item)) {
+        failedSince.delete(key);
+        continue;
+      }
+      if (!failedSince.has(key)) failedSince.set(key, now());
+      if (now() - failedSince.get(key) >= ERROR_GRACE)
         throw new Error(
-          `Indexing failed for ${key} (status ${item.status}). Rerun after correcting the item.`,
+          `Indexing failed for ${key} (status ${item.status}${item.error ? `, ${item.error}` : ""}) and Cloudflare has not indexed it again in ${ERROR_GRACE / 60_000} minutes. Rerun after correcting the item.`,
         );
     }
     if (count === records.length) {
@@ -131,12 +145,16 @@ export async function syncSearch(
       }
       return;
     }
-    log(`Indexed ${count}/${records.length}. Waiting for Cloudflare.`);
+    log(
+      failedSince.size
+        ? `Indexed ${count}/${records.length}. Waiting for Cloudflare, which reported an error for ${failedSince.size} and may index them again.`
+        : `Indexed ${count}/${records.length}. Waiting for Cloudflare.`,
+    );
     if (count > highWater) {
       highWater = count;
-      lastProgress = Date.now();
+      lastProgress = now();
     }
-    if (Date.now() - lastProgress >= 20 * 60_000)
+    if (now() - lastProgress >= 20 * 60_000)
       throw new Error(
         "Indexing has made no progress for 20 minutes. Run the same command to resume.",
       );
