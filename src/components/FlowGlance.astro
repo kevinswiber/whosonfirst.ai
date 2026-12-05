@@ -49,8 +49,10 @@ const parts = sketch(flow).parts.map((part) => ({
         <li>
           <a href={`#step-${part.first}`}>
             <span class="ov-n" aria-hidden="true">{part.n}</span>
-            <span class="ov-t">{part.title}</span>{' '}
-            <span class="ov-r">{part.range}</span>
+            <span class="ov-h">
+              <span class="ov-t">{part.title}</span>{' '}
+              <span class="ov-r">{part.range}</span>
+            </span>
           </a>
           <FlowLines flow={flow} part={part.n} />
         </li>
@@ -119,15 +121,22 @@ const parts = sketch(flow).parts.map((part) => ({
     font-weight: 600;
     color: var(--fg-muted);
   }
-  .ov-t {
+  /* The part's name, and the steps it covers at the end of the name's last line where there
+     is room for them there, and under it where there is not: a float does both. */
+  .ov-h {
+    display: flow-root;
     font-size: 0.95rem;
     font-weight: 600;
     line-height: 1.35;
   }
   .ov-r {
-    grid-column: 2;
+    float: right;
+    margin-left: 0.8rem;
     font-family: var(--font-label);
     font-size: 0.72rem;
+    font-weight: 400;
+    /* the height of a line of the name, so that it sits on that line's baseline */
+    line-height: calc(0.95rem * 1.35);
     letter-spacing: 0.04em;
     color: var(--accent);
     text-decoration: underline;
@@ -143,10 +152,17 @@ const parts = sketch(flow).parts.map((part) => ({
     border-top: 1px solid var(--border);
     font-size: 0.93rem;
   }
-  /* on a phone the line stays beside the label, in fewer words */
+  /* A phone has the least room on its first screen, and the first part's messages belong on it. */
   @media (max-width: 29.99rem) {
+    .glance-head {
+      margin-bottom: 0.5rem;
+    }
+    /* the line stays beside the label on the narrowest phone, in fewer words */
     .glance-of {
       display: none;
+    }
+    .ov-phases a {
+      padding-block: 0.35rem;
     }
   }
 </style>

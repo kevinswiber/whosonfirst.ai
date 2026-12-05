@@ -2,7 +2,8 @@
 // reader sees, and above each part's first step on a phone, where the diagram
 // opens on demand. Every flow's drawings are held to its diagram as drawn: the
 // same messages, of the same kinds, in the same order, between the same
-// lifelines. The names over them are looked at again on the narrowest phone.
+// lifelines. The first screen is looked at again where it is shortest, on a
+// laptop and on the narrowest phone, and the names over the drawings with it.
 import { strict as assert } from "node:assert";
 import { after, before, describe, test } from "node:test";
 import { device, open, useBrowser, VIEWPORTS } from "../support/browser.mjs";
@@ -58,8 +59,24 @@ const names = () => {
   return [...new Set(said)];
 };
 
+/**
+ * What of the drawing beside the title is below the first screen. It is what a
+ * reader sees first: all of it at a desk, and on a phone the parties and the
+ * first part's messages at least.
+ */
+const first = (whole) => {
+  const glance = document.querySelector(".glance");
+  const seen = whole ? glance : glance.querySelector(".lines");
+  const over = Math.round(seen.getBoundingClientRect().bottom - innerHeight);
+  return scrollY !== 0 || over > 0
+    ? [
+        `${whole ? "the drawing beside the title" : "its first part"} ends ${over}px below the first screen`,
+      ]
+    : [];
+};
+
 /** What is wrong with the page's small drawings, held to its diagram. */
-const drawings = (whole) => {
+const drawings = () => {
   const said = [];
   const flow = document.querySelector("flow-diagram");
   const kind = (el) => [...el.classList].find((c) => c.startsWith("kind-"));
@@ -137,15 +154,8 @@ const drawings = (whole) => {
     );
   });
 
-  // The figure is what a reader sees first: all of it at a desk, and on a
-  // phone the parties and the first part at least. It comes before the diagram.
-  const bottom = (el) => el.getBoundingClientRect().bottom;
-  const seen = whole ? glance : glance.querySelector(".lines");
-  if (scrollY !== 0 || bottom(seen) > innerHeight)
-    said.push(
-      `${whole ? "the drawing beside the title" : "its first part"} ends ${Math.round(bottom(seen) - innerHeight)}px below the first screen`,
-    );
-  if (bottom(glance) > flow.getBoundingClientRect().top)
+  // It comes before the diagram, and leads on to it.
+  if (glance.getBoundingClientRect().bottom > flow.getBoundingClientRect().top)
     said.push("the drawing beside the title comes after the diagram");
   const more = glance.querySelector(".glance-more a");
   if (
@@ -203,7 +213,8 @@ for (const vp of VIEWPORTS) {
         await open(page, site.url(path));
         assert.deepEqual(
           [
-            ...(await page.evaluate(drawings, vp.name === "desktop")),
+            ...(await page.evaluate(drawings)),
+            ...(await page.evaluate(first, vp.name === "desktop")),
             ...(await page.evaluate(names)),
           ],
           [],
@@ -213,35 +224,46 @@ for (const vp of VIEWPORTS) {
   });
 }
 
-// The narrowest phone the site is laid out for. A name is never broken to fit:
-// the names are staggered on two lines before one would be.
-describe("320px: the names over a small drawing", () => {
-  let page;
-  before(async () => {
-    const ctx = await site.context({
-      viewport: { width: 320, height: 640 },
-      isMobile: true,
-      hasTouch: true,
-      reducedMotion: "reduce",
+// The first screen where it is shortest: a laptop, as wide as a desk and less
+// tall, and the narrowest phone the site is laid out for. The whole drawing
+// is on the first screen of the one, and its first part on that of the other.
+// A name is never broken to fit: the names are staggered on two lines before
+// one would be.
+const SHORT = [
+  { name: "a short laptop", width: 1366, height: 768, whole: true },
+  { name: "the narrowest phone", width: 320, height: 640, phone: true },
+];
+for (const screen of SHORT) {
+  const { width, height } = screen;
+  describe(`${screen.name}, ${width} by ${height}: a flow drawn small`, () => {
+    let page;
+    before(async () => {
+      const ctx = await site.context({
+        viewport: { width, height },
+        isMobile: Boolean(screen.phone),
+        hasTouch: Boolean(screen.phone),
+        reducedMotion: "reduce",
+      });
+      page = await ctx.newPage();
     });
-    page = await ctx.newPage();
+    after(() => page.context().close());
+    for (const path of FLOWS) {
+      test(`${path}: ${screen.whole ? "all of it" : "its first part"} on the first screen, with every name whole, apart and over its lifeline`, async () => {
+        await open(page, site.url(path));
+        const sideways = await page.evaluate(
+          () => document.documentElement.scrollWidth - innerWidth,
+        );
+        assert.deepEqual(
+          [
+            ...(await page.evaluate(first, Boolean(screen.whole))),
+            ...(await page.evaluate(names)),
+            ...(sideways > 0
+              ? [`the page scrolls sideways by ${sideways}px`]
+              : []),
+          ],
+          [],
+        );
+      });
+    }
   });
-  after(() => page.context().close());
-  for (const path of FLOWS) {
-    test(`${path}: whole, apart, inside the drawing and over their lifelines`, async () => {
-      await open(page, site.url(path));
-      const sideways = await page.evaluate(
-        () => document.documentElement.scrollWidth - innerWidth,
-      );
-      assert.deepEqual(
-        [
-          ...(await page.evaluate(names)),
-          ...(sideways > 0
-            ? [`the page scrolls sideways by ${sideways}px`]
-            : []),
-        ],
-        [],
-      );
-    });
-  }
-});
+}
