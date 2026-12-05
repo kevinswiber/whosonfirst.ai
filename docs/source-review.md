@@ -111,10 +111,11 @@ npm run standards:citations
 
 A flow page that names a version in its own sentence reads the name from the log, with `current`, `currentDate` and `cited` from `src/data/history/says.ts`, so it needs no edit when a draft moves. One thing is still stated by hand, because it is neither: the revisions a flow page was reviewed against.
 
-| The site says                                                                                                                    | Where                                                                                                              |
-| -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| AAuth is at revision -11, which added the person token and the five access modes, and builds on HTTP Signature Keys -09          | `standards.ts` (`aauth-hardt`, `signature-key`); `flows/aauth.ts` (every step, the comparison, cautions and notes) |
-| Attestation-based client authentication -12 lets a DPoP proof serve as its proof of possession, as `attest_jwt_client_auth_dpop` | `standards.ts` (`attestation-client-auth`); `flows/dpop.ts` (notes); `pages/deployments/local.mdx`                 |
+| The site says                                                                                                                       | Where                                                                                                                                                              |
+| ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| AAuth is at revision -11, which added the person token and the five access modes, and builds on HTTP Signature Keys -09             | `standards.ts` (`aauth-hardt`, `signature-key`); `flows/aauth.ts` (every step, the comparison, cautions and notes)                                                 |
+| Attestation-based client authentication -12 lets a DPoP proof serve as its proof of possession, as `attest_jwt_client_auth_dpop`    | `standards.ts` (`attestation-client-auth`); `flows/dpop.ts` (notes); `flows/client-attestation.ts` (every step, cautions and notes); `pages/deployments/local.mdx` |
+| Attestation-based client authentication -12 made the attestation’s `iat` claim required and changed the syntax of its header fields | `flows/client-attestation.ts` (cautions)                                                                                                                           |
 
 ### Projects with releases
 
@@ -205,6 +206,8 @@ These pages describe products, and products change stage and name without notice
 **`src/data/flows/token-exchange.ts`.** The documented implementation and its linked AWS source.
 
 **Platform entries in the tracker.** `aws-*`, `gcp-*`, `entra-wif`, `azure-managed-identities`, `github-actions-oidc`. Each `detail` states one or two specific facts (a default session length, a required permission, "wildcards are not supported"). Check that fact and that the `url` resolves to the page meant.
+
+**`src/data/flows/client-attestation.ts`.** Two things in the note “On a desktop” that the draft does not say: Apple's statement that App Attest is not supported in an app running on a Mac, and what the proposal that brought metadata documents into MCP (SEP-991) says of platform checks and of a backend that signs after sign-in. The same two are in `pages/deployments/local.mdx`, below. What the note “Client attestation in MCP” says belongs to the revision named in `mcp-authorization`.
 
 **`src/pages/deployments/kubernetes.mdx`.** The table of features and stages, including the two rows marked Beta.
 

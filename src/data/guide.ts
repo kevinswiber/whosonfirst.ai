@@ -739,6 +739,12 @@ export const rules: Rule[] = [
     why: "Sender-constrained tokens are cheap insurance wherever both ends support them.",
   },
   {
+    flow: "client-attestation",
+    role: "consider",
+    when: { runtime: ["local"], target: ["api", "mcp"] },
+    why: "If you publish the agent and run a backend for it, the backend can vouch for each installed copy and its key. The authorization server has to support the draft and trust your backend.",
+  },
+  {
     flow: "oauth-mtls",
     role: "consider",
     when: { target: ["api", "mcp", "agent"], cert: ["yes"] },
