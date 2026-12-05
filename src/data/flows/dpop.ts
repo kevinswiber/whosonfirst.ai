@@ -1,3 +1,4 @@
+import { current } from "../history/says.ts";
 import type { Flow } from "../types";
 
 export const dpop: Flow = {
@@ -22,6 +23,7 @@ Demonstrating Proof of Possession (DPoP) fixes the cash problem at the applicati
   watchOut: [
     "DPoP protects the token, not the key. If the private key sits in the same file as the token, the thief takes both. Use a platform keystore or non-exportable key where one exists.",
     "It does not stop a compromised agent from *using* its own key. It stops a token from being useful somewhere else.",
+    "DPoP does not tell a server which software is calling. Any program can make a key pair, and RFC 9449 says DPoP “is not a client authentication method”. [Client attestation](#dpop-and-client-attestation) is one way to add that.",
     "Both the authorization server and the resource server must support it. A resource server that ignores the binding and accepts the token as a plain bearer token has gained nothing.",
     "Keep the signing operation away from the model, not only the key. An agent that can be talked into signing can make proofs in advance for someone else to use. A nonce from the server limits how far ahead a proof can be made.",
     "Proofs are tied to method and URL, and servers may require a nonce. Clock skew and proxies that rewrite URLs are the usual sources of trouble.",
@@ -145,13 +147,21 @@ DPoP: eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7…`,
       body: `An attacker who copied only the access token cannot use it at an API that enforces the binding: they cannot make a proof without the private key. A token and a proof copied together, which is what a log of request headers holds, can be replayed at the same method and URL until the proof ages out, unless the API remembers \`jti\` values. A nonce from the server shortens that time. It does not by itself stop a repeat inside it. The proof does not cover the query string or the body.`,
     },
   ],
-  standards: ["rfc9449", "rfc8705", "rfc9700", "rfc7638", "mcp-dpop"],
+  standards: [
+    "rfc9449",
+    "rfc8705",
+    "rfc9700",
+    "rfc7638",
+    "mcp-dpop",
+    "attestation-client-auth",
+  ],
   roles: {
     rfc9449: "required", // the mechanism: every step
     rfc7638: "required", // the thumbprint in `cnf.jkt`, steps 3 and 6
     rfc8705: "optional", // mutual TLS, offered as the other way to bind a token to a key; no step uses it
     rfc9700: "background", // recommends sender-constrained tokens, by this or by mutual TLS; not named on this page
     "mcp-dpop": "background", // a draft profile of this flow for MCP, in the note; no step depends on it
+    "attestation-client-auth": "optional", // an addition: the publisher’s backend vouches for the DPoP key, in the note; no step uses it
   },
   related: [
     "authorization-code-pkce",
@@ -164,6 +174,14 @@ DPoP: eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7…`,
     {
       title: "DPoP, mutual TLS, or message signatures",
       body: `All three prove that the caller holds a key. With [OAuth mutual TLS](/flows/oauth-mtls/), the TLS endpoint verifies the client’s proof and the API checks the certificate against the token. A TLS-terminating proxy needs to enforce the binding or pass trusted certificate information to the API. With **DPoP**, the API verifies a signed proof carried in HTTP. **HTTP Message Signatures** (RFC 9421) sign chosen parts of the request itself, and cover the body when a digest of it is one of them. They are the basis for newer work such as [Web Bot Auth](/flows/web-bot-auth/), the WIMSE HTTP signature profile and [AAuth](/flows/aauth/). WIMSE’s other application-layer proof, the [workload proof token](/flows/wimse-workload-tokens/), is inspired by DPoP. For the first two, [DPoP or OAuth mTLS?](/compare/dpop-vs-oauth-mtls/) asks the same questions of each.`,
+    },
+    {
+      title: "DPoP and client attestation",
+      body: `A DPoP proof shows that the caller holds a key. It does not show which software the caller is. [Attestation-Based Client Authentication](/standards/#attestation-client-auth), a draft of the OAuth working group, adds that. The agent’s publisher runs a backend that signs a statement vouching for one instance of the agent and its public key. The instance sends that statement to the authorization server and proves that it holds the private key.
+
+A DPoP proof can be that proof. One key then does both jobs, and the token is bound to a key the publisher’s backend vouched for. An authorization server advertises support in its metadata, as the client authentication method \`attest_jwt_client_auth_dpop\`. The draft names the cost: client authentication and token binding share a key, which may not suit every deployment.
+
+The draft does not say how the backend checks an instance before it vouches for it, or how an authorization server comes to trust the backend. This note follows ${current("attestation-client-auth")}. No step on this page depends on the draft.`,
     },
     {
       title: "DPoP in MCP",

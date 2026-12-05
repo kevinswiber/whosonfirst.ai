@@ -417,12 +417,50 @@ const entries: StandardEntry[] = [
     name: "Attestation-Based Client Authentication",
     ref: "draft-ietf-oauth-attestation-based-client-auth",
     body: "IETF",
+    related: [
+      {
+        entry: "rfc9449",
+        kind: "builds-on",
+        note: "A DPoP proof can serve as its proof of possession. Tokens are then bound to the key the attestation names.",
+      },
+      {
+        name: "OAuth 2.0 Client Instance Identifiers",
+        url: draft("draft-mcguinness-oauth-client-instance-id"),
+        kind: "companion",
+        note: "An individual draft, revised in November 2026. It gives an instance an identifier that stays the same when its key changes.",
+      },
+      {
+        name: "OAuth 2.0 AI Agent Instance Profile",
+        url: draft("draft-mcguinness-oauth-ai-agent-instance"),
+        kind: "companion",
+        note: "An individual draft of July 2026, with claims about an agent instance for a client attestation to carry. It builds on a draft that Client Instance Identifiers replaced in September 2026.",
+      },
+    ],
     topics: ["registration", "proof-of-possession"],
     summary:
-      "A client instance presents an attestation from its platform or backend, plus proof of possession of a key, to authenticate.",
+      "A client’s backend signs an attestation, a statement that vouches for one instance of the client and its key. The instance presents it, with proof that it holds the key, to authenticate.",
     agents:
-      "A way for a platform to vouch for an individual agent instance. Proposals for agent-instance claims build on it.",
+      "A way to vouch for one installed copy of an agent, not only for the software it is a copy of. The draft does not say how the backend checks that copy.",
     url: draft("draft-ietf-oauth-attestation-based-client-auth"),
+  },
+  {
+    id: "client-attesters",
+    name: "Client Attester Endorsement",
+    ref: "draft-mcguinness-oauth-client-attesters",
+    body: "IETF",
+    related: [
+      {
+        entry: "cimd",
+        kind: "builds-on",
+        note: "The parameter can be published in a client’s metadata document.",
+      },
+    ],
+    topics: ["registration"],
+    summary:
+      "A client metadata parameter, `client_attesters`, in which a client names who may sign attestations for it and where their keys are. The authorization server still decides whom to trust.",
+    agents:
+      "Attestation-based client authentication does not say how a server learns who may vouch for a client. With this, a client the server has never met, such as an MCP client, can say so itself.",
+    url: draft("draft-mcguinness-oauth-client-attesters"),
   },
   {
     id: "spiffe-client-auth",

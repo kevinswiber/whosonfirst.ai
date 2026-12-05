@@ -197,6 +197,15 @@
   "https://datatracker.ietf.org/doc/draft-mcguinness-oauth-actor-profile/doc.json": {
     "etag": "W/\"aad12784204254868d2432f1e5e84d41\""
   },
+  "https://datatracker.ietf.org/doc/draft-mcguinness-oauth-ai-agent-instance/doc.json": {
+    "etag": "W/\"84bab68a1dfaa869b0628ebaa630a1ed\""
+  },
+  "https://datatracker.ietf.org/doc/draft-mcguinness-oauth-client-attesters/doc.json": {
+    "etag": "W/\"cdc52e318e8ae5b298c1352f672b44a9\""
+  },
+  "https://datatracker.ietf.org/doc/draft-mcguinness-oauth-client-instance-id/doc.json": {
+    "etag": "W/\"bcb42cdb15c4eb9ad976c450f5e04efd\""
+  },
   "https://datatracker.ietf.org/doc/draft-mcguinness-oauth-mission/doc.json": {
     "etag": "W/\"aa114ea964712a2b346b6cec3b226c55\""
   },

@@ -111,9 +111,10 @@ npm run standards:citations
 
 A flow page that names a version in its own sentence reads the name from the log, with `current`, `currentDate` and `cited` from `src/data/history/says.ts`, so it needs no edit when a draft moves. One thing is still stated by hand, because it is neither: the revisions a flow page was reviewed against.
 
-| The site says                                                                                                           | Where                                                                                                              |
-| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| AAuth is at revision -11, which added the person token and the five access modes, and builds on HTTP Signature Keys -09 | `standards.ts` (`aauth-hardt`, `signature-key`); `flows/aauth.ts` (every step, the comparison, cautions and notes) |
+| The site says                                                                                                                    | Where                                                                                                              |
+| -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| AAuth is at revision -11, which added the person token and the five access modes, and builds on HTTP Signature Keys -09          | `standards.ts` (`aauth-hardt`, `signature-key`); `flows/aauth.ts` (every step, the comparison, cautions and notes) |
+| Attestation-based client authentication -12 lets a DPoP proof serve as its proof of possession, as `attest_jwt_client_auth_dpop` | `standards.ts` (`attestation-client-auth`); `flows/dpop.ts` (notes); `pages/deployments/local.mdx`                 |
 
 ### Projects with releases
 
@@ -156,6 +157,7 @@ Statements about the future, or about a process that was unfinished at the last 
 | HTTP Signature-Key: the AAuth Working Group was to decide whether to adopt it, unless the HTTP working group does first                  | `standards.ts` (`signature-key`)                                                      |
 | AAuth (Hardt): draft implementations are exploratory; the explorer and SDK must be checked separately against the pinned protocol        | `flows/aauth.ts` (cautions and source review); `docs/reviews/aauth-2026-11-12.md`     |
 | Mission-bound and actor drafts: individual, not adopted                                                                                  | `standards.ts` (`mission-bound`, `actor-profile`, `txn-tokens-agents`, `scim-agents`) |
+| Client Attester Endorsement: individual, not adopted                                                                                     | `standards.ts` (`client-attesters`)                                                   |
 | Workload Authorization Grant: individual, not adopted; a poll at IETF 127 supported a call for adoption, and none has been issued        | `standards.ts` (`wag`); `flows/workload-identity-federation.ts` (notes)               |
 | Actor Profile: the OAuth adoption call opened December 3, 2026, with replies due December 17. The call covers Actor Profile only.        | `history/2026-12.ts` (`actor-profile`)                                                |
 | SD-JWT VC: approved by the IESG on December 1, 2026, in the RFC Editor queue; no RFC number yet                                          | `standards.ts` (`rfc9901`)                                                            |
@@ -206,7 +208,7 @@ These pages describe products, and products change stage and name without notice
 
 **`src/pages/deployments/kubernetes.mdx`.** The table of features and stages, including the two rows marked Beta.
 
-**`src/pages/deployments/local.mdx`.** GitHub's default subject claim format for new repositories.
+**`src/pages/deployments/local.mdx`.** GitHub's default subject claim format for new repositories. Apple's statement that App Attest is not supported in an app running on a Mac: the page for `isSupported` on `DCAppAttestService`. What the page says of MCP belongs to the revision named in `mcp-authorization`: when the revision changes, reread that an authorization server may require “additional attestation mechanisms” and that the specification names none (authorization, security considerations).
 
 **`src/pages/deployments/gateways.mdx`.** Two kinds of claim.
 
@@ -345,6 +347,7 @@ auth0.com
 www.keycloak.org
 developer.hashicorp.com
 developers.cloudflare.com
+developer.apple.com
 platform.claude.com
 www.anthropic.com
 developers.openai.com
