@@ -165,4 +165,17 @@ const parts = sketch(flow).parts.map((part) => ({
       padding-block: 0.35rem;
     }
   }
+  /* On paper a part is not cut from its name, and the whole figure is kept on one sheet where
+     it fits on one. */
+  @media print {
+    .glance {
+      break-inside: avoid;
+    }
+    .ov-phases li {
+      break-inside: avoid;
+    }
+    .ov-phases a {
+      break-after: avoid;
+    }
+  }
 </style>
