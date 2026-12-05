@@ -344,7 +344,7 @@ const detailGroups = [
         </p>
       </div>
       {flow.illustrated && (
-        <div class="prose drawn">
+        <div class="prose drawn" id="arrangement">
           <div set:html={block(flow.illustrated.steps, g)} />
           {flow.illustrated.preconditions && (
             <>

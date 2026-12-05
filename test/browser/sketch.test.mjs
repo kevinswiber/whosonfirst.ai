@@ -154,6 +154,17 @@ const drawings = (whole) => {
   )
     said.push(`it leads on with “${more.textContent.trim()}”`);
 
+  // Where the page says its diagram draws one arrangement of the flow, the
+  // drawing is of that arrangement too. It says so, and leads to which.
+  const which = document.querySelector("#arrangement");
+  const one = glance.querySelector(".glance-one a");
+  if (which && !one)
+    said.push("the drawing does not say that it is of one arrangement");
+  if (one && !which)
+    said.push("the drawing says it is of one arrangement, and the page not");
+  if (one && one.getAttribute("href") !== "#arrangement")
+    said.push(`“${one.textContent.trim()}” does not lead to the arrangement`);
+
   // Where the diagram is beside the steps, no part is drawn twice. Where it
   // opens on demand, each part is drawn above its first step.
   const above = [...flow.querySelectorAll(".step-sketch")].filter((s) =>

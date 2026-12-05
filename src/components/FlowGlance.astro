@@ -8,6 +8,10 @@
  * The drawing repeats what the walkthrough says in words, so it is hidden from
  * assistive technology: what is read is the parts, in order, as a list of links.
  * Nothing here needs a script.
+ *
+ * Where the diagram draws one arrangement of a flow among several (`illustrated`
+ * in the flow's data), so do the parts and the drawing here. A line beside the
+ * label says so and leads to where the page says which arrangement it is.
  */
 import type { Flow } from "../data/types";
 import { sketch } from "../lib/sketch";
@@ -28,7 +32,16 @@ const parts = sketch(flow).parts.map((part) => ({
 ---
 
 <section class="glance" aria-labelledby="in-short">
-  <h2 id="in-short">In short</h2>
+  <div class="glance-head">
+    <h2 id="in-short">In short</h2>
+    {
+      flow.illustrated && (
+        <p class="glance-one">
+          One arrangement<span class="glance-of"> of the flow</span>. <a href="#arrangement">Which one</a>
+        </p>
+      )
+    }
+  </div>
   <FlowCast flow={flow} />
   <ol class="ov-phases" role="list">
     {
@@ -56,14 +69,29 @@ const parts = sketch(flow).parts.map((part) => ({
     min-width: 0;
     max-width: 34rem;
   }
+  /* the label, and beside it the line that says the drawing is of one arrangement */
+  .glance-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.15rem 1rem;
+    margin: 0 0 0.7rem;
+  }
   /* a label, as “Use it when” is: the figure is a note beside the title, not a section of the page */
   h2 {
-    margin: 0 0 0.7rem;
+    margin: 0;
     font-family: var(--font-label);
     font-size: 0.74rem;
     font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .glance-one {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.3;
     color: var(--fg-muted);
   }
   .ov-phases {
@@ -114,5 +142,11 @@ const parts = sketch(flow).parts.map((part) => ({
     padding-top: 0.6rem;
     border-top: 1px solid var(--border);
     font-size: 0.93rem;
+  }
+  /* on a phone the line stays beside the label, in fewer words */
+  @media (max-width: 29.99rem) {
+    .glance-of {
+      display: none;
+    }
   }
 </style>
