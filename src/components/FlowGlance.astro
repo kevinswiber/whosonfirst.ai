@@ -1,0 +1,118 @@
+---
+/**
+ * A flow at a glance, beside its title: the few parts its steps fall into, each
+ * with its messages drawn small between the parties. It is the sequence diagram
+ * in miniature, so that a reader sees the shape of the flow, and that the page
+ * draws it, before reading anything else. Each part links to the step it starts at.
+ *
+ * The drawing repeats what the walkthrough says in words, so it is hidden from
+ * assistive technology: what is read is the parts, in order, as a list of links.
+ * Nothing here needs a script.
+ */
+import type { Flow } from "../data/types";
+import { sketch } from "../lib/sketch";
+import FlowCast from "./FlowCast.astro";
+import FlowLines from "./FlowLines.astro";
+
+interface Props {
+  flow: Flow;
+}
+const { flow } = Astro.props;
+const parts = sketch(flow).parts.map((part) => ({
+  ...part,
+  range:
+    part.first === part.last
+      ? `Step ${part.first}`
+      : `Steps ${part.first} to ${part.last}`,
+}));
+---
+
+<section class="glance" aria-labelledby="in-short">
+  <h2 id="in-short">In short</h2>
+  <FlowCast flow={flow} />
+  <ol class="ov-phases" role="list">
+    {
+      parts.map((part) => (
+        <li>
+          <a href={`#step-${part.first}`}>
+            <span class="ov-n" aria-hidden="true">{part.n}</span>
+            <span class="ov-t">{part.title}</span>{' '}
+            <span class="ov-r">{part.range}</span>
+          </a>
+          <FlowLines flow={flow} part={part.n} />
+        </li>
+      ))
+    }
+  </ol>
+  <p class="glance-more" data-search-ignore>
+    <a href="#walkthrough">
+      All {flow.steps.length} steps, drawn and explained <span aria-hidden="true">↓</span>
+    </a>
+  </p>
+</section>
+
+<style>
+  .glance {
+    min-width: 0;
+    max-width: 34rem;
+  }
+  /* a label, as “Use it when” is: the figure is a note beside the title, not a section of the page */
+  h2 {
+    margin: 0 0 0.7rem;
+    font-family: var(--font-label);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .ov-phases {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ov-phases li {
+    margin: 0;
+  }
+  /* a part's heading lies across the lifelines, as its band does in the diagram */
+  .ov-phases a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.6rem;
+    align-items: baseline;
+    padding: 0.45rem 0.6rem;
+    background: var(--bg-sunken);
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .ov-n {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--fg-muted);
+  }
+  .ov-t {
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .ov-r {
+    grid-column: 2;
+    font-family: var(--font-label);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .ov-phases a:is(:hover, :focus-visible) {
+    background: var(--bg-inset);
+  }
+  .glance-more {
+    margin: 0.2rem 0 0;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.93rem;
+  }
+</style>

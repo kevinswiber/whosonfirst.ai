@@ -1,0 +1,212 @@
+---
+/**
+ * The parties of a flow in a row, each over its lifeline and in the color the
+ * diagram gives it: the top of a small drawing (FlowLines.astro). A drawing
+ * repeats what the page says in words, so this is hidden from assistive
+ * technology and left out of the page's Markdown copy.
+ *
+ * Where the row is too narrow for the names side by side, every second one
+ * drops to a second line, and each then has the width of two columns. The row
+ * goes by its own width and not the window's: the same row is drawn beside a
+ * page's title and inside a step.
+ */
+import type { Drawn } from "../lib/sketch";
+import { sketch } from "../lib/sketch";
+
+interface Props {
+  flow: Drawn;
+}
+const { cast } = sketch(Astro.props.flow);
+const n = cast.length;
+// The room a name needs is that of its longest word, which is never broken: at
+// this size about 0.44rem a letter, and 1.4rem for the box around it. Below
+// that much for each name the row is staggered. The style sheet has a rule for
+// every 2rem from 14 to 40.
+const longest = Math.max(
+  ...cast.flatMap((p) => p.label.split(/\s+/)).map((word) => word.length),
+);
+const least = Math.min(
+  40,
+  Math.max(14, Math.ceil((n * (longest * 0.44 + 1.4)) / 2) * 2),
+);
+---
+
+<div class="cast" aria-hidden="true">
+  <div class={`names below-${least}`} style={`--n: ${n}`}>
+    {
+      cast.map((p, i) => (
+        <>
+          <i class={`role-${p.role}`} style={`grid-column: ${i + 1}`} />
+          <span class={`role-${p.role}`} style={`grid-column: ${i + 1}`}>
+            {p.label}
+          </span>
+        </>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .cast {
+    container-type: inline-size;
+  }
+  .names {
+    /* side by side, until a rule below says otherwise: 1 when staggered */
+    --s: 0;
+    --second: 1;
+    --below: 2;
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    grid-template-rows: auto auto 0.55rem;
+    row-gap: 0;
+  }
+  /* A name, centered on its lifeline whether or not it is wider than its column: its left edge
+     is put at the lifeline, and it is moved back by half its own width. */
+  span {
+    grid-row: 1;
+    justify-self: start;
+    align-self: end;
+    z-index: 1;
+    box-sizing: border-box;
+    width: max-content;
+    /* as wide as its longest word at least, so that no word is broken */
+    min-width: min-content;
+    /* a column less a gap, or nearly two when staggered */
+    max-width: calc(100% - 0.3rem + var(--s) * (100% - 0.5rem));
+    margin-left: 50%;
+    transform: translateX(-50%);
+    padding: 0.3rem 0.5rem;
+    border: 1.3px solid var(--role);
+    border-radius: 4px;
+    background: var(--role-soft);
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-wrap: balance;
+  }
+  span:nth-of-type(even) {
+    grid-row: var(--second);
+    margin-top: calc(var(--s) * 0.3rem);
+  }
+  /* The two at the ends keep inside the figure: each is moved back by half its width, but no
+     further than the edge, which is half a column from its lifeline. */
+  span:first-of-type {
+    max-width: calc(100% - 0.15rem + var(--s) * (50% - 0.25rem));
+    transform: translateX(max(-50%, calc(-50cqi / var(--n))));
+  }
+  span:last-of-type {
+    max-width: calc(100% - 0.15rem + var(--s) * (50% - 0.25rem));
+    transform: translateX(min(-50%, calc(50cqi / var(--n) - 100%)));
+  }
+  /* the lifeline, from under its name to the foot of the row */
+  i {
+    grid-row: 2 / 4;
+    justify-self: center;
+    width: 1.5px;
+    background: color-mix(in srgb, var(--role) 50%, var(--sketch-ground, var(--bg)));
+  }
+  i:nth-of-type(even) {
+    grid-row: var(--below) / 4;
+  }
+  /* Too narrow for the names side by side: every second one drops to a line of its own. The
+     row carries the width it needs in its class, to the 2rem above. */
+  @container (max-width: 13.99rem) {
+    .below-14 {
+      --s: 1;
+      --second: 2;
+      --below: 3;
+    }
+  }
+  @container (max-width: 15.99rem) {
+    .below-16 {
+      --s: 1;
+      --second: 2;
+      --below: 3;
+    }
+  }
+  @container (max-width: 17.99rem) {
+    .below-18 {
+      --s: 1;
+      --second: 2;
+      --below: 3;
+    }
+  }
+  @container (max-width: 19.99rem) {
+    .below-20 {
+      --s: 1;
+      --second: 2;
+      --below: 3;
+    }
+  }
+  @container (max-width: 21.99rem) {
+    .below-22 {
+      --s: 1;
+      --second: 2;
+      --below: 3;
+    }
+  }
+  @container (max-width: 23.99rem) {
+    .below-24 {
+      --s: 1;
+      --second: 2;
+      --below: 3;
+    }
+  }
+  @container (max-width: 25.99rem) {
+    .below-26 {
+      --s: 1;
+      --second: 2;
+      --below: 3;
+    }
+  }
+  @container (max-width: 27.99rem) {
+    .below-28 {
+      --s: 1;
+      --second: 2;
+      --below: 3;
+    }
+  }
+  @container (max-width: 29.99rem) {
+    .below-30 {
+      --s: 1;
+      --second: 2;
+      --below: 3;
+    }
+  }
+  @container (max-width: 31.99rem) {
+    .below-32 {
+      --s: 1;
+      --second: 2;
+      --below: 3;
+    }
+  }
+  @container (max-width: 33.99rem) {
+    .below-34 {
+      --s: 1;
+      --second: 2;
+      --below: 3;
+    }
+  }
+  @container (max-width: 35.99rem) {
+    .below-36 {
+      --s: 1;
+      --second: 2;
+      --below: 3;
+    }
+  }
+  @container (max-width: 37.99rem) {
+    .below-38 {
+      --s: 1;
+      --second: 2;
+      --below: 3;
+    }
+  }
+  @container (max-width: 39.99rem) {
+    .below-40 {
+      --s: 1;
+      --second: 2;
+      --below: 3;
+    }
+  }
+</style>

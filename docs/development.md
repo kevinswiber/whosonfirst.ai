@@ -106,7 +106,11 @@ The workflow names each action by commit, not by tag. `.github/dependabot.yml` o
 | `src/components/Here.astro`            | The line under the site header that says which page this is, on the long pages                     |
 | `src/data/learn/api-sees.ts`           | Lesson 1's figure                                                                                  |
 | `src/data/flows/*.ts`                  | One file per flow: participants, steps, example messages, cautions, and its overview               |
-| `src/components/FlowOverview.astro`    | “In short” and “Who does what”, before a flow's diagram                                            |
+| `src/components/FlowGlance.astro`      | “In short”, beside a flow's title: its parts, each with its messages drawn small                   |
+| `src/components/FlowCast.astro`        | The parties over their lifelines: the top of a small drawing                                       |
+| `src/components/FlowLines.astro`       | One part's messages, drawn small between the lifelines                                             |
+| `src/lib/sketch.ts`                    | Where each message of a flow goes in a small drawing                                               |
+| `src/components/FlowParts.astro`       | “Who does what”, after a flow's diagram                                                            |
 | `src/data/comparisons/*.ts`            | One file per comparison of two flows: the answer, what decides it, a figure and the points         |
 | `src/pages/compare/[pair].astro`       | The shape every comparison shares                                                                  |
 | `src/lib/gloss.ts`                     | Marks the first use of each glossary term and named standard, so what it is can be shown in place  |
@@ -174,7 +178,7 @@ Further sections of the same form go in `sections`, after the example: for insta
 
 If such a flow's diagram draws one arrangement among several, say so in `illustrated`: `steps` is shown above the diagram, and `references` beside the required references. The page then labels its basis, its required references and its rating as those of the flow the diagram draws. Optional `preconditions` render as a list before step 1, and `examples` explains how to read the listings.
 
-A flow can also supply `credentials`: a short introduction and a list of tokens with their type, issuer, recipient, meaning and key binding. `FlowCredentials.astro` renders these before the overview, as a two-column reference on wide screens and one column on narrow screens. Keep the same facts in the steps; this is a reading aid, not a second source of protocol rules.
+A flow can also supply `credentials`: a short introduction and a list of tokens with their type, issuer, recipient, meaning and key binding. `FlowCredentials.astro` renders these before the diagram, as a two-column reference on wide screens and one column on narrow screens. Keep the same facts in the steps; this is a reading aid, not a second source of protocol rules.
 
 **Compare two flows.** Some flows are asked about in pairs, because either could do the job: “DPoP or mTLS?”. A comparison answers that at `/compare/<a>-vs-<b>/`. It is written, as a lesson is, in a file of its own in `src/data/comparisons/`, registered in `index.ts` there. `types.ts` says what one holds, and every comparison has the same shape, which `src/pages/compare/[pair].astro` supplies:
 
@@ -192,14 +196,16 @@ A comparison is linked from where its question comes up, and most of that needs 
 
 Compare two flows only where a reader really has to choose between them. Two flows that do different jobs are not a pair, however often their names appear together. Keep the list short: a page for every pair of flows, or for every combination of the decision guide's answers, would be pages made for a search engine, which Google's [spam policies](https://developers.google.com/search/docs/essentials/spam-policies) call scaled content abuse. A comparison is a new page, so it starts as an issue.
 
-**Every flow has an overview.** Four fields say what a reader needs before the diagram, and the build refuses a flow without the first three:
+**Every flow has an overview.** Four fields say what a reader needs to find their way in it, and the build refuses a flow without the first three:
 
-- `phases`: the steps in three to five plain parts, each with the number of the step it starts at. They are listed as "In short", drawn as headed bands in the diagram, and named above each step.
-- `parts`: what each party has to do, by participant id, in a sentence or two. A protocol page mostly describes other people's work; this is where a reader finds their own.
+- `phases`: the steps in three to five plain parts, each with the number of the step it starts at. They are listed beside the page's title as “In short”, each with its messages drawn small, drawn as headed bands in the diagram, and named above each step.
+- `parts`: what each party has to do, by participant id, in a sentence or two. A protocol page mostly describes other people's work; this is where a reader finds their own. They follow the diagram as “Who does what”.
 - `lesson`: the lesson that teaches the flow's idea in plain words first.
 - `like`: for a flow that is another flow with a difference, which flow and what differs.
 
 They restate the flow's own page. Do not put a fact in an overview that the page does not already support.
+
+**A flow is drawn small before it is drawn whole.** The sequence diagram is the part of a flow's page that shows the most, and it comes after the opening. So the page opens with the flow in miniature, “In short”: the parties in a row, and under each part's name its messages between them, with a link to the diagram. On a phone, where the diagram opens on demand, the same drawing of a part stands above the part's first step. Both are made by `src/lib/sketch.ts` from the flow's `participants`, `steps` and `phases`, as the diagram is, so a new flow needs nothing written for them. A line has the style the diagram gives its kind of message, and a dot the color of the party that acts. The drawings repeat what the steps say, so they are hidden from assistive technology and left out of the Markdown copy and the search: what is read is the list of parts, each a link to its first step. The names of the parties sit side by side while each has room for its longest word, and are staggered on two lines where they do not: `FlowCast.astro` works out the width from the names.
 
 **Add or change a lesson.** A lesson is a page in `src/pages/learn/` using `layouts/Lesson.astro`, registered in `src/data/learn/lessons.ts`. The order there is the reading order. Every lesson has the same shape, and the layout supplies most of it: the question, where the lesson sits among the others, the text and its figure, questions to answer from memory, what to keep, the names for what was taught, the next lesson, and last, where to go deeper. The next lesson comes first of the two on purpose: “Go deeper” is an aside, set smaller and quieter, so that a reader who has finished takes the next lesson and does not mistake a list of links for it.
 
@@ -309,7 +315,7 @@ Two checks cover this:
   - halfway down a long page the header still says which page it is and, on a wide screen, which section; a short page has no such line
   - the home page's figure makes its point before a click, fits about one screen and switches; there are three ways in; every lesson is listed in order; both answers to "whose authority" appear before either list of flows
   - a lesson's figure shows one complete variation, the table beneath covers them all, a choice changes what is shown, no explanation appears before an answer is chosen, each question has one right answer, and the page runs in the order every lesson shares
-  - a flow's overview comes before its diagram and agrees with it, a part's link brings the diagram into view at its first step, and a glossary term shows its definition inside the window and puts it away again
+  - a flow's parts are drawn small on the first screen of its page, before its diagram, and agree with it message for message, on every flow; the names over a small drawing are whole, apart and inside it on the narrowest phone; a part's link brings the diagram into view at its first step, and a glossary term shows its definition inside the window and puts it away again
   - each page's review date and specification are on its first line of facts with the rest behind a disclosure, the standards lookup precedes its history, the phone menu opens from the keyboard and shows every destination, the header keeps every section of its bar clear of search at the edge of each layout and names its groups in the menu, the footer lists the header’s groups, the phone flow page reads as a narrative with the diagram on demand and easy to leave, opening the diagram adds one entry to the history and Back closes it at the step reached, stepping at a desk adds none, and the stepper keeps keyboard focus usable (Left and Right step, Down scrolls, focus moves off a disabled button)
   - every flow printed, from a desktop part way through its steps and from a phone, in the dark theme: every step is there in order with its heading, no button is, the ink is the light theme's, and the diagram is drawn whole, with no step singled out, inside the width of a sheet and no taller than one
 
