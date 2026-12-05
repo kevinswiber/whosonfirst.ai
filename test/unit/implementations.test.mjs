@@ -386,6 +386,150 @@ test("a worksheet that only names generic parties is applied without dating a re
   }
 });
 
+test("a published flow with no record is given one by its first worksheet, and an unknown flow is refused", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "records-"));
+  const data = new URL("../../src/data/implementations/", import.meta.url);
+  writeFileSync(join(dir, "model.ts"), readFileSync(new URL("model.ts", data)));
+  // The records as they are before a flow's first run: every flow is
+  // published, and the last one has no profile.
+  const last = profiles.at(-1);
+  const text = readFileSync(new URL("records.ts", data), "utf8");
+  const at = text.indexOf(`\n  {\n    slug: "${last.slug}",`);
+  assert.ok(at > 0, "the last profile is where the file says it is");
+  const records = join(dir, "records.ts");
+  writeFileSync(records, `${text.slice(0, at)}\n];\n`);
+  const entry = structuredClone(last.implementations[0]);
+  for (const source of entry.sources) {
+    source.section = "Overview";
+    source.quote = "It is supported.";
+  }
+  const file = join(dir, "sheet.json");
+  const sheet = (change, ...flags) => {
+    const candidate = {
+      flow: last.slug,
+      checkedOn: "2027-01-04",
+      scope: "What counts for this flow, and what does not.",
+      searchNote: "What the first run read, and what it did not find.",
+      implementations: [entry],
+      generic: last.genericParties ?? [],
+    };
+    change(candidate);
+    writeFileSync(file, JSON.stringify(candidate));
+    return spawnSync(
+      process.execPath,
+      ["scripts/implementation-check.mjs", ...flags, file],
+      {
+        cwd: new URL("../..", import.meta.url),
+        encoding: "utf8",
+        env: { ...process.env, IMPLEMENTATION_RECORDS: records },
+      },
+    );
+  };
+  const slugs = async () =>
+    (await import(`${pathToFileURL(records).href}?${Math.random()}`)).profiles;
+  try {
+    assert.match(
+      spawnSync(
+        process.execPath,
+        ["scripts/implementation-coverage.mjs", last.slug],
+        {
+          cwd: new URL("../..", import.meta.url),
+          encoding: "utf8",
+          env: { ...process.env, IMPLEMENTATION_RECORDS: records },
+        },
+      ).stdout,
+      new RegExp(
+        `Not reviewed: no record yet[.]\\n[^]*\\(${entry.parties[0]}\\) +none`,
+      ),
+    );
+
+    for (const flags of [["--emit"], ["--apply"]]) {
+      const unknown = sheet(
+        (c) => {
+          c.flow = "no-such-flow";
+        },
+        ...flags,
+      );
+      assert.equal(unknown.status, 1);
+      assert.match(unknown.stderr, /no published flow named no-such-flow/);
+      for (const missing of ["scope", "searchNote"]) {
+        const bare = sheet(
+          (c) => {
+            c[missing] = " ";
+          },
+          ...flags,
+        );
+        assert.equal(bare.status, 1);
+        assert.match(bare.stderr, /has no record yet, so its first worksheet/);
+      }
+    }
+    // What a worksheet holds is checked as it is for a flow with a record.
+    const unquoted = sheet((c) => {
+      c.implementations = [structuredClone(entry)];
+      delete c.implementations[0].sources[0].quote;
+    }, "--apply");
+    assert.equal(unquoted.status, 1);
+    assert.match(unquoted.stderr, /needs a quote and its section/);
+    const stranger = sheet((c) => {
+      c.implementations = [{ ...entry, parties: ["no-such-party"] }];
+    }, "--apply");
+    assert.equal(stranger.status, 1);
+    assert.match(stranger.stderr, /has no party no-such-party/);
+    // Nothing accepted: nothing to date a record by, so none is started.
+    const nothing = sheet((c) => {
+      c.implementations = [];
+    }, "--apply");
+    assert.equal(nothing.status, 0, nothing.stderr);
+    assert.match(nothing.stdout, /Nothing written/);
+    assert.ok(!(await slugs()).some((p) => p.slug === last.slug));
+
+    const checked = sheet(() => {}, "--emit");
+    assert.equal(checked.status, 0, checked.stderr);
+    assert.match(checked.stdout, new RegExp(`id: "${entry.id}"`));
+    const applied = sheet(() => {}, "--apply");
+    assert.equal(applied.status, 0, applied.stderr);
+    assert.match(applied.stdout, /record started; 1 entries written/);
+    const now = await slugs();
+    assert.doesNotThrow(() =>
+      validateProfiles(
+        now,
+        profiles.map((p) => p.slug),
+      ),
+    );
+    assert.equal(now.length, profiles.length);
+    const made = now.find((p) => p.slug === last.slug);
+    assert.equal(made.reviewedOn, "2027-01-04");
+    assert.equal(made.scope, "What counts for this flow, and what does not.");
+    assert.equal(
+      made.searchNote,
+      "What the first run read, and what it did not find.",
+    );
+    assert.deepEqual(made.genericParties, last.genericParties);
+    assert.deepEqual(made.implementations, [entry]);
+    assert.deepEqual(made.deployments, []);
+    assert.deepEqual(made.observations, []);
+    assert.deepEqual(made.events, [
+      {
+        id: `${last.slug}-added-2027-01-04`,
+        kind: "evidence-added",
+        date: "2027-01-04",
+        summary: made.events[0].summary,
+        evidenceIds: [entry.id],
+      },
+    ]);
+    // The record is there now, so a second worksheet adds to it.
+    const second = sheet((c) => {
+      c.implementations = [{ ...entry, id: `${entry.id}-again` }];
+    }, "--apply");
+    assert.equal(second.status, 0, second.stderr);
+    const both = (await slugs()).filter((p) => p.slug === last.slug);
+    assert.equal(both.length, 1);
+    assert.equal(both[0].implementations.length, 2);
+  } finally {
+    rmSync(dir, { recursive: true });
+  }
+});
+
 test("a page that carries several passages is cited once", () => {
   const npm = profiles
     .flatMap((profile) => profile.implementations)

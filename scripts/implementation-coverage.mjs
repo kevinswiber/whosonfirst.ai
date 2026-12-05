@@ -5,9 +5,18 @@
 // docs/implementation-research.md says how a run uses it.
 //
 // Node strips the types from the data files as it loads them.
+
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { publishProfile } from "../src/data/implementations/model.ts";
-import { profiles } from "../src/data/implementations/records.ts";
 import { flows as readFlows } from "./sources.mjs";
+
+// The records read. Tests point this at a copy, as they do for the check.
+const RECORDS =
+  process.env.IMPLEMENTATION_RECORDS ??
+  fileURLToPath(
+    new URL("../src/data/implementations/records.ts", import.meta.url),
+  );
+const { profiles } = await import(pathToFileURL(RECORDS).href);
 
 const args = process.argv.slice(2);
 const only = args.filter((a) => !a.startsWith("--"));
@@ -79,10 +88,9 @@ let unreported = 0;
 for (const c of all) {
   if (only.length > 0 && !only.includes(c.slug)) continue;
   console.log(`\n${c.slug}`);
-  if (!c.reviewed) {
-    console.log("  Not reviewed.");
-    continue;
-  }
+  // A flow with no record has every party open. Its first worksheet starts
+  // the record: docs/implementation-research.md, "A flow with no record yet".
+  if (!c.reviewed) console.log("  Not reviewed: no record yet.");
   for (const p of c.parties) {
     const n = p.entries.length;
     if (n === 0 && !p.generic) empty++;
@@ -100,7 +108,7 @@ for (const c of all) {
     console.log(`  Stage unspecified: ${ids(c.unspecified)}`);
   if (c.unquoted.length > 0)
     console.log(`  No passage recorded: ${c.unquoted.length} entries`);
-  console.log(`  Oldest check: ${c.oldest}`);
+  if (c.reviewed) console.log(`  Oldest check: ${c.oldest}`);
 }
 
 if (only.length === 0)
