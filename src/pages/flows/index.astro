@@ -74,6 +74,10 @@ const COMPARE: Record<string, [subject: string, proof: string]> = {
     "Employee, plus the company session ID",
     "Existing bearer access token",
   ],
+  "client-attestation": [
+    "Unchanged",
+    "A publisher’s attestation and the key it names",
+  ],
   "credential-broker": ["Unchanged", "Nothing: the proxy holds the secret"],
 };
 for (const f of flows) {

@@ -28,7 +28,7 @@ It is an independent reference, not a specification. Every page says which month
 | are new to this                                 | **[The lessons](https://whosonfirst.ai/learn/)**: 6 short lessons, about 40 minutes, starting from an API key. No OAuth knowledge needed.                                                                            |
 | can describe the problem in your own words      | **[Search the guide](https://whosonfirst.ai/search/)** to find passages about your situation. You can also look up a term or RFC number.                                                                             |
 | are designing an agent                          | **[The decision guide](https://whosonfirst.ai/guide/)**: six questions that turn your agent’s situation into a short list of flows, with reasons. The first two put it in one of four named cases, each with a page. |
-| know which flow you need                        | **[The flows](https://whosonfirst.ai/flows/)**: 25 flows, each a sequence diagram you can step through, with the messages on the wire and what each party has to do.                                                 |
+| know which flow you need                        | **[The flows](https://whosonfirst.ai/flows/)**: 26 flows, each a sequence diagram you can step through, with the messages on the wire and what each party has to do.                                                 |
 | are looking for an implementation               | **[Implementations](https://whosonfirst.ai/implementations/)**: documented product roles, named production reports, sources and dates. Browse the overview, then open a flow’s full evidence record.                 |
 | need to know what changes where your agent runs | **[The deployment guides](https://whosonfirst.ai/deployments/)**: hosted apps, Kubernetes, managed agent platforms, local machines and CI, sandboxes, and gateways.                                                  |
 | need to know how settled a specification is     | **[The standards tracker](https://whosonfirst.ai/standards/)**: more than 90 RFCs, drafts, specifications and projects, each with its status and why it matters for agents.                                          |
@@ -92,6 +92,7 @@ Grouped by what the flows help you do. Each flow is rated by how settled the sta
 - [OAuth mTLS](https://whosonfirst.ai/flows/oauth-mtls/): bind an access token to a client certificate and check that certificate when the caller uses the token.
 - [Tool-call authorization](https://whosonfirst.ai/flows/tool-call-authorization/): after checking the token, the tool service asks whether it may run this call with these arguments.
 - [Access revocation](https://whosonfirst.ai/flows/access-revocation/): the API learns which session ended and refuses requests that still use it.
+- [Client attestation](https://whosonfirst.ai/flows/client-attestation/): the agent’s publisher vouches for each installed copy and its key, so a server has more to go on than a client ID.
 - [Credential broker](https://whosonfirst.ai/flows/credential-broker/): the agent never holds the secret. A proxy outside the sandbox adds it to outgoing requests.
 
 ### Which of the two?
