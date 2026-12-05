@@ -1,5 +1,6 @@
 // A flow page on paper: every step in order, each with its text, no control,
 // light ink whatever the reader's theme, and a diagram that fits on one sheet.
+// The flow drawn small under the title is on the first sheet, whole.
 // A drawing is not split between pages, and a browser cuts off what does not
 // fit. Printed from a desktop, the page has been stepping through; printed from
 // a phone, it reads as a narrative with the diagram closed.
@@ -48,6 +49,22 @@ const look = () => {
     arrows: flow.querySelectorAll("svg .step").length,
     labelInks: ink("svg .step :is(.arrow-label, .note-label)"),
     sheet: { width: sheet.width, height: sheet.height },
+    // the flow drawn small under the title: where it ends down the page, and
+    // what may be cut from what when a sheet ends inside it
+    small: (() => {
+      const glance = document.querySelector(".glance");
+      const whole = (e) => getComputedStyle(e).breakInside === "avoid";
+      const parts = [...glance.querySelectorAll(".ov-phases li")];
+      return {
+        ends: glance.getBoundingClientRect().bottom + scrollY,
+        named: shown(glance.querySelector(".cast")),
+        kept: whole(glance) && parts.every(whole),
+        headed: parts.every(
+          (li) =>
+            getComputedStyle(li.querySelector("a")).breakAfter === "avoid",
+        ),
+      };
+    })(),
   };
 };
 
@@ -105,6 +122,16 @@ describe("every flow on paper", { concurrency: true }, () => {
                   `diagram ${Math.round(seen.sheet.width)}px wide`,
                 seen.sheet.height > SHEET.height &&
                   `diagram ${Math.round(seen.sheet.height)}px tall`,
+                // A sheet that ended inside the small drawing would print the
+                // rest of it with no names over its lifelines.
+                !seen.small.named && "the small drawing has no names over it",
+                !seen.small.kept &&
+                  "the small drawing, or a part of it, may be cut in two",
+                !seen.small.headed &&
+                  "a part of the small drawing may be cut from its name",
+                size &&
+                  seen.small.ends > SHEET.height &&
+                  `the small drawing ends ${Math.round(seen.small.ends - SHEET.height)}px below the first sheet`,
               ].filter(Boolean),
             );
           }
