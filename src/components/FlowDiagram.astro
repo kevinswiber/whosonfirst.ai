@@ -14,6 +14,8 @@
  */
 import { Code } from "astro:components";
 import type { Flow, StepKind } from "../data/types";
+import FlowCast from "./FlowCast.astro";
+import FlowLines from "./FlowLines.astro";
 import { gloss } from "../lib/gloss";
 import { block, inline } from "../lib/md";
 import { codeThemes } from "../lib/code-themes.mjs";
@@ -391,10 +393,17 @@ const usedKinds = [...new Set(steps.map((s) => s.kind))];
         rows.map((r) => (
           <li class:list={['flow-step', `kind-${r.s.kind}`, { 'phase-start': r.part?.start }]} data-step={r.i} id={`step-${r.i + 1}`}>
             {r.part?.start && (
-              <p class="step-phase">
-                <span class="step-phase-n">Part {r.part.n} of {r.part.of} </span>
-                {r.part.title}
-              </p>
+              <>
+                <p class="step-phase">
+                  <span class="step-phase-n">Part {r.part.n} of {r.part.of} </span>
+                  {r.part.title}
+                </p>
+                {/* shown where the diagram opens on demand: the part's messages, drawn small */}
+                <div class="step-sketch" aria-hidden="true">
+                  <FlowCast flow={flow} />
+                  <FlowLines flow={flow} part={r.part.n} />
+                </div>
+              </>
             )}
             <p class="step-meta">
               <span class={`step-num role-${r.from.role}`} aria-hidden="true">{r.i + 1} </span>
@@ -1300,6 +1309,23 @@ const usedKinds = [...new Set(steps.map((s) => s.kind))];
     font-size: 0.9rem;
     font-weight: 600;
     line-height: 1.35;
+  }
+  /* On a phone the diagram opens on demand, so each part of the steps starts with its own
+     messages drawn small. Anywhere else the diagram is beside the steps or above them. */
+  .step-sketch {
+    --sketch-ground: var(--bg-raised);
+    display: none;
+  }
+  @media screen and (max-width: 47.99rem) {
+    .flow[data-narrative] .step-sketch {
+      display: block;
+      margin: 0 0 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .flow[data-narrative] .step-phase {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
   }
   .step-phase-n {
     display: block;

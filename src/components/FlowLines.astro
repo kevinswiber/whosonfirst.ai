@@ -1,0 +1,91 @@
+---
+/**
+ * One part of a flow drawn small: the lifelines, and a line for each message in
+ * the part, in the diagram's line for its kind. A message starts at a dot in its
+ * sender's color, where the diagram has the step's number. Nothing is lettered:
+ * the drawing shows who talks to whom, in what order, and the steps say the rest.
+ * It is hidden from assistive technology for that reason.
+ */
+import type { Drawn } from "../lib/sketch";
+import { sketch } from "../lib/sketch";
+
+interface Props {
+  flow: Drawn;
+  /** Which part to draw, counting from 1. */
+  part: number;
+}
+const { flow, part: which } = Astro.props;
+const { cast, parts } = sketch(flow);
+const part = parts[which - 1];
+if (!part) throw new Error(`[${flow.slug}] has no part ${which} to draw`);
+// the head stops at the lifeline it points at
+const head = (r: { x1: number; x2: number }) =>
+  r.x2 > r.x1 ? "-1,0 -8,-3.5 -8,3.5" : "1,0 8,-3.5 8,3.5";
+---
+
+<svg class="lines" width="100%" height={part.height} aria-hidden="true" focusable="false">
+  {cast.map((p) => <line class={`life role-${p.role}`} x1={`${p.x}%`} x2={`${p.x}%`} y1="0" y2={part.height} />)}
+  {
+    part.rows.map((r) =>
+      r.local ? (
+        <svg class={`msg kind-self role-${r.role}`} data-route={r.route} x={`${r.x1}%`} y={r.y}>
+          <rect class="note" x="-15" y="-5.5" width="30" height="11" rx="5.5" />
+          <circle class="dot" cx="-9" cy="0" r="3.2" />
+        </svg>
+      ) : (
+        <g class={`msg kind-${r.kind} role-${r.role}`} data-route={r.route}>
+          <line class="arrow" x1={`${r.x1}%`} x2={`${r.x2}%`} y1={r.y} y2={r.y} />
+          <svg x={`${r.x2}%`} y={r.y}>
+            <polygon class="head" points={head(r)} />
+          </svg>
+          <circle class="dot" cx={`${r.x1}%`} cy={r.y} r="3.6" />
+        </g>
+      ),
+    )
+  }
+</svg>
+
+<style>
+  .lines {
+    display: block;
+    overflow: visible;
+  }
+  .lines svg {
+    overflow: visible;
+  }
+  .life {
+    stroke: color-mix(in srgb, var(--role) 50%, var(--sketch-ground, var(--bg)));
+    stroke-width: 1.5;
+  }
+  /* one ink for every message, and the diagram's line for each kind */
+  .arrow {
+    stroke: var(--fg);
+    stroke-width: 1.3;
+  }
+  .kind-resp .arrow {
+    stroke-dasharray: 5 3.5;
+  }
+  .kind-front .arrow {
+    stroke-dasharray: 9 2.5 2 2.5;
+  }
+  .kind-oob .arrow {
+    stroke-dasharray: 1.5 4;
+    stroke-linecap: round;
+  }
+  .head {
+    fill: var(--fg);
+  }
+  .dot {
+    fill: var(--role);
+    stroke: var(--sketch-ground, var(--bg));
+    stroke-width: 1.5;
+  }
+  .note {
+    fill: var(--sketch-ground, var(--bg));
+    stroke: var(--fg);
+    stroke-width: 1.3;
+  }
+  .kind-self .dot {
+    stroke: none;
+  }
+</style>
