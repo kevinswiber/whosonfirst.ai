@@ -600,6 +600,27 @@ const detailGroups = [
   .top > .side {
     margin-top: clamp(1.6rem, 4vw, 2.2rem);
   }
+  /* A phone's first screen is short, and the first part of the drawing belongs on it: less
+     space above the title and around the rule under it. On the narrowest the title and the
+     line under it are set smaller, in step with the screen, so that a long title takes three
+     lines and not four. */
+  @media (max-width: 29.99rem) {
+    .top {
+      padding-top: 1rem;
+    }
+    .top > .page-head {
+      padding-bottom: 0.8rem;
+    }
+    .top > .page-head h1 {
+      font-size: min(calc(2.3rem * var(--display-scale)), 7.5vw);
+    }
+    .top > .page-head .lede {
+      font-size: min(1.1rem, 5.3vw);
+    }
+    .top > :global(.glance) {
+      margin-top: 0.9rem;
+    }
+  }
   @media (min-width: 60rem) {
     .top {
       --side: 30rem;
@@ -619,6 +640,12 @@ const detailGroups = [
     }
     .top > :global(.glance) {
       margin-top: 0.4rem;
+    }
+  }
+  /* a laptop's screen is short too, and the whole drawing belongs on it */
+  @media (min-width: 60rem) and (max-height: 49.99rem) {
+    .top {
+      padding-top: 2.5rem;
     }
   }
   /* “Who does what” is a section from a component of its own, which this page's styles do not

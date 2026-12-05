@@ -38,7 +38,8 @@ export interface SketchPart {
   height: number;
 }
 
-const PAD = 12;
+// the room above a part's first message and under its last: enough to clear a self-step's pill
+const PAD = 10;
 
 export function sketch(flow: Drawn) {
   const P = flow.participants;
