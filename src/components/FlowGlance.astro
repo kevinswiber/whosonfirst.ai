@@ -22,6 +22,9 @@
  * Where the diagram draws one arrangement of a flow among several (`illustrated`
  * in the flow's data), so do the parts and the drawing here. A line over the
  * heading says so and leads to where the page says which arrangement it is.
+ * Where the diagram draws one way of several and the page says so lower down
+ * (`draws`), the line names the way in a few words, “Drawn: poll mode, not ping
+ * or push”, and they lead to that passage.
  */
 import type { Flow } from "../data/types";
 import { sketch } from "../lib/sketch";
@@ -49,10 +52,17 @@ const parts = drawn.map((part) => ({
         <span class="unseen">In short:{' '}</span>{flow.steps.length} steps in {parts.length} parts
       </h2>
       {
-        flow.illustrated && (
+        flow.illustrated ? (
           <p class="glance-one">
             One arrangement<span class="glance-of"> of the flow</span>. <a href="#arrangement">Which one</a>
           </p>
+        ) : (
+          flow.draws && (
+            <p class="glance-one glance-drawn">
+              Drawn:{' '}
+              <a href={flow.draws.where}>{flow.draws.what}</a>
+            </p>
+          )
         )
       }
     </div>

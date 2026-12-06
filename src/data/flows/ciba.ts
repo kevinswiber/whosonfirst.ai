@@ -180,6 +180,8 @@ grant_type=urn:openid:params:grant-type:ciba
     },
   ],
   standards: ["ciba", "rfc9396", "rfc7523", "fapi-2"],
+  // step 6: “In poll mode the agent asks periodically. CIBA also defines ping mode … and push mode”
+  draws: { what: "poll mode, not ping or push", where: "#step-6" },
   roles: {
     ciba: "required", // the flow: steps 2 to 7
     rfc9396: "required", // `authorization_details` in the request, the token and the API's check: steps 2, 7 and 8

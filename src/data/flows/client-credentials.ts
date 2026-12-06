@@ -152,6 +152,9 @@ grant_type=client_credentials
     "rfc9068",
     "mcp-client-credentials",
   ],
+  // step 1: “This page draws the one RFC 7523 adds: instead of sending a shared secret, the
+  // agent signs a short-lived JWT”. The summary calls the two a client secret and a signed assertion.
+  draws: { what: "a signed assertion, not a client secret", where: "#step-1" },
   roles: {
     rfc6749: "required", // the grant: steps 2 to 4 (section 4.4)
     rfc7523: "required", // the client assertion, steps 1 to 3 (sections 2.2 and 3)

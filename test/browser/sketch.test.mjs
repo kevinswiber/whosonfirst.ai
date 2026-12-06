@@ -268,13 +268,41 @@ const drawings = () => {
   // Where the page says its diagram draws one arrangement of the flow, the
   // drawing is of that arrangement too. It says so, and leads to which.
   const which = document.querySelector("#arrangement");
-  const one = glance.querySelector(".glance-one a");
+  const note = glance.querySelector(".glance-one");
+  const named = note?.matches(".glance-drawn") ? note : null;
+  const one = named ? null : note?.querySelector("a");
   if (which && !one)
     said.push("the drawing does not say that it is of one arrangement");
   if (one && !which)
     said.push("the drawing says it is of one arrangement, and the page not");
   if (one && one.getAttribute("href") !== "#arrangement")
     said.push(`“${one.textContent.trim()}” does not lead to the arrangement`);
+  // Where the page tells of other ways lower down and not above its diagram,
+  // the drawing names the way drawn: in a few words on one line, inside the
+  // figure, that lead to the passage.
+  if (named) {
+    const words = named.textContent.replace(/\s+/g, " ").trim();
+    const link = named.querySelector("a");
+    const to = document.getElementById(
+      link?.getAttribute("href").slice(1) ?? "",
+    );
+    const box = named.getBoundingClientRect();
+    const figure = glance.getBoundingClientRect();
+    if (!/^Drawn: \S/.test(words) || `Drawn: ${link?.textContent}` !== words)
+      said.push(`“${words}” does not name the way drawn as a link`);
+    if (!to) said.push(`“${words}” leads to nothing on the page`);
+    else if (
+      !(glance.compareDocumentPosition(to) & Node.DOCUMENT_POSITION_FOLLOWING)
+    )
+      said.push(`“${words}” leads back up the page`);
+    if (
+      box.height >
+      1.5 * Number.parseFloat(getComputedStyle(named).lineHeight)
+    )
+      said.push(`“${words}” takes more than one line`);
+    if (box.left < figure.left - 1 || box.right > figure.right + 1)
+      said.push(`“${words}” runs outside the figure`);
+  }
 
   // Where the diagram is beside the steps, no part is drawn twice. Where it
   // opens on demand, each part is drawn whole above its first step.

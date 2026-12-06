@@ -101,6 +101,27 @@ for (const f of flows) {
     fail(`points to lesson "${f.lesson}", which does not exist`);
   if (f.like && !bySlug.has(f.like.flow))
     fail(`is likened to "${f.like.flow}", which does not exist`);
+  // Which way its diagram draws is said in one place: above the diagram, or in a few words
+  // under the title that lead to where the page says it.
+  if (f.draws) {
+    const { what, where } = f.draws;
+    if (f.illustrated)
+      fail(
+        "says which arrangement is drawn in `illustrated`, so it has no `draws`",
+      );
+    // as many as stay on one line under the heading on the narrowest phone
+    if (!what.trim() || what.length > 40 || /[.:]$/.test(what))
+      fail(
+        `draws "${what}": name the way drawn in at most 40 characters, with no period after them`,
+      );
+    const step = /^#step-(\d+)$/.exec(where);
+    if (!/^#[a-z][a-z0-9-]*$/.test(where) || where === "#arrangement")
+      fail(
+        `draws "${what}", told at "${where}", which is not an address on its page`,
+      );
+    if (step && (Number(step[1]) < 1 || Number(step[1]) > f.steps.length))
+      fail(`draws "${what}", told at step ${step[1]}, which does not exist`);
+  }
 }
 
 // A flow that classifies its references classifies all of them, bases itself on required ones,

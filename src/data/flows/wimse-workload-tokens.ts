@@ -173,6 +173,11 @@ Authorization: WPT eyJhbGciOiJFZDI1NTE5IiwidHlwIjoid3B0K2p3dCJ9…`,
     "wimse-aims",
   ],
   basis: ["wimse-creds", "wimse-wpt"],
+  // the note “Three ways to prove possession”: “the Workload Proof Token shown here”
+  draws: {
+    what: "the Workload Proof Token, one of three",
+    where: "#three-ways-to-prove-possession",
+  },
   roles: {
     "wimse-creds": "required", // the token: its claims in step 3, its header field in step 5, and how it is verified in step 7
     "wimse-wpt": "required", // the proof: its claims in step 4, the `WPT` scheme in step 5, and how it is verified in step 7
