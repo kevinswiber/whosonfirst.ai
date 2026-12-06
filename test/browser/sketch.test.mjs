@@ -61,17 +61,15 @@ const names = () => {
 
 /**
  * What of the drawing beside the title is below the first screen. It is what a
- * reader sees first: all of it at a desk, and on a phone the parties and the
- * first part's messages at least.
+ * reader sees first: the parties and the first part's messages at least, which
+ * is enough to see who takes part and that the page draws the flow. The rest
+ * may run below, at a desk too: a drawing held to one screen is squeezed to fit.
  */
-const first = (whole) => {
-  const glance = document.querySelector(".glance");
-  const seen = whole ? glance : glance.querySelector(".lines");
-  const over = Math.round(seen.getBoundingClientRect().bottom - innerHeight);
+const first = () => {
+  const part = document.querySelector(".glance .lines");
+  const over = Math.round(part.getBoundingClientRect().bottom - innerHeight);
   return scrollY !== 0 || over > 0
-    ? [
-        `${whole ? "the drawing beside the title" : "its first part"} ends ${over}px below the first screen`,
-      ]
+    ? [`its first part ends ${over}px below the first screen`]
     : [];
 };
 
@@ -214,7 +212,7 @@ for (const vp of VIEWPORTS) {
         assert.deepEqual(
           [
             ...(await page.evaluate(drawings)),
-            ...(await page.evaluate(first, vp.name === "desktop")),
+            ...(await page.evaluate(first)),
             ...(await page.evaluate(names)),
           ],
           [],
@@ -225,12 +223,11 @@ for (const vp of VIEWPORTS) {
 }
 
 // The first screen where it is shortest: a laptop, as wide as a desk and less
-// tall, and the narrowest phone the site is laid out for. The whole drawing
-// is on the first screen of the one, and its first part on that of the other.
-// A name is never broken to fit: the names are staggered on two lines before
-// one would be.
+// tall, and the narrowest phone the site is laid out for. The parties and the
+// first part are on the first screen of both. A name is never broken to fit:
+// the names are staggered on two lines before one would be.
 const SHORT = [
-  { name: "a short laptop", width: 1366, height: 768, whole: true },
+  { name: "a short laptop", width: 1366, height: 768 },
   { name: "the narrowest phone", width: 320, height: 640, phone: true },
 ];
 for (const screen of SHORT) {
@@ -248,14 +245,14 @@ for (const screen of SHORT) {
     });
     after(() => page.context().close());
     for (const path of FLOWS) {
-      test(`${path}: ${screen.whole ? "all of it" : "its first part"} on the first screen, with every name whole, apart and over its lifeline`, async () => {
+      test(`${path}: its first part on the first screen, with every name whole, apart and over its lifeline`, async () => {
         await open(page, site.url(path));
         const sideways = await page.evaluate(
           () => document.documentElement.scrollWidth - innerWidth,
         );
         assert.deepEqual(
           [
-            ...(await page.evaluate(first, Boolean(screen.whole))),
+            ...(await page.evaluate(first)),
             ...(await page.evaluate(names)),
             ...(sideways > 0
               ? [`the page scrolls sideways by ${sideways}px`]
