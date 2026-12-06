@@ -5,7 +5,9 @@
 // held to its diagram as drawn: a row's message is a step of its part, of the
 // diagram's kind, between the diagram's lifelines and in the diagram's words.
 // The first screen is looked at again where it is shortest, on a laptop and on
-// the narrowest phone, and the names over the drawings with it.
+// the narrowest phone, and the names over the drawings with it. The flow's
+// rating is on that screen too, on the rule under the title, and is looked at
+// wherever the drawings are.
 import { strict as assert } from "node:assert";
 import { after, before, describe, test } from "node:test";
 import { device, open, useBrowser, VIEWPORTS } from "../support/browser.mjs";
@@ -93,6 +95,69 @@ const first = () => {
         `“Use it when” ends ${Math.round(fit.bottom - innerHeight)}px below the first screen`,
       );
   }
+  return said;
+};
+
+/**
+ * What is wrong with the flow's rating where a reader first meets it: on the
+ * rule under the title, at its right end, in the words the page's details have
+ * further down. It has no room of its own on the page, so it is held clear of
+ * the lines over it and of the drawing under it.
+ */
+const rated = () => {
+  const said = [];
+  const head = document.querySelector(".top > .page-head");
+  const label = head.querySelector(".rated");
+  if (!label?.checkVisibility()) return ["no rating under the title"];
+  // the words a reader sees: “Flow maturity” before them is for a screen reader
+  const words = [...label.querySelector("a").childNodes]
+    .filter((n) => n.nodeType === Node.TEXT_NODE)
+    .map((n) => n.data)
+    .join("")
+    .trim();
+  const details = [...document.querySelectorAll(".doc-details dt")]
+    .find((dt) => dt.textContent.trim() === "Flow maturity")
+    ?.nextElementSibling.querySelector(".doc-value")
+    .textContent.trim();
+  if (words !== details)
+    said.push(
+      `the rating is “${words}” under the title and “${details}” in the details`,
+    );
+  const box = label.getBoundingClientRect();
+  const of = head.getBoundingClientRect();
+  const rule =
+    of.bottom - parseFloat(getComputedStyle(head).borderBottomWidth) / 2;
+  if (Math.abs((box.top + box.bottom) / 2 - rule) > 1.5)
+    said.push("the rating is not on the rule under the title");
+  if (Math.abs(of.right - box.right) > 1.5)
+    said.push("the rating is not at the right end of the rule");
+  if (box.left < of.left) said.push("the rating is longer than the rule");
+  if (box.height > parseFloat(getComputedStyle(label).fontSize) * 1.5)
+    said.push("the rating takes more than one line");
+  if (box.bottom > innerHeight)
+    said.push(
+      `the rating ends ${Math.round(box.bottom - innerHeight)}px below the first screen`,
+    );
+  const range = document.createRange();
+  for (const [name, el] of [
+    ["title", head.querySelector("h1")],
+    ["line under the title", head.querySelector(".lede")],
+  ]) {
+    range.selectNodeContents(el);
+    if (
+      [...range.getClientRects()].some(
+        (line) =>
+          line.bottom > box.top &&
+          line.top < box.bottom &&
+          line.right > box.left &&
+          line.left < box.right,
+      )
+    )
+      said.push(`the rating is on the ${name}`);
+  }
+  const glance = document.querySelector(".glance");
+  if (glance && glance.getBoundingClientRect().top < box.bottom)
+    said.push("the rating is on the drawing under it");
   return said;
 };
 
@@ -316,6 +381,7 @@ for (const vp of VIEWPORTS) {
           [
             ...(await page.evaluate(drawings)),
             ...(await page.evaluate(first)),
+            ...(await page.evaluate(rated)),
             ...(await page.evaluate(names)),
           ],
           [],
@@ -359,6 +425,7 @@ for (const screen of SHORT) {
           [
             ...(await page.evaluate(drawings)),
             ...(await page.evaluate(first)),
+            ...(await page.evaluate(rated)),
             ...(await page.evaluate(names)),
             ...(sideways > 0
               ? [`the page scrolls sideways by ${sideways}px`]

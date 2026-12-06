@@ -295,6 +295,57 @@ test("a flow's Markdown copy has its opening under its title, and under “In sh
   assert.ok(arrangements > 0, "no flow draws one arrangement of several");
 });
 
+// A flow's rating is in the open on its page: under its title, as a link to
+// what a rating means, in the words the page's details and the data file have
+// for it. Its copy in Markdown says it under the title too. Where it is drawn
+// on the page is looked at in a browser, in sketch.test.mjs.
+test("a flow's page says its rating under its title, in the words its details and the data file have", () => {
+  const wrong = [];
+  const about = "/about/#how-flows-are-rated";
+  const labels = new Map(
+    JSON.parse(file("data/flows.json")).flows.map((f) => [
+      `/flows/${f.slug}/`,
+      f.rating.label,
+    ]),
+  );
+  for (const path of FLOWS) {
+    const html = main(pageAt(path));
+    const label = labels.get(path);
+    const head =
+      /<div class="page-head"[^>]*>([\s\S]*?)<\/div>/.exec(html)?.[1] ?? "";
+    const rated =
+      /<p class="rated"[^>]*>\s*<a href="([^"]*)"[^>]*>([\s\S]*?)<\/a>\s*<\/p>/.exec(
+        head,
+      );
+    if (!label || !rated) {
+      wrong.push(
+        `${path}: ${label ? "no rating under its title" : "not in /data/flows.json"}`,
+      );
+      continue;
+    }
+    if (rated[1] !== about)
+      wrong.push(`${path}: its rating leads to ${rated[1]}`);
+    if (plain(rated[2]) !== `Flow maturity: ${label}`)
+      wrong.push(
+        `${path}: “${plain(rated[2])}” under its title, and “${label}” in /data/flows.json`,
+      );
+    const details =
+      /<dt[^>]*>Flow maturity<\/dt>\s*<dd[^>]*>\s*<p class="doc-value"[^>]*>([^<]*)<\/p>/.exec(
+        html,
+      )?.[1];
+    if (plain(details ?? "") !== label)
+      wrong.push(
+        `${path}: “${label}” under its title, and “${details}” in its details`,
+      );
+    const [top] = copy(path).split(/^## /m);
+    if (
+      !top.includes(`[Flow maturity: ${label}](https://whosonfirst.ai${about})`)
+    )
+      wrong.push(`${path}: its copy does not say its rating under its title`);
+  }
+  assert.deepEqual(some(wrong), []);
+});
+
 // A word the glossary defines can be part of a longer name that means
 // something else. A "client certificate" is a TLS client's, not the OAuth
 // client's, so "client" is not marked as the glossary's term there.
