@@ -24,6 +24,11 @@ describe("a term in a flow's introduction", () => {
       await open(page, site.url(FLOW));
       const term = page.locator(".intro a.term").first();
       const href = await term.getAttribute("href");
+      // The introduction may start below the first screen, and a preview goes
+      // when the page moves. So the term is brought into view, and the page
+      // left to settle, before anything is done to it.
+      await term.scrollIntoViewIfNeeded();
+      await frames(page);
       if (activation === "click")
         await t.test(
           "a hover preview stays available while the pointer moves onto it",

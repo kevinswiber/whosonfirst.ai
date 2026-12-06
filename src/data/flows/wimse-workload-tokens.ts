@@ -40,7 +40,11 @@ The working group’s agent architecture document says plainly that agents are w
       title: "The gateway forwards the request, with token and proof untouched",
       from: 6,
     },
-    { title: "The tool service verifies the token, then the proof", from: 7 },
+    {
+      title: "The tool service verifies the token, then the proof",
+      from: 7,
+      key: 7,
+    },
   ],
   parts: {
     issuer:

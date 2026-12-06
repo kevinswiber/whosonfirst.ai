@@ -41,6 +41,7 @@ What the pattern removes is the need to provision and manage a long-lived applic
     {
       title: "The workload presents it, and the token service checks it",
       from: 2,
+      key: 2,
     },
     {
       title: "The token service applies a trust rule and issues a credential",

@@ -83,6 +83,14 @@ for (const f of flows) {
         );
       if (i > 0 && p.from <= all[i - 1].from)
         fail(`phase "${p.title}" does not start after the one before it`);
+      const last = (all[i + 1]?.from ?? f.steps.length + 1) - 1;
+      if (
+        p.key !== undefined &&
+        (!Number.isInteger(p.key) || p.key < p.from || p.key > last)
+      )
+        fail(
+          `phase "${p.title}" draws step ${p.key}, which is not one of its steps, ${p.from} to ${last}`,
+        );
     });
   }
   for (const id of Object.keys(f.parts ?? {})) {

@@ -40,7 +40,7 @@ for (const theme of THEMES) {
 
       // The overview: the steps in a few parts that between them cover every step,
       // before the diagram, and each party's part under its name. How the parts
-      // are drawn beside the title is in sketch.test.mjs, for every flow.
+      // are drawn under the title is in sketch.test.mjs, for every flow.
       let read;
       const ov = () =>
         (read ??= page.evaluate(() => {

@@ -1,8 +1,9 @@
 /**
  * A flow drawn small: where each party's lifeline is and where each step's
  * message runs, part by part. It is the geometry of the sequence diagram with
- * the lettering left out, for the figure beside a flow's title and for the one
- * that opens each part of the steps on a phone.
+ * the lettering left out, for the drawing that opens each part of the steps on
+ * a phone. Under a flow's title one message of each part is drawn, lettered:
+ * which one is said here too.
  *
  * Positions across are percentages of the figure's width, so it takes whatever
  * width it is given. Positions down are in pixels.
@@ -36,6 +37,8 @@ export interface SketchPart {
   last: number;
   rows: SketchRow[];
   height: number;
+  /** The one message drawn for the part where the flow is told in short, and its lettering. */
+  key: SketchRow & { label: string };
 }
 
 // the room above a part's first message and under its last: enough to clear a self-step's pill
@@ -68,6 +71,20 @@ export function sketch(flow: Drawn) {
         route: local ? s.from : `${s.from} ${s.to}`,
       };
     });
+    // The message to remember from a part is the one its data names. Where it names none, it
+    // is the part's last request from one party to another: what the part was for, more often
+    // than the answer that follows it. A part with no request has its last message, and a part
+    // with no message its last step.
+    const between = rows.filter((r) => !r.local);
+    const chosen = phase.key
+      ? rows[phase.key - first]
+      : (between.filter((r) => r.kind !== "resp").at(-1) ??
+        between.at(-1) ??
+        rows.at(-1));
+    if (!chosen)
+      throw new Error(
+        `[${flow.slug}] part "${phase.title}" has no step ${phase.key ?? ""} to draw`,
+      );
     return {
       n: k + 1,
       title: phase.title,
@@ -75,6 +92,7 @@ export function sketch(flow: Drawn) {
       last,
       rows,
       height: PAD * 2 + (rows.length - 1) * pitch,
+      key: { ...chosen, label: flow.steps[chosen.n - 1].label },
     };
   });
   return {

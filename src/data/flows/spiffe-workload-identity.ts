@@ -41,6 +41,7 @@ For agent systems this gives you a per-workload identity that works the same acr
     {
       title: "The tool service decides whether this identity may call it",
       from: 7,
+      key: 7,
     },
   ],
   parts: {

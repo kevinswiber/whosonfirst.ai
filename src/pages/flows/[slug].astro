@@ -279,19 +279,31 @@ const detailGroups = [
   here={{ trail: [{ label: 'Flows', href: '/flows/' }, { label: group.title }], current: flow.short }}
 >
   <article>
-  {/* The title and the opening in one column, and beside them the flow at a glance and when
-      to use it. Each column stacks by itself, so the opening starts under the title however
-      tall the figure is. On a narrow screen they are one column, in this order. The Markdown
-      copy has no columns: it sets the figure's list after the opening (markdown-pages.mjs). */}
+  {/* The title, and beside it when to use the flow. Under both, the width of the page, the flow
+      told in short. Then the opening: the introduction, and beside it the line of facts and the
+      ways in. The order here is the order a desk shows. On a narrow screen and on paper they
+      are one column, with the flow in short straight under the title: the style sheet below
+      places them. The Markdown copy has no columns: it sets both notes after the opening
+      (markdown-pages.mjs). */}
   <div class="wrap top">
     <div class="page-head">
       <h1>{flow.title}</h1>
       <p class="lede">{flow.tagline}</p>
     </div>
+    <div class="side">
+      <section class="fit">
+        <h2>Use it when</h2>
+        <ul>
+          {flow.fits.map((x) => <li set:html={inline(x, g)} />)}
+        </ul>
+      </section>
+    </div>
     {flow.phases && <FlowGlance flow={flow} />}
     <div class="intro">
       <div class="prose">
         <Fragment set:html={block(flow.summary, g)} />
+      </div>
+      <div class="more">
         <DocMeta based={based} lead={flow.noBasis} reviewed={REVIEWED} subject="Guide" groups={detailGroups} />
         {
           (taught || likened || compared.length > 0) && (
@@ -322,14 +334,6 @@ const detailGroups = [
           )
         }
       </div>
-    </div>
-    <div class="side">
-      <section class="fit">
-        <h2>Use it when</h2>
-        <ul>
-          {flow.fits.map((x) => <li set:html={inline(x, g)} />)}
-        </ul>
-      </section>
     </div>
   </div>
 
@@ -583,19 +587,34 @@ const detailGroups = [
       display: none;
     }
   }
-  /* The top of the page: two columns that each stack by themselves, which floats do and a grid
-     does not. The title and the opening are one; the flow at a glance and when to use it are
-     the other. */
+  /* The top of the page, in rows: the title with when to use the flow beside it; the flow told
+     in short, the width of the page; then the opening with the line of facts and the ways in
+     beside it. On a narrow screen and on paper it is one column, and there the flow in short
+     comes straight under the title, ahead of when to use it: its first part belongs on a
+     phone's first screen. */
   .top {
-    display: flow-root;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "glance" "side" "intro";
     padding-top: clamp(2.2rem, 6vw, 4rem);
   }
   /* the rule under the title runs the width of its column, not of the page: the page goes on */
   .top > .page-head {
+    grid-area: head;
     padding-block: 0 clamp(1.4rem, 3vw, 2rem);
   }
   .top > :global(.glance) {
+    grid-area: glance;
     margin-top: 1.8rem;
+  }
+  .top > .side {
+    grid-area: side;
+  }
+  .top > .intro {
+    grid-area: intro;
+  }
+  .intro > .more {
+    min-width: 0;
   }
   .top > .intro,
   .top > .side {
@@ -627,27 +646,36 @@ const detailGroups = [
     .top {
       --side: 30rem;
       --gap: 3.5rem;
+      grid-template-columns: minmax(0, 1fr) var(--side);
+      grid-template-areas: "head side" "glance glance" "intro intro";
+      column-gap: var(--gap);
+      align-items: start;
+      /* less space over the title than a page of text has: the flow in short is to be on the
+         first screen of a laptop too */
+      padding-top: 2.6rem;
     }
-    .top > .page-head,
-    .top > .intro {
-      float: left;
-      clear: left;
-      width: calc(100% - var(--side) - var(--gap));
-    }
-    .top > :global(.glance),
+    /* “Use it when” opens its column, with its label near the top of the title's capitals, and
+       has nothing over it to be ruled off from */
     .top > .side {
-      float: right;
-      clear: right;
-      width: var(--side);
+      margin-top: 0.5rem;
+    }
+    .top > .side .fit {
+      border-top: 0;
+      padding-top: 0;
     }
     .top > :global(.glance) {
-      margin-top: 0.4rem;
+      margin-top: 1.7rem;
     }
-  }
-  /* a laptop's screen is short too, and more of the drawing is on it with less space above the title */
-  @media (min-width: 60rem) and (max-height: 49.99rem) {
-    .top {
-      padding-top: 2.5rem;
+    /* the opening keeps the columns of the title and “Use it when”: the introduction in one,
+       and in the other the line of facts, level with it, and the ways in */
+    .top > .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--side);
+      column-gap: var(--gap);
+      align-items: start;
+    }
+    .intro > .more > :global(.page-facts) {
+      margin-top: 0;
     }
   }
   /* “Who does what” is a section from a component of its own, which this page's styles do not

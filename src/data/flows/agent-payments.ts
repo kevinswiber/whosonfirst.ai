@@ -35,6 +35,7 @@ The diagram shows the second case: the human approves the boundaries, leaves, an
     {
       title: "The merchant signs the terms, and the agent signs the purchase",
       from: 3,
+      key: 4,
     },
     {
       title:

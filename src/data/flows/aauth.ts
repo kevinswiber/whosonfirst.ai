@@ -43,6 +43,7 @@ AAuth is a separate protocol from OAuth. An unrelated individual draft, [draft-r
     {
       title: "Ask Alice and collect the decision",
       from: 12,
+      key: 14,
     },
     {
       title: "Prove possession and enforce access",

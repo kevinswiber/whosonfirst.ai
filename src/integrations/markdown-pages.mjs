@@ -433,18 +433,19 @@ function prepare(main, page, site) {
     }
   });
 
-  // A flow at a glance stands beside the page's title, ahead of its opening.
-  // Text has no beside: read straight down, the opening would come under the
-  // figure's heading and read as part of it. Here it follows the opening.
+  // On a flow's page “Use it when” stands beside the title and the flow told in
+  // short under it, both ahead of the opening. Text has no beside: read
+  // straight down, the opening would come under their headings and read as
+  // part of them. Here both follow the opening: the introduction, the line of
+  // facts and the ways in.
   visit(main, "element", (node) => {
-    const at = node.children.findIndex((c) => has(c, "section.glance"));
-    const opening = node.children.findIndex(
-      (c, i) => i > at && has(c, "div.intro"),
-    );
-    if (at < 0 || opening < 0) return;
-    const [glance] = node.children.splice(at, 1);
-    // with the figure out, this is the place after the opening
-    node.children.splice(opening, 0, glance);
+    const at = (name) => node.children.findIndex((c) => has(c, name));
+    if (at("section.glance") < 0 || at("div.intro") < 0) return;
+    const notes = ["section.glance", "div.side"]
+      .filter((name) => at(name) >= 0)
+      .map((name) => node.children.splice(at(name), 1)[0]);
+    // with the notes out, this is the place after the opening
+    node.children.splice(at("div.intro") + 1, 0, ...notes);
     return SKIP;
   });
 
