@@ -163,7 +163,7 @@ export interface Flow {
    * what is different, completing "the same, except that …". md-lite.
    */
   like?: { flow: string; except: string };
-  /** A compact credential map before the walkthrough, available without scripts. */
+  /** A compact credential map after the walkthrough, available without scripts. A line above the diagram leads to it. */
   credentials?: {
     title: string;
     intro: string;
