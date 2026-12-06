@@ -2,7 +2,8 @@
 import { Code } from "astro:components";
 import Base from "../../layouts/Base.astro";
 import FlowDiagram from "../../components/FlowDiagram.astro";
-import FlowOverview from "../../components/FlowOverview.astro";
+import FlowGlance from "../../components/FlowGlance.astro";
+import FlowParts from "../../components/FlowParts.astro";
 import FlowCredentials from "../../components/FlowCredentials.astro";
 import FlowCard from "../../components/FlowCard.astro";
 import StandardCard from "../../components/StandardCard.astro";
@@ -278,17 +279,31 @@ const detailGroups = [
   here={{ trail: [{ label: 'Flows', href: '/flows/' }, { label: group.title }], current: flow.short }}
 >
   <article>
-  <div class="page-head">
-    <div class="wrap">
+  {/* The title, and beside it when to use the flow. Under both, the width of the page, the flow
+      told in short. Then the opening: the introduction, and beside it the line of facts and the
+      ways in. The order here is the order a desk shows. On a narrow screen and on paper they
+      are one column, with the flow in short straight under the title: the style sheet below
+      places them. The Markdown copy has no columns: it sets both notes after the opening
+      (markdown-pages.mjs). */}
+  <div class="wrap top">
+    <div class="page-head">
       <h1>{flow.title}</h1>
       <p class="lede">{flow.tagline}</p>
     </div>
-  </div>
-
-  <div class="wrap body">
+    <div class="side">
+      <section class="fit">
+        <h2>Use it when</h2>
+        <ul>
+          {flow.fits.map((x) => <li set:html={inline(x, g)} />)}
+        </ul>
+      </section>
+    </div>
+    {flow.phases && <FlowGlance flow={flow} />}
     <div class="intro">
       <div class="prose">
         <Fragment set:html={block(flow.summary, g)} />
+      </div>
+      <div class="more">
         <DocMeta based={based} lead={flow.noBasis} reviewed={REVIEWED} subject="Guide" groups={detailGroups} />
         {
           (taught || likened || compared.length > 0) && (
@@ -319,24 +334,10 @@ const detailGroups = [
           )
         }
       </div>
-      <section class="fit">
-        <h2>Use it when</h2>
-        <ul>
-          {flow.fits.map((x) => <li set:html={inline(x, g)} />)}
-        </ul>
-      </section>
     </div>
+  </div>
 
-    {flow.credentials && <FlowCredentials credentials={flow.credentials} gloss={g} />}
-
-    {
-      (flow.phases || flow.parts) && (
-        <div class="overview">
-          <FlowOverview flow={flow} gloss={g} />
-        </div>
-      )
-    }
-
+  <div class="wrap body">
     <section aria-labelledby="walkthrough">
       <div class="section-head stacked">
         <h2 id="walkthrough">Step by step</h2>
@@ -346,26 +347,38 @@ const detailGroups = [
         </p>
       </div>
       {flow.illustrated && (
-        <div class="prose drawn">
-          <div set:html={block(flow.illustrated.steps, g)} />
+        <div class="prose drawn" id="arrangement">
+          <div class="drawn-what" set:html={block(flow.illustrated.steps, g)} />
           {flow.illustrated.preconditions && (
-            <>
+            <div class="drawn-already">
               <p class="setup-title"><strong>Already true before step 1</strong></p>
               <ul>
                 {flow.illustrated.preconditions.map((condition) => (
                   <li set:html={inline(condition, g)} />
                 ))}
               </ul>
-            </>
+            </div>
           )}
-          {flow.illustrated.examples && <p set:html={inline(flow.illustrated.examples, g)} />}
+          {flow.illustrated.examples && <p class="drawn-examples" set:html={inline(flow.illustrated.examples, g)} />}
         </div>
+      )}
+      {/* The credentials the steps name are set out after them, so that the diagram is not kept
+          waiting: this says they are there. */}
+      {flow.credentials && (
+        <p class="named">
+          The credentials these steps name:{' '}
+          <a href="#credentials">{flow.credentials.title} <span aria-hidden="true">↓</span></a>
+        </p>
       )}
       <aside class="keys" aria-label="Using the diagram">
         <p>Use <kbd>←</kbd> <kbd>→</kbd> or select any arrow to follow a step. Every step stays in the list.</p>
       </aside>
       <FlowDiagram flow={flow} />
     </section>
+
+    {flow.credentials && <FlowCredentials credentials={flow.credentials} gloss={g} />}
+
+    <FlowParts flow={flow} gloss={g} />
 
     {
       flow.comparison && (
@@ -582,8 +595,101 @@ const detailGroups = [
       display: none;
     }
   }
+  /* The top of the page, in rows: the title with when to use the flow beside it; the flow told
+     in short, the width of the page; then the opening with the line of facts and the ways in
+     beside it. On a narrow screen and on paper it is one column, and there the flow in short
+     comes straight under the title, ahead of when to use it: its first part belongs on a
+     phone's first screen. */
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "glance" "side" "intro";
+    padding-top: clamp(2.2rem, 6vw, 4rem);
+  }
+  /* the rule under the title runs the width of its column, not of the page: the page goes on */
+  .top > .page-head {
+    grid-area: head;
+    padding-block: 0 clamp(1.4rem, 3vw, 2rem);
+  }
+  .top > :global(.glance) {
+    grid-area: glance;
+    margin-top: 1.8rem;
+  }
+  .top > .side {
+    grid-area: side;
+  }
+  .top > .intro {
+    grid-area: intro;
+  }
+  .intro > .more {
+    min-width: 0;
+  }
+  .top > .intro,
+  .top > .side {
+    margin-top: clamp(1.6rem, 4vw, 2.2rem);
+  }
+  /* A phone's first screen is short, and the first part of the drawing belongs on it: less
+     space above the title and around the rule under it. On the narrowest the title and the
+     line under it are set smaller, in step with the screen, so that a long title takes three
+     lines and not four. A sheet of paper is short too. The drawing is kept whole on it, so
+     the same spacing lets the longest one follow its title on the first sheet. */
+  @media (max-width: 29.99rem), print {
+    .top {
+      padding-top: 1rem;
+    }
+    .top > .page-head {
+      padding-bottom: 0.8rem;
+    }
+    .top > .page-head h1 {
+      font-size: min(calc(2.3rem * var(--display-scale)), 7.5vw);
+    }
+    .top > .page-head .lede {
+      font-size: min(1.1rem, 5.3vw);
+    }
+    .top > :global(.glance) {
+      margin-top: 0.9rem;
+    }
+  }
+  @media (min-width: 60rem) {
+    .top {
+      --side: 30rem;
+      --gap: 3.5rem;
+      grid-template-columns: minmax(0, 1fr) var(--side);
+      grid-template-areas: "head side" "glance glance" "intro intro";
+      column-gap: var(--gap);
+      align-items: start;
+      /* less space over the title than a page of text has: the flow in short is to be on the
+         first screen of a laptop too */
+      padding-top: 2.6rem;
+    }
+    /* “Use it when” opens its column, with its label near the top of the title's capitals, and
+       has nothing over it to be ruled off from */
+    .top > .side {
+      margin-top: 0.5rem;
+    }
+    .top > .side .fit {
+      border-top: 0;
+      padding-top: 0;
+    }
+    .top > :global(.glance) {
+      margin-top: 1.7rem;
+    }
+    /* the opening keeps the columns of the title and “Use it when”: the introduction in one,
+       and in the other the line of facts, level with it, and the ways in */
+    .top > .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--side);
+      column-gap: var(--gap);
+      align-items: start;
+    }
+    .intro > .more > :global(.page-facts) {
+      margin-top: 0;
+    }
+  }
+  /* “Who does what” is a section from a component of its own, which this page's styles do not
+     reach unless they say so */
   .body > section,
-  .body > .overview {
+  .body > :global(.parts) {
     margin-top: clamp(2.5rem, 5vw, 3.75rem);
   }
   /* ways in for a reader who is not ready for the steps */
@@ -602,18 +708,6 @@ const detailGroups = [
   .body h2 {
     margin-top: 0;
     font-size: 1.55rem;
-  }
-  .intro {
-    display: grid;
-    gap: 1.5rem 3rem;
-    grid-template-columns: minmax(0, 1fr);
-    margin-top: clamp(1.8rem, 4vw, 2.6rem);
-    align-items: start;
-  }
-  @media (min-width: 60rem) {
-    .intro {
-      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    }
   }
   .intro .prose {
     font-size: 1.08rem;
@@ -658,6 +752,26 @@ const detailGroups = [
     align-items: flex-start;
     gap: 0.45rem;
   }
+  /* Where there is room the count follows the heading on its line, and there is less space
+     over and under both: the diagram is what the reader came down the page for. */
+  @media (min-width: 60rem) {
+    .body > section:first-child {
+      margin-top: 2.2rem;
+    }
+    .section-head.stacked {
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: baseline;
+      gap: 0.3rem 1.4rem;
+      margin-bottom: 0.9rem;
+    }
+    .section-head.stacked > p {
+      max-width: none;
+    }
+    .body .keys {
+      margin-bottom: 0.8rem;
+    }
+  }
   /* how to work the diagram, said where the diagram starts */
   .keys {
     margin: 0 0 1.1rem;
@@ -684,8 +798,37 @@ const detailGroups = [
     margin: 0;
   }
   .drawn :global(p + p),
-  .drawn .setup-title {
+  .drawn .setup-title,
+  .drawn-examples {
     margin-top: 0.9rem;
+  }
+  /* Where there is room, what is already true before step 1 stands beside which arrangement is
+     drawn, and the two take half the height. */
+  @media (min-width: 60rem) {
+    .drawn:has(.drawn-already) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 3.5rem;
+      align-items: start;
+      max-width: none;
+      margin: 0 0 1.1rem;
+    }
+    .drawn-already {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+    .drawn-already .setup-title {
+      margin-top: 0;
+    }
+    .drawn-examples {
+      grid-column: 1;
+    }
+  }
+  /* where the credentials the steps name are set out: a pointer, in the weight of a note */
+  .named {
+    margin: 0 0 1.1rem;
+    font-size: 0.93rem;
+    color: var(--fg-muted);
   }
   .drawn ul {
     margin: 0.5rem 0 0.9rem;

@@ -39,7 +39,8 @@ for (const theme of THEMES) {
       after(() => ctx.close());
 
       // The overview: the steps in a few parts that between them cover every step,
-      // each party's part under its name, and both before the diagram.
+      // before the diagram, and each party's part under its name. How the parts
+      // are drawn under the title is in sketch.test.mjs, for every flow.
       let read;
       const ov = () =>
         (read ??= page.evaluate(() => {
@@ -90,6 +91,25 @@ for (const theme of THEMES) {
           bands,
           starts.map((first, i) => [first, (starts[i + 1] ?? count + 1) - 1]),
         );
+      });
+      // A section that comes from a component of its own is not reached by the
+      // page's spacing unless the page says so, and then sits against the one before it.
+      test("each section of the page stands clear of the one before it", async () => {
+        const close = await page.evaluate(() =>
+          [...document.querySelectorAll("main .body > *")]
+            .filter((el) => el.checkVisibility())
+            .filter((el, i, all) => {
+              const before = all[i - 1]?.getBoundingClientRect();
+              return (
+                before && el.getBoundingClientRect().top - before.bottom < 24
+              );
+            })
+            .map(
+              (el) =>
+                el.querySelector("h2")?.textContent.trim() ?? el.className,
+            ),
+        );
+        assert.deepEqual(close, []);
       });
 
       // A glossary term in the text shows its definition in place, and goes away again.

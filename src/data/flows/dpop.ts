@@ -35,7 +35,7 @@ Demonstrating Proof of Possession (DPoP) fixes the cash problem at the applicati
       title: "The agent signs a new proof and sends it with the token",
       from: 4,
     },
-    { title: "The API checks that the caller holds the key", from: 6 },
+    { title: "The API checks that the caller holds the key", from: 6, key: 6 },
   ],
   parts: {
     agent:

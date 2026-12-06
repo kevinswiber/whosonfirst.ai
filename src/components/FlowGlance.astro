@@ -1,0 +1,249 @@
+---
+/**
+ * A flow told in short, under its title: the few parts its steps fall into, one
+ * to a row. A row has the part's name in plain words and, beside it, the one
+ * message to remember from the part, drawn between the diagram's own parties
+ * and lettered with the diagram's own words. So a reader sees how the flow goes,
+ * and that the page draws it, before reading the opening. Each part links to the
+ * step it starts at, and the last line leads to the diagram.
+ *
+ * It is set quietly: a part's name is in the weight of the text around it, and
+ * only the last line looks like a link. Its heading shows as how much the rows
+ * stand for, “11 steps in 4 parts”, at the head of the column of parts, so that
+ * four drawn messages are not taken for the whole flow. The words “In short”
+ * are in the heading too, for a reader who does not see the page, for the list
+ * of the page's sections and for its Markdown copy. The steps a part covers are
+ * kept the same way.
+ *
+ * The drawing repeats what the walkthrough says in words, so it is hidden from
+ * assistive technology: what is read is the parts, in order, as a list of links.
+ * Nothing here needs a script.
+ *
+ * Where the diagram draws one arrangement of a flow among several (`illustrated`
+ * in the flow's data), so do the parts and the drawing here. A line over the
+ * heading says so and leads to where the page says which arrangement it is.
+ */
+import type { Flow } from "../data/types";
+import { sketch } from "../lib/sketch";
+import FlowCast from "./FlowCast.astro";
+import FlowKey from "./FlowKey.astro";
+
+interface Props {
+  flow: Flow;
+}
+const { flow } = Astro.props;
+const { cast, parts: drawn } = sketch(flow);
+const parts = drawn.map((part) => ({
+  ...part,
+  range:
+    part.first === part.last
+      ? `Step ${part.first}`
+      : `Steps ${part.first} to ${part.last}`,
+}));
+---
+
+<section class="glance" aria-labelledby="in-short">
+  <div class="row heads">
+    <div class="corner">
+      <h2 id="in-short">
+        <span class="unseen">In short:{' '}</span>{flow.steps.length} steps in {parts.length} parts
+      </h2>
+      {
+        flow.illustrated && (
+          <p class="glance-one">
+            One arrangement<span class="glance-of"> of the flow</span>. <a href="#arrangement">Which one</a>
+          </p>
+        )
+      }
+    </div>
+    <FlowCast flow={flow} subs />
+  </div>
+  <ol class="ov-phases" role="list">
+    {
+      parts.map((part) => (
+        <li class="row">
+          <a href={`#step-${part.first}`}>
+            <span class="ov-n" aria-hidden="true">{part.n}</span>
+            <span class="ov-h">
+              <span class="ov-t">{part.title}</span>{' '}
+              <span class="ov-r visually-hidden">{part.range}</span>
+            </span>
+          </a>
+          <FlowKey flow={flow} part={part.n} />
+        </li>
+      ))
+    }
+  </ol>
+  <div class="row foot">
+    <p class="glance-more" data-search-ignore>
+      <a href="#walkthrough">
+        Drawn and explained, step by step <span aria-hidden="true">↓</span>
+      </a>
+    </p>
+    <svg class="tails" width="100%" height="100%" aria-hidden="true" focusable="false">
+      {cast.map((p) => <line class={`role-${p.role}`} x1={`${p.x}%`} x2={`${p.x}%`} y1="0" y2="100%" />)}
+    </svg>
+  </div>
+</section>
+
+<style>
+  .glance {
+    /* the lifelines leave the names by this much before the first row's rule */
+    --cast-stub: 0.75rem;
+    min-width: 0;
+  }
+  .row {
+    min-width: 0;
+  }
+  /* the heading, and beside it the line that says the drawing is of one arrangement */
+  .corner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.15rem 1rem;
+    /* clear of the parties' boxes under it */
+    margin: 0 0 0.9rem;
+  }
+  /* a label, as “Use it when” is: the figure is a note under the title, not a section of the page */
+  h2 {
+    margin: 0;
+    font-family: var(--font-label);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  /* In the heading for whoever does not see the page, and for its copy in text and the search,
+     which leave out what is marked as hidden from sight: so this is not marked that way. */
+  .unseen {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .glance-one {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    color: var(--fg-muted);
+  }
+  .ov-phases {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ov-phases li {
+    margin: 0;
+    border-top: 1px solid var(--border);
+  }
+  /* a part's name, in the weight of the text around it */
+  .ov-phases a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.6rem;
+    align-items: baseline;
+    padding: 0.45rem 0 0;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .ov-n {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+  }
+  .ov-h {
+    font-size: 0.9rem;
+    line-height: 1.35;
+  }
+  .ov-phases a:is(:hover, :focus-visible) .ov-t {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .foot {
+    border-top: 1px solid var(--border);
+  }
+  .glance-more {
+    margin: 0;
+    padding-top: 0.6rem;
+    font-size: 0.93rem;
+  }
+  /* the lifelines run on a little under the last row and fade: the flow goes on, in the diagram */
+  .tails {
+    display: none;
+    overflow: visible;
+    -webkit-mask-image: linear-gradient(#000, transparent);
+    mask-image: linear-gradient(#000, transparent);
+  }
+  .tails line {
+    stroke: color-mix(in srgb, var(--role) 50%, var(--sketch-ground, var(--bg)));
+    stroke-width: 1.5;
+  }
+  /* Where there is room, a row is a part's name and, beside it, its message: the names in one
+     column and the drawing in the other, under the parties. */
+  @media (min-width: 60rem) {
+    .row {
+      display: grid;
+      grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
+      column-gap: 2rem;
+    }
+    .heads {
+      align-items: end;
+    }
+    /* The heading stands at the foot of its corner, as the head of the column of names, on the
+       line the parties' boxes end with: as far over the first row's rule as the lifelines run,
+       and a box's own room under its words. A line about the arrangement stands over it. */
+    .corner {
+      flex-direction: column-reverse;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      justify-content: flex-start;
+      margin: 0;
+      padding-bottom: calc(var(--cast-stub) + 0.48rem);
+    }
+    .ov-phases a {
+      align-self: center;
+      padding: 0.55rem 0 0.5rem;
+    }
+    .ov-phases :global(.key) {
+      min-height: 50px;
+    }
+    .glance-more {
+      padding-top: 0.55rem;
+    }
+    .tails {
+      display: block;
+      height: 1.6rem;
+    }
+  }
+  /* A phone has the least room on its first screen, and the first part belongs on it. */
+  @media (max-width: 29.99rem) {
+    .corner {
+      margin-bottom: 0.7rem;
+    }
+    /* the line stays beside the heading on the narrowest phone, in fewer words */
+    .glance-of {
+      display: none;
+    }
+    .ov-phases a {
+      padding-top: 0.35rem;
+    }
+  }
+  /* On paper a part is not cut from its message, and the whole figure is kept on one sheet
+     where it fits on one. */
+  @media print {
+    .glance {
+      break-inside: avoid;
+    }
+    .ov-phases li {
+      break-inside: avoid;
+    }
+    .ov-phases a {
+      break-after: avoid;
+    }
+  }
+</style>

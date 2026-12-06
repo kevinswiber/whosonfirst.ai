@@ -163,7 +163,7 @@ export interface Flow {
    * what is different, completing "the same, except that …". md-lite.
    */
   like?: { flow: string; except: string };
-  /** A compact credential map before the walkthrough, available without scripts. */
+  /** A compact credential map after the walkthrough, available without scripts. A line above the diagram leads to it. */
   credentials?: {
     title: string;
     intro: string;
@@ -223,6 +223,13 @@ export interface Phase {
   title: string;
   /** The number of the step it starts at, counting from 1. */
   from: number;
+  /**
+   * The number of the one step drawn for this part where the flow is told in short, under its
+   * title: the message to remember from it. Left out, it is the part's last request from one
+   * party to another. Name it where that is not the message the title describes: a part that
+   * ends in a check has to say so, since a check is not a request.
+   */
+  key?: number;
 }
 
 /**

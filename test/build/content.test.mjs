@@ -229,6 +229,72 @@ test("every listing in a comparison's figure is one of its two flows' own, and b
   assert.deepEqual(some(wrong), []);
 });
 
+// A flow page has two columns at a desk, and its copy in Markdown has none.
+// There a heading has under it everything down to the next one, so the copy
+// has the opening under the title, as the page does: the introduction, the
+// line of facts and the ways in. On the page “Use it when” stands beside the
+// title and the flow told in short runs under both, before the opening. In the
+// copy each comes after the opening and has only its own list under it, and
+// “In short” says in its heading how many steps its parts stand for.
+test("a flow's Markdown copy has its opening under its title, and under “In short” and “Use it when” only their lists", () => {
+  const wrong = [];
+  let arrangements = 0;
+  for (const path of FLOWS) {
+    const html = main(pageAt(path));
+    const [top, ...sections] = copy(path).split(/^## /m);
+    // a section by the words its heading starts with: “In short” goes on to a count
+    const under = (name) =>
+      sections
+        .find((s) => new RegExp(`^${name}(: .*)?\n`).test(s))
+        ?.split("\n")
+        .slice(1)
+        .filter((line) => line.trim()) ?? [`no “${name}”`];
+    const not = (name, test) =>
+      under(name)
+        .filter((line) => !test.test(line))
+        .map((line) => `${path}: under “${name}”, “${line.slice(0, 60)}”`);
+
+    const part = /^\d+\. \[/;
+    const steps = /<flow-diagram[^>]* data-count="(\d+)"/.exec(html)?.[1];
+    const heading = `In short: ${steps} steps in ${under("In short").filter((line) => part.test(line)).length} parts`;
+    if (sections[0]?.split("\n")[0] !== heading)
+      wrong.push(
+        `${path}: the copy's first section is “${sections[0]?.split("\n")[0]}”, not “${heading}”`,
+      );
+    const intro = /<div class="intro[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>/.exec(html);
+    if (!top.includes(plain(intro?.[1] ?? "no introduction").slice(0, 40)))
+      wrong.push(`${path}: the introduction is not under the title`);
+    if (!/Guide reviewed: /.test(top))
+      wrong.push(`${path}: the line of facts is not under the title`);
+    const way = /<ul class="ways-in[\s\S]*?href="([^"]+)"/.exec(html)?.[1];
+    if (way && !top.includes(`](https://whosonfirst.ai${way})`))
+      wrong.push(`${path}: the ways in are not under the title`);
+
+    // a flow whose diagram draws one arrangement says so over its parts too
+    const one =
+      /^One arrangement of the flow\. \[Which one\]\(\S+#arrangement\)$/;
+    const drawn = html.includes('id="arrangement"');
+    if (drawn) arrangements++;
+    if (under("In short").some((line) => one.test(line)) !== drawn)
+      wrong.push(
+        `${path}: “In short” ${drawn ? "does not say" : "says"} it is one arrangement`,
+      );
+    // its parts, the line that leads on to the diagram, and that it is one arrangement
+    const on = /^\[Drawn and explained, step by step\]\(\S+#walkthrough\)$/;
+    if (!under("In short").some((line) => on.test(line)))
+      wrong.push(`${path}: “In short” does not lead on to the diagram`);
+    wrong.push(
+      ...not(
+        "In short",
+        new RegExp(`${part.source}|${on.source}|${one.source}`),
+      ),
+      ...not("Use it when", /^[-*] /),
+    );
+  }
+  assert.deepEqual(some(wrong), []);
+  assert.ok(arrangements > 0, "no flow draws one arrangement of several");
+});
+
 // A word the glossary defines can be part of a longer name that means
 // something else. A "client certificate" is a TLS client's, not the OAuth
 // client's, so "client" is not marked as the glossary's term there.

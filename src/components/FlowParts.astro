@@ -1,0 +1,116 @@
+---
+/**
+ * Who does what in a flow, after its steps: each party under the color the
+ * diagram gives it, with what it has to build, configure or decide, and the
+ * steps it takes part in. A protocol page mostly describes other people's work;
+ * this is where a reader finds their own.
+ */
+import { stepsOf } from "../data/flows";
+import type { Flow } from "../data/types";
+import { ROLE_PART } from "../data/types";
+import type { Gloss } from "../lib/gloss";
+import { inline } from "../lib/md";
+
+interface Props {
+  flow: Flow;
+  /** The page's reading, so a term already marked above is not marked again here. */
+  gloss?: Gloss;
+}
+const { flow, gloss } = Astro.props;
+// "Agent" reads as a common noun in "if you build the agent"; "MCP client" and "API" do not change
+const soft = (label: string) =>
+  /^[A-Z][a-z]/.test(label) ? label[0].toLowerCase() + label.slice(1) : label;
+const parts = flow.participants
+  .filter((p) => flow.parts?.[p.id])
+  .map((p) => ({
+    ...p,
+    heading: ROLE_PART[p.role].replace(
+      "{label}",
+      ROLE_PART[p.role].startsWith("{") ? p.label : soft(p.label),
+    ),
+    text: flow.parts?.[p.id] ?? "",
+    steps: stepsOf(flow, p.id),
+  }));
+---
+
+{
+  parts.length > 0 && (
+    <section class="parts" aria-labelledby="who-does-what">
+      <div class="section-head">
+        <h2 id="who-does-what">Who does what</h2>
+        <p data-search-ignore>Each party’s part in the steps above. Find the one you build or run.</p>
+      </div>
+      <dl class="ov-parts">
+        {parts.map((p) => (
+          <div class={`role-${p.role}`}>
+            <dt>{p.heading}</dt>
+            <dd>
+              <span set:html={inline(p.text, gloss)} />
+              {p.steps.length > 0 && (
+                <span class="ov-steps">
+                  {p.steps.length === 1 ? 'Step' : 'Steps'}{' '}
+                  {p.steps.map((n, k) => (
+                    <>
+                      {k > 0 && ', '}
+                      <a href={`#step-${n}`}>{n}</a>
+                    </>
+                  ))}
+                </span>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )
+}
+
+<style>
+  /* the parties side by side, as they stand across the top of the diagram */
+  .ov-parts {
+    display: grid;
+    gap: 1.6rem 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+    margin: 0;
+  }
+  /* each under its diagram color */
+  .ov-parts > div {
+    padding: 0.8rem 0 0;
+    border-top: 4px solid var(--role);
+  }
+  .ov-parts dt {
+    font-weight: 600;
+    line-height: 1.35;
+    margin-bottom: 0.3rem;
+  }
+  .ov-parts dd {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.5;
+  }
+  .ov-steps {
+    display: block;
+    margin-top: 0.45rem;
+    font-family: var(--font-label);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--fg-muted);
+  }
+  .ov-steps a {
+    display: inline-block;
+    min-width: 1.2em;
+    padding: 0.1rem 0.15rem;
+    color: var(--accent);
+    text-align: center;
+  }
+  /* under a finger each number gets the room of a button */
+  @media (pointer: coarse) {
+    .ov-steps {
+      line-height: 2.4;
+    }
+    .ov-steps a {
+      min-width: 2.2em;
+      padding: 0.55rem 0.35rem;
+    }
+  }
+</style>

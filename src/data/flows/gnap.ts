@@ -52,7 +52,7 @@ That exchange gives the **Grant Negotiation and Authorization Protocol** (GNAP) 
   lesson: "getting-a-token",
   phases: [
     { title: "The agent starts a grant request", from: 1 },
-    { title: "Alice approves in her browser", from: 3 },
+    { title: "Alice approves in her browser", from: 3, key: 4 },
     { title: "The agent continues the grant", from: 6 },
     { title: "The API checks the token and the proof", from: 8 },
   ],

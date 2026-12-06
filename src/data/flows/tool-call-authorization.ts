@@ -50,7 +50,7 @@ The Calendar API acts as the **policy enforcement point** (PEP). It asks the **p
   phases: [
     { title: "Check the caller and the calendar request", from: 1 },
     { title: "Ask for a decision and enforce it", from: 3 },
-    { title: "Try a longer event with the same token", from: 6 },
+    { title: "Try a longer event with the same token", from: 6, key: 6 },
   ],
   parts: {
     agent:
