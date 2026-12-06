@@ -65,22 +65,121 @@ test("resume pending items, preserve other sources and skip uploaded content on 
   assert.equal(writes, 1);
 });
 
-test("a pending item that ends in an error fails the publish gate", async () => {
+// A clock the test moves: each wait between two looks at the index takes a minute.
+function clock() {
+  let time = 0;
+  return {
+    now: () => time,
+    pause: async () => {
+      time += 60_000;
+    },
+  };
+}
+
+test("a pending item that ends in an error, and stays there, fails the publish gate", async () => {
   let reads = 0;
+  const lines = [];
   const request = async (_path, options) => {
     assert.equal(options, undefined);
     return page([
       {
         key: record.key,
         status: ++reads === 1 ? "running" : "error",
+        error: "vectorize_rate_limited",
         chunks_count: 0,
       },
     ]);
   };
   await assert.rejects(
-    () => syncSearch([record], request, { log: () => {} }),
-    /Indexing failed/,
+    () =>
+      syncSearch([record], request, {
+        log: (line) => lines.push(line),
+        ...clock(),
+      }),
+    /Indexing failed for .* \(status error, vectorize_rate_limited\) and Cloudflare has not indexed it again in 15 minutes/,
   );
+  // The error is first seen on the second look, and is given fifteen more.
+  assert.equal(reads, 17);
+  assert.match(lines.at(-1), /reported an error for 1/);
+});
+
+test("an item Cloudflare reports as an error and then indexes again passes the publish gate", async () => {
+  // As seen on 5 December 2026: running, an error from a rate limit, running again, completed.
+  const states = ["running", "error", "error", "running", "completed"];
+  let reads = 0;
+  let writes = 0;
+  const lines = [];
+  const request = async (_path, options) => {
+    if (options) writes++;
+    const status = states[Math.min(reads++, states.length - 1)];
+    return page([
+      {
+        key: record.key,
+        status,
+        chunks_count: status === "completed" ? 1 : 0,
+      },
+    ]);
+  };
+  await syncSearch([record], request, {
+    log: (line) => lines.push(line),
+    ...clock(),
+  });
+  assert.equal(writes, 0);
+  assert.match(lines[2], /reported an error for 1/);
+  assert.doesNotMatch(lines[4], /reported an error/);
+  assert.match(lines.at(-1), /^Indexed 1 passages/);
+});
+
+test("an outcome other than an error is final, and stops the run at once", async () => {
+  for (const [status, chunks_count] of [
+    ["skipped", 0],
+    ["completed", 0],
+  ]) {
+    let reads = 0;
+    const lines = [];
+    const request = async (_path, options) => {
+      assert.equal(options, undefined);
+      return page([
+        ++reads === 1
+          ? { key: record.key, status: "running", chunks_count: 0 }
+          : { key: record.key, status, chunks_count },
+      ]);
+    };
+    await assert.rejects(
+      () =>
+        syncSearch([record], request, {
+          log: (line) => lines.push(line),
+          ...clock(),
+        }),
+      new RegExp(`Indexing failed for .* \\(status ${status}\\)\\. Rerun`),
+    );
+    assert.equal(reads, 2);
+    assert.doesNotMatch(lines.join("\n"), /reported an error/);
+  }
+});
+
+test("an item that fails twice is given the whole wait each time", async () => {
+  // Eight minutes failed, indexing again, eight minutes failed, then indexed:
+  // sixteen minutes failed in all, and never fifteen in a row.
+  const states = [
+    "running",
+    ...Array(8).fill("error"),
+    "running",
+    ...Array(8).fill("error"),
+    "completed",
+  ];
+  let reads = 0;
+  const request = async () => {
+    const status = states[Math.min(reads++, states.length - 1)];
+    return page([
+      {
+        key: record.key,
+        status,
+        chunks_count: status === "completed" ? 1 : 0,
+      },
+    ]);
+  };
+  await syncSearch([record], request, { log: () => {}, ...clock() });
 });
 
 test("a duplicated manifest key fails before contacting the provider", async () => {
@@ -119,7 +218,7 @@ test("the cache is purged once, after this release's passages are indexed, and n
             },
           ]);
         },
-        { purge: async () => (purged = true), log: () => {} },
+        { purge: async () => (purged = true), log: () => {}, ...clock() },
       ),
     /Indexing failed/,
   );
