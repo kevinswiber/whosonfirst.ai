@@ -5,6 +5,12 @@
  * in miniature, so that a reader sees the shape of the flow, and that the page
  * draws it, before reading anything else. Each part links to the step it starts at.
  *
+ * It is a note beside the title and is set as one. A part's name is a caption in the
+ * weight of the text around it, and only the last line, which leads to the diagram, looks
+ * like a link: the title and the line under it are to be read first. The steps a part
+ * covers are not shown, since the lines under its name show how many there are. They are
+ * kept for a screen reader, which is not given the drawing, and for the Markdown copy.
+ *
  * The drawing repeats what the walkthrough says in words, so it is hidden from
  * assistive technology: what is read is the parts, in order, as a list of links.
  * Nothing here needs a script.
@@ -51,7 +57,7 @@ const parts = sketch(flow).parts.map((part) => ({
             <span class="ov-n" aria-hidden="true">{part.n}</span>
             <span class="ov-h">
               <span class="ov-t">{part.title}</span>{' '}
-              <span class="ov-r">{part.range}</span>
+              <span class="ov-r visually-hidden">{part.range}</span>
             </span>
           </a>
           <FlowLines flow={flow} part={part.n} />
@@ -104,47 +110,30 @@ const parts = sketch(flow).parts.map((part) => ({
   .ov-phases li {
     margin: 0;
   }
-  /* a part's heading lies across the lifelines, as its band does in the diagram */
+  /* a part's name is a caption over its messages, with a rule over it that keeps the parts apart */
   .ov-phases a {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     column-gap: 0.6rem;
     align-items: baseline;
-    padding: 0.45rem 0.6rem;
-    background: var(--bg-sunken);
+    padding: 0.45rem 0 0.1rem;
+    border-top: 1px solid var(--border);
     color: var(--fg);
     text-decoration: none;
   }
   .ov-n {
     font-family: var(--font-mono);
     font-size: 0.8rem;
-    font-weight: 600;
     color: var(--fg-muted);
   }
-  /* The part's name, and the steps it covers at the end of the name's last line where there
-     is room for them there, and under it where there is not: a float does both. */
   .ov-h {
-    display: flow-root;
-    font-size: 0.95rem;
-    font-weight: 600;
+    font-size: 0.9rem;
     line-height: 1.35;
   }
-  .ov-r {
-    float: right;
-    margin-left: 0.8rem;
-    font-family: var(--font-label);
-    font-size: 0.72rem;
-    font-weight: 400;
-    /* the height of a line of the name, so that it sits on that line's baseline */
-    line-height: calc(0.95rem * 1.35);
-    letter-spacing: 0.04em;
-    color: var(--accent);
+  .ov-phases a:is(:hover, :focus-visible) .ov-t {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
-  }
-  .ov-phases a:is(:hover, :focus-visible) {
-    background: var(--bg-inset);
   }
   .glance-more {
     margin: 0.2rem 0 0;
@@ -162,7 +151,7 @@ const parts = sketch(flow).parts.map((part) => ({
       display: none;
     }
     .ov-phases a {
-      padding-block: 0.35rem;
+      padding-top: 0.35rem;
     }
   }
   /* On paper a part is not cut from its name, and the whole figure is kept on one sheet where
