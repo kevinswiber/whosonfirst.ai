@@ -180,6 +180,9 @@ key=__PLACEHOLDER_REPORTS_KEY__`,
   standards: ["k8s-agent-sandbox", "spiffe", "rfc9449"],
   // None of these defines the pattern and no step depends on one, so the page names no primary
   // specification and none is required. With nothing required, the flow is not rated.
+  // Steps 1 and 7: an operator stores the key, and the proxy puts it on the request. The note
+  // “Variations” tells the others.
+  draws: { what: "a stored key, added by the proxy", where: "#variations" },
   roles: {
     "k8s-agent-sandbox": "background", // no broker of its own and in no step; its execution-scoped token example is where that variation in the notes comes from
     spiffe: "optional", // one source of the workload identity the proxy shows the vault in step 5; not named

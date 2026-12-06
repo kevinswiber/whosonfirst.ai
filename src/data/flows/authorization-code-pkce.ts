@@ -209,6 +209,8 @@ Authorization: Bearer eyJhbGciOiJFUzI1NiIsInR5cCI6ImF0K2p3dCJ9…`,
     "oauth-2-1",
   ],
   basis: ["rfc6749", "rfc7636"],
+  // the section on hosted apps opens with it: “The diagram draws an agent on the user’s machine”
+  draws: { what: "an agent on the user’s machine", where: "#hosted" },
   roles: {
     rfc6749: "required", // the grant itself: every step
     rfc7636: "required", // steps 2, 3, 7
