@@ -336,3 +336,119 @@ describe("the specification a flow is based on", () => {
     ]);
   });
 });
+
+// The browser also says that a term is under the pointer when the pointer has
+// not moved: a definition that covered the term closes, or the page scrolls and
+// brings the term there. Nobody pointed at it then, so its definition stays
+// shut, and a reader who pressed Escape is left with none on the screen. It
+// opens when the pointer next moves.
+describe("a term under a pointer that has not moved", () => {
+  test("Escape closes a definition, and the term it had covered does not show its own", async (t) => {
+    const ctx = await site.context({ reducedMotion: "reduce" });
+    t.after(() => ctx.close());
+    const page = await ctx.newPage();
+    await open(page, site.url(FLOW));
+    const terms = page.locator("main a.term");
+    const tip = page.locator("#term-tip");
+
+    // Two terms, the second's definition opening over a point on the first.
+    // Where a definition opens depends on where its term is in the window, so
+    // each is tried in turn, in the middle of the window, as a reader would
+    // have it. A scroll closes a definition: the scroll's own event goes by
+    // before the term is focused. The focus is given up again, so that
+    // focusing the term later opens its definition once more.
+    const found = await page.evaluate(async () => {
+      const drawn = () =>
+        new Promise((r) =>
+          requestAnimationFrame(() => requestAnimationFrame(r)),
+        );
+      const all = [...document.querySelectorAll("main a.term")];
+      for (const [second, b] of all.entries()) {
+        b.scrollIntoView({ block: "center", behavior: "instant" });
+        await drawn();
+        b.focus({ preventScroll: true });
+        b.blur();
+        const shown = document.querySelector("#term-tip");
+        // a term that is not displayed takes no focus and opens nothing
+        if (!shown?.matches(":popover-open") || shown.previousSibling !== b)
+          continue;
+        const box = shown.getBoundingClientRect();
+        for (const [first, a] of all.entries()) {
+          const r = a.getClientRects()[0];
+          if (a === b || !r) continue;
+          const x = r.left + r.width / 2;
+          const y = r.top + r.height / 2;
+          if (x > box.left && x < box.right && y > box.top && y < box.bottom)
+            return { first, second, x, y };
+        }
+      }
+      return null;
+    });
+    assert.ok(found, "no term's definition opens over another term");
+    await page.keyboard.press("Escape");
+    const first = terms.nth(found.first);
+    const second = terms.nth(found.second);
+
+    // What the browser last said is under the pointer, moved or not. The test
+    // waits to be told, and not for a length of time.
+    const said = await page.evaluateHandle(() => {
+      const under = [];
+      addEventListener(
+        "pointerover",
+        (e) => {
+          under[0] = e.target;
+        },
+        true,
+      );
+      return under;
+    });
+    const pointerOver = async (locator, what) => {
+      try {
+        await page.waitForFunction(
+          ([under, el]) => el.contains(under[0]),
+          [said, await locator.elementHandle()],
+          { timeout: 5000 },
+        );
+      } catch {
+        assert.fail(`the browser did not say the pointer was over ${what}`);
+      }
+    };
+
+    // The pointer goes to the first term, and stays where it is from here on.
+    await page.mouse.move(found.x, found.y);
+    assert.equal(
+      await first.getAttribute("aria-expanded"),
+      "true",
+      "pointing at a term did not open its definition",
+    );
+    // The keyboard goes to the second, and its definition opens under the pointer.
+    await second.focus();
+    assert.equal(
+      await second.getAttribute("aria-expanded"),
+      "true",
+      "focusing a term did not open its definition",
+    );
+    await pointerOver(tip, "the definition that now covers the first term");
+    await page.keyboard.press("Escape");
+    await pointerOver(first, "the first term, once nothing covered it");
+    assert.deepEqual(
+      {
+        open: await isOpen(tip),
+        expanded: await page
+          .locator('a:is(.term, .spec)[aria-expanded="true"]')
+          .count(),
+        focused: await second.evaluate((a) => a === document.activeElement),
+      },
+      { open: false, expanded: 0, focused: true },
+    );
+
+    await t.test(
+      "the term under the pointer shows its definition when the pointer next moves",
+      async () => {
+        await page.mouse.move(found.x + 1, found.y);
+        assert.ok(await isOpen(tip), "no preview");
+        assert.equal(await first.getAttribute("aria-expanded"), "true");
+      },
+    );
+  });
+});

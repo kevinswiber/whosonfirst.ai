@@ -795,10 +795,29 @@ const preloadFonts = [plexSans400, plexSans600, plexMono500, plexMono600];
           a.setAttribute('aria-expanded', 'true');
           place(a);
         };
+        // A pointerover says a term is under the pointer, not that the pointer went to
+        // it. The browser sends one with the pointer at rest too: when a preview that
+        // covered the term closes, or the page scrolls or reflows and brings the term
+        // there. So the term waits, and the pointer's next move opens it. A pointer
+        // that goes to a term is sent pointerover and then pointermove at the same
+        // place, so its preview opens as it arrives.
+        let waiting: HTMLElement | null = null;
+        let x = Number.NaN;
+        let y = Number.NaN;
         document.addEventListener('pointerover', (e) => {
-          const a = (e.target as Element).closest<HTMLElement>('a.term, a.spec');
+          if (e.pointerType === 'mouse') waiting = (e.target as Element).closest<HTMLElement>('a.term, a.spec');
+        });
+        document.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          // a pointermove where the last one was is not a move
+          const moved = e.clientX !== x || e.clientY !== y;
+          x = e.clientX;
+          y = e.clientY;
+          const a = waiting;
+          if (!a || !moved) return;
+          waiting = null;
           // Do not replace a preview while someone is using its link with the keyboard.
-          if (e.pointerType === 'mouse' && a && showing() !== a && !tip.contains(document.activeElement)) open(a);
+          if (showing() !== a && !tip.contains(document.activeElement)) open(a);
         });
         document.addEventListener('focusin', (e) => {
           const target = e.target as Element;
