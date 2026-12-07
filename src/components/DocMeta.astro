@@ -5,8 +5,9 @@ import { previewOf } from "../lib/gloss";
  * Facts about the page itself. Two are worth a reader's first glance and sit
  * on one line: the specification the page is based on, with its status and
  * revision, and when the guide was last reviewed. They are different facts
- * and are labeled as such. Everything else (the kind of document, the count
- * of sources, how it was checked) is one disclosure away.
+ * and are labeled as such. A flow's page has a third between them: the flow's
+ * rating, which is taken from its specifications. Everything else (the kind of
+ * document, the count of sources, how it was checked) is one disclosure away.
  */
 export interface MetaItem {
   label: string;
@@ -34,6 +35,18 @@ interface Props {
   };
   /** A leading fact for pages that follow no single specification, e.g. "83 entries". */
   lead?: string;
+  /**
+   * A flow's rating. A level alone does not say what it is a level of, so it has
+   * its name before it and, after it, a link whose words say where it leads.
+   */
+  rating?: {
+    /** The label, when "Flow maturity" would claim too much: e.g. "Flow maturity, as drawn". */
+    key?: string;
+    /** The level, in the words the flow's card has. */
+    label: string;
+    /** Where the site says what a rating means. */
+    href: string;
+  };
   reviewed: string;
   /**
    * The newest day the standards changelog recorded something, and the link to
@@ -52,6 +65,7 @@ interface Props {
 const {
   based,
   lead,
+  rating,
   reviewed,
   latest,
   subject,
@@ -89,6 +103,15 @@ const whole = (s: string) => s.replace(/(\d)-(?=\d)/g, "$1\u2011");
       )
     }
     {' '}{lead && <span class="doc-fact">{lead}.</span>}{' '}
+    {rating && (
+      <>
+        <span class="doc-fact">
+          <span class="doc-key">{rating.key ?? 'Flow maturity'}:</span>{' '}
+          {rating.label} (<a href={rating.href}>what the rating means</a>).
+        </span>
+        {' '}
+      </>
+    )}
     {latest && (
       <>
         <span class="doc-fact">

@@ -184,6 +184,14 @@ const makeup = [
 ]
   .filter(Boolean)
   .join(", ");
+// The rating is said in the open, in the line of facts, in the words the flow's card has. Where
+// the diagram draws one arrangement the rating is that arrangement's, and its label says so,
+// as the label of the specification beside it does.
+const ratingFact = {
+  key: drawn ? "Flow maturity, as drawn" : undefined,
+  label: maturityLabel(flow),
+  href: "/about/#how-flows-are-rated",
+};
 const aboutDetails = [
   {
     label: "This page",
@@ -289,14 +297,6 @@ const detailGroups = [
     <div class="page-head">
       <h1>{flow.title}</h1>
       <p class="lede">{flow.tagline}</p>
-      {/* The flow's rating, in the words its card has, set on the rule under the title. The
-          details further down say what it is taken from; this says it in the open. A search
-          leaves it out, as it does the details: a word alone is not a passage. */}
-      <p class="rated" data-search-ignore>
-        <a href="/about/#how-flows-are-rated">
-          <span class="visually-hidden">Flow maturity: </span>{maturityLabel(flow)}
-        </a>
-      </p>
     </div>
     <div class="side">
       <section class="fit">
@@ -312,7 +312,7 @@ const detailGroups = [
         <Fragment set:html={block(flow.summary, g)} />
       </div>
       <div class="more">
-        <DocMeta based={based} lead={flow.noBasis} reviewed={REVIEWED} subject="Guide" groups={detailGroups} />
+        <DocMeta based={based} lead={flow.noBasis} rating={ratingFact} reviewed={REVIEWED} subject="Guide" groups={detailGroups} />
         {
           (taught || likened || compared.length > 0) && (
             <ul class="ways-in">
@@ -617,45 +617,7 @@ const detailGroups = [
   /* the rule under the title runs the width of its column, not of the page: the page goes on */
   .top > .page-head {
     grid-area: head;
-    position: relative;
     padding-block: 0 clamp(1.4rem, 3vw, 2rem);
-  }
-  /* The rating is set on that rule, at its right end, and breaks it: on the first screen at
-     every width, and the page no taller for it. It is a label, as on the flow's card, and a
-     link to what the rating means, underlined as the links in the trail over the title are. */
-  .rated {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    transform: translateY(50%);
-    margin: 0;
-    padding-left: 0.7rem;
-    background: var(--bg);
-    font-family: var(--font-label);
-    font-size: 0.74rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    line-height: 1;
-    white-space: nowrap;
-    color: var(--fg-muted);
-  }
-  .rated a {
-    position: relative;
-    color: inherit;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-  }
-  .rated a:hover {
-    color: var(--fg);
-  }
-  /* a line of small capitals is a small thing to touch: the link takes the space over and
-     under it too */
-  .rated a::after {
-    content: "";
-    position: absolute;
-    inset: -0.4rem 0;
   }
   .top > :global(.glance) {
     grid-area: glance;

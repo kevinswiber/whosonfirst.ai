@@ -321,11 +321,13 @@ test("a flow's Markdown copy has its opening under its title, and under “In sh
   assert.ok(ways > 0, "no flow names the way its diagram draws");
 });
 
-// A flow's rating is in the open on its page: under its title, as a link to
-// what a rating means, in the words the page's details and the data file have
-// for it. Its copy in Markdown says it under the title too. Where it is drawn
-// on the page is looked at in a browser, in sketch.test.mjs.
-test("a flow's page says its rating under its title, in the words its details and the data file have", () => {
+// A flow's rating is in the open on its page: a fact in the line of facts, named,
+// in the words the page's details and the data file have for it, between what
+// the flow is based on and when the guide was reviewed. A link after it says
+// where the rating is explained. Where the diagram draws one arrangement the
+// rating is that arrangement's, and its name says so. The copy in Markdown has
+// the same line under its title.
+test("a flow's page says its rating in its line of facts, in the words its details and the data file have", () => {
   const wrong = [];
   const about = "/about/#how-flows-are-rated";
   const labels = new Map(
@@ -334,26 +336,38 @@ test("a flow's page says its rating under its title, in the words its details an
       f.rating.label,
     ]),
   );
+  let drawn = 0;
   for (const path of FLOWS) {
     const html = main(pageAt(path));
     const label = labels.get(path);
-    const head =
-      /<div class="page-head"[^>]*>([\s\S]*?)<\/div>/.exec(html)?.[1] ?? "";
-    const rated =
-      /<p class="rated"[^>]*>\s*<a href="([^"]*)"[^>]*>([\s\S]*?)<\/a>\s*<\/p>/.exec(
-        head,
-      );
-    if (!label || !rated) {
+    const line = /<p class="doc-line"[^>]*>([\s\S]*?)<\/p>/.exec(html)?.[1];
+    const facts = [
+      ...(line ?? "").matchAll(
+        /<span class="doc-fact"[^>]*>([\s\S]*?)<\/span>(?=\s*(?:<span class="doc-fact"|$))/g,
+      ),
+    ].map((m) => m[1]);
+    const at = facts.findIndex((f) => /^Flow maturity\b/.test(plain(f)));
+    if (!label || at < 0) {
       wrong.push(
-        `${path}: ${label ? "no rating under its title" : "not in /data/flows.json"}`,
+        `${path}: ${label ? "no rating in its line of facts" : "not in /data/flows.json"}`,
       );
       continue;
     }
-    if (rated[1] !== about)
-      wrong.push(`${path}: its rating leads to ${rated[1]}`);
-    if (plain(rated[2]) !== `Flow maturity: ${label}`)
+    const one = html.includes('id="arrangement"');
+    if (one) drawn++;
+    const said = `Flow maturity${one ? ", as drawn" : ""}: ${label} (what the rating means).`;
+    if (plain(facts[at]) !== said)
+      wrong.push(`${path}: “${plain(facts[at])}”, not “${said}”`);
+    const leads = [...facts[at].matchAll(/<a href="([^"]*)"/g)].map(
+      (m) => m[1],
+    );
+    if (leads.length !== 1 || leads[0] !== about)
       wrong.push(
-        `${path}: “${plain(rated[2])}” under its title, and “${label}” in /data/flows.json`,
+        `${path}: its rating leads to ${leads.join(" and ") || "nothing"}`,
+      );
+    if (at === 0 || !/^Guide reviewed: /.test(plain(facts[at + 1] ?? "")))
+      wrong.push(
+        `${path}: its rating is not between what it is based on and when it was reviewed`,
       );
     const details =
       /<dt[^>]*>Flow maturity<\/dt>\s*<dd[^>]*>\s*<p class="doc-value"[^>]*>([^<]*)<\/p>/.exec(
@@ -361,15 +375,17 @@ test("a flow's page says its rating under its title, in the words its details an
       )?.[1];
     if (plain(details ?? "") !== label)
       wrong.push(
-        `${path}: “${label}” under its title, and “${details}” in its details`,
+        `${path}: “${label}” in its line of facts, and “${details}” in its details`,
       );
     const [top] = copy(path).split(/^## /m);
-    if (
-      !top.includes(`[Flow maturity: ${label}](https://whosonfirst.ai${about})`)
-    )
-      wrong.push(`${path}: its copy does not say its rating under its title`);
+    const copied = `Flow maturity${one ? ", as drawn" : ""}: ${label} ([what the rating means](https://whosonfirst.ai${about})). Guide reviewed: `;
+    if (!top.includes(copied))
+      wrong.push(
+        `${path}: its copy does not say its rating in its line of facts`,
+      );
   }
   assert.deepEqual(some(wrong), []);
+  assert.ok(drawn > 0, "no flow draws one arrangement of several");
 });
 
 // A word the glossary defines can be part of a longer name that means
