@@ -4,6 +4,9 @@
   <g id="mark-light-body">
     <path d="M84.21 72.79L123.95 99.35L170.38 87.99L163.39 127.62A43.75 43.75 0 0 1 77.22 112.43Z" fill="#15171a" fill-rule="evenodd"/>
   </g>
+  <g id="mark-light-beak">
+    <polygon points="110.14,129.79 126.51,132.67 115.44,147.6" fill="#e8c063"/>
+  </g>
   <g id="mark-light-eyes">
     <path d="M81.65 114.99A18.38 18.38 0 0 1 117.85 121.37A18.38 18.38 0 0 1 81.65 114.99Z" fill="#ffffff" fill-rule="evenodd"/>
     <path d="M122.15 122.13A18.38 18.38 0 0 1 158.35 128.51A18.38 18.38 0 0 1 122.15 122.13Z" fill="#ffffff" fill-rule="evenodd"/>
@@ -12,14 +15,17 @@
     <path d="M96.48 114.05A8.75 8.75 0 0 1 113.71 117.09A8.75 8.75 0 0 1 96.48 114.05Z" fill="#0b3fc4" fill-rule="evenodd"/>
     <path d="M136.98 121.19A8.75 8.75 0 0 1 154.21 124.23A8.75 8.75 0 0 1 136.98 121.19Z" fill="#0b3fc4" fill-rule="evenodd"/>
   </g>
-  <g id="mark-light-beak">
-    <polygon points="110.14,129.79 126.51,132.67 115.44,147.6" fill="#ffffff"/>
-  </g>
 </g>
 <g id="mark-dark">
   <rect x="240" y="40" width="160" height="160" fill="#0e0f11"/>
   <g id="mark-dark-body">
-    <path d="M284.21 72.79L323.95 99.35L370.38 87.99L363.39 127.62A43.75 43.75 0 0 1 277.22 112.43Z" fill="#6a6f79" fill-rule="evenodd"/>
+    <path d="M284.21 72.79L323.95 99.35L370.38 87.99L363.39 127.62A43.75 43.75 0 0 1 277.22 112.43Z" fill="#15171a" fill-rule="evenodd"/>
+  </g>
+  <g id="mark-dark-rim">
+    <path d="M286.51 76.09L323.46 102.15L367.08 90.29L360.59 127.13A40.91 40.91 0 0 1 280.02 112.92Z" fill="none" stroke="#7c818b" stroke-width="5.69" stroke-linecap="butt" stroke-linejoin="miter"/>
+  </g>
+  <g id="mark-dark-beak">
+    <polygon points="310.14,129.79 326.51,132.67 315.44,147.6" fill="#e8c063"/>
   </g>
   <g id="mark-dark-eyes">
     <path d="M281.65 114.99A18.38 18.38 0 0 1 317.85 121.37A18.38 18.38 0 0 1 281.65 114.99Z" fill="#ffffff" fill-rule="evenodd"/>
@@ -28,9 +34,6 @@
   <g id="mark-dark-pupils">
     <path d="M296.48 114.05A8.75 8.75 0 0 1 313.71 117.09A8.75 8.75 0 0 1 296.48 114.05Z" fill="#0b3fc4" fill-rule="evenodd"/>
     <path d="M336.98 121.19A8.75 8.75 0 0 1 354.21 124.23A8.75 8.75 0 0 1 336.98 121.19Z" fill="#0b3fc4" fill-rule="evenodd"/>
-  </g>
-  <g id="mark-dark-beak">
-    <polygon points="310.14,129.79 326.51,132.67 315.44,147.6" fill="#e9e9e7"/>
   </g>
 </g>
 <g id="mark-black">
@@ -60,6 +63,9 @@
   <g id="lockup-light-body">
     <path d="M51.55 261.02L74.26 276.2L100.79 269.71L96.79 292.36A25 25 0 0 1 47.55 283.67Z" fill="#15171a" fill-rule="evenodd"/>
   </g>
+  <g id="lockup-light-beak">
+    <polygon points="66.37,293.59 75.72,295.24 69.4,303.77" fill="#e8c063"/>
+  </g>
   <g id="lockup-light-eyes">
     <path d="M50.09 285.14A10.5 10.5 0 0 1 70.77 288.78A10.5 10.5 0 0 1 50.09 285.14Z" fill="#ffffff" fill-rule="evenodd"/>
     <path d="M73.23 289.22A10.5 10.5 0 0 1 93.91 292.86A10.5 10.5 0 0 1 73.23 289.22Z" fill="#ffffff" fill-rule="evenodd"/>
@@ -67,9 +73,6 @@
   <g id="lockup-light-pupils">
     <path d="M58.56 284.6A5 5 0 0 1 68.41 286.34A5 5 0 0 1 58.56 284.6Z" fill="#0b3fc4" fill-rule="evenodd"/>
     <path d="M81.7 288.68A5 5 0 0 1 91.55 290.42A5 5 0 0 1 81.7 288.68Z" fill="#0b3fc4" fill-rule="evenodd"/>
-  </g>
-  <g id="lockup-light-beak">
-    <polygon points="66.37,293.59 75.72,295.24 69.4,303.77" fill="#ffffff"/>
   </g>
 </g>
 <g id="lockup-light-wordmark">
@@ -85,7 +88,13 @@
 <rect x="480" y="240" width="413.18" height="96" fill="#0e0f11"/>
 <g id="lockup-dark-mark">
   <g id="lockup-dark-body">
-    <path d="M507.55 261.02L530.26 276.2L556.79 269.71L552.79 292.36A25 25 0 0 1 503.55 283.67Z" fill="#6a6f79" fill-rule="evenodd"/>
+    <path d="M507.55 261.02L530.26 276.2L556.79 269.71L552.79 292.36A25 25 0 0 1 503.55 283.67Z" fill="#15171a" fill-rule="evenodd"/>
+  </g>
+  <g id="lockup-dark-rim">
+    <path d="M508.87 262.91L529.98 277.8L554.91 271.02L551.19 292.07A23.38 23.38 0 0 1 505.15 283.96Z" fill="none" stroke="#7c818b" stroke-width="3.25" stroke-linecap="butt" stroke-linejoin="miter"/>
+  </g>
+  <g id="lockup-dark-beak">
+    <polygon points="522.37,293.59 531.72,295.24 525.4,303.77" fill="#e8c063"/>
   </g>
   <g id="lockup-dark-eyes">
     <path d="M506.09 285.14A10.5 10.5 0 0 1 526.77 288.78A10.5 10.5 0 0 1 506.09 285.14Z" fill="#ffffff" fill-rule="evenodd"/>
@@ -94,9 +103,6 @@
   <g id="lockup-dark-pupils">
     <path d="M514.56 284.6A5 5 0 0 1 524.41 286.34A5 5 0 0 1 514.56 284.6Z" fill="#0b3fc4" fill-rule="evenodd"/>
     <path d="M537.7 288.68A5 5 0 0 1 547.55 290.42A5 5 0 0 1 537.7 288.68Z" fill="#0b3fc4" fill-rule="evenodd"/>
-  </g>
-  <g id="lockup-dark-beak">
-    <polygon points="522.37,293.59 531.72,295.24 525.4,303.77" fill="#e9e9e7"/>
   </g>
 </g>
 <g id="lockup-dark-wordmark">
@@ -131,6 +137,9 @@
   <g id="small-16-body">
     <path d="M498.89 409.51L504.56 413.3L511.2 411.68L510.2 417.34A6.25 6.25 0 0 1 497.89 415.17Z" fill="#15171a" fill-rule="evenodd"/>
   </g>
+  <g id="small-16-beak">
+    <polygon points="502.5,417.25 505.16,417.72 503.36,420.14" fill="#e8c063"/>
+  </g>
   <g id="small-16-eyes">
     <path d="M498.49 415.22A2.7 2.7 0 0 1 503.81 416.16A2.7 2.7 0 0 1 498.49 415.22Z" fill="#ffffff" fill-rule="evenodd"/>
     <path d="M504.3 416.25A2.7 2.7 0 0 1 509.62 417.19A2.7 2.7 0 0 1 504.3 416.25Z" fill="#ffffff" fill-rule="evenodd"/>
@@ -139,13 +148,13 @@
     <path d="M500.54 415.08A1.4 1.4 0 0 1 503.3 415.56A1.4 1.4 0 0 1 500.54 415.08Z" fill="#0b3fc4" fill-rule="evenodd"/>
     <path d="M506.35 416.1A1.4 1.4 0 0 1 509.11 416.59A1.4 1.4 0 0 1 506.35 416.1Z" fill="#0b3fc4" fill-rule="evenodd"/>
   </g>
-  <g id="small-16-beak">
-    <polygon points="502.5,417.25 505.16,417.72 503.36,420.14" fill="#ffffff"/>
-  </g>
 </g>
 <g id="small-32">
   <g id="small-32-body">
     <path d="M541.77 402.51L553.13 410.1L566.39 406.85L564.4 418.18A12.5 12.5 0 0 1 539.78 413.84Z" fill="#15171a" fill-rule="evenodd"/>
+  </g>
+  <g id="small-32-beak">
+    <polygon points="549.18,418.8 553.86,419.62 550.7,423.89" fill="#e8c063"/>
   </g>
   <g id="small-32-eyes">
     <path d="M541.04 414.57A5.25 5.25 0 0 1 551.38 416.39A5.25 5.25 0 0 1 541.04 414.57Z" fill="#ffffff" fill-rule="evenodd"/>
@@ -155,14 +164,17 @@
     <path d="M545.28 414.3A2.5 2.5 0 0 1 550.2 415.17A2.5 2.5 0 0 1 545.28 414.3Z" fill="#0b3fc4" fill-rule="evenodd"/>
     <path d="M556.85 416.34A2.5 2.5 0 0 1 561.78 417.21A2.5 2.5 0 0 1 556.85 416.34Z" fill="#0b3fc4" fill-rule="evenodd"/>
   </g>
-  <g id="small-32-beak">
-    <polygon points="549.18,418.8 553.86,419.62 550.7,423.89" fill="#ffffff"/>
-  </g>
 </g>
 <g id="app-icon">
   <rect x="600" y="368" width="96" height="96" fill="#15171a"/>
   <g id="app-icon-body">
-    <path d="M628.83 390.71L650.12 404.94L674.99 398.85L671.24 420.08A23.44 23.44 0 0 1 625.08 411.94Z" fill="#6a6f79" fill-rule="evenodd"/>
+    <path d="M628.83 390.71L650.12 404.94L674.99 398.85L671.24 420.08A23.44 23.44 0 0 1 625.08 411.94Z" fill="#15171a" fill-rule="evenodd"/>
+  </g>
+  <g id="app-icon-rim">
+    <path d="M630.06 392.47L649.85 406.44L673.22 400.08L669.74 419.82A21.91 21.91 0 0 1 626.58 412.21Z" fill="none" stroke="#7c818b" stroke-width="3.05" stroke-linecap="butt" stroke-linejoin="miter"/>
+  </g>
+  <g id="app-icon-beak">
+    <polygon points="642.72,421.24 651.49,422.79 645.56,430.79" fill="#e8c063"/>
   </g>
   <g id="app-icon-eyes">
     <path d="M627.46 413.32A9.84 9.84 0 0 1 646.85 416.73A9.84 9.84 0 0 1 627.46 413.32Z" fill="#ffffff" fill-rule="evenodd"/>
@@ -171,9 +183,6 @@
   <g id="app-icon-pupils">
     <path d="M635.4 412.81A4.69 4.69 0 0 1 644.63 414.44A4.69 4.69 0 0 1 635.4 412.81Z" fill="#0b3fc4" fill-rule="evenodd"/>
     <path d="M657.1 416.64A4.69 4.69 0 0 1 666.33 418.27A4.69 4.69 0 0 1 657.1 416.64Z" fill="#0b3fc4" fill-rule="evenodd"/>
-  </g>
-  <g id="app-icon-beak">
-    <polygon points="642.72,421.24 651.49,422.79 645.56,430.79" fill="#e9e9e7"/>
   </g>
 </g>
 </svg>

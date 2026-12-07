@@ -145,26 +145,30 @@ const circle = (cx, cy, r) => [
  * How the owl is colored on each ground. Its eyes are the lightest thing in
  * every one: turn the whole owl pale on a dark ground and it is a ghost.
  *
- *  fill  body, eyes, pupils and beak each have a color
+ *  fill  body, eyes, pupils and beak each have a color, and so may a rim
  *  cut   one ink: the eyes and the beak are holes in the body
  *  line  one ink on a dark ground: the owl in outline, with solid eyes
  *
- * On a dark ground the body is a grey light enough to stand 3 to 1 against
- * the page and the raised surface. The eyes are white, the strongest thing
- * that can be put on a dark body, and the pupils are the links' blue.
- * src/styles/tokens.css has the same values as --mark-, and
+ * The owl is the same on both grounds: a dark body, white eyes, the strongest
+ * thing that can be put on it, pupils in the links' blue and a beak in the
+ * amber of the diagrams. On a light
+ * page its edge is where the dark body meets the page. On a dark page the
+ * two are nearly the same, so a grey rim, drawn inside the edge as the line
+ * form is, stands 3 to 1 against the page and the raised surface in its
+ * place. src/styles/tokens.css has the same values as --mark-, and
  * test/unit/contrast.test.mjs holds them to that rule.
  */
-const fill = (body, eye, pupil, beak) => ({
+const fill = (body, eye, pupil, beak, rim = body) => ({
   mode: "fill",
   body,
   eye,
   pupil,
   beak,
+  rim,
 });
 const SCHEMES = {
-  light: fill("#15171a", "#ffffff", "#0b3fc4", "#ffffff"),
-  dark: fill("#6a6f79", "#ffffff", "#0b3fc4", "#e9e9e7"),
+  light: fill("#15171a", "#ffffff", "#0b3fc4", "#e8c063"),
+  dark: fill("#15171a", "#ffffff", "#0b3fc4", "#e8c063", "#7c818b"),
   mono: { mode: "cut", ink: "#15171a" },
   white: { mode: "line", ink: "#ffffff", beak: "#ffffff" },
 };
@@ -184,13 +188,10 @@ SCHEMES.tile = SCHEMES.dark;
  */
 function owl(p, o, scheme) {
   const line = scheme.mode === "line";
+  // A rim the body's own color is the body's edge, and is not drawn.
+  const rim = scheme.mode === "fill" && scheme.rim !== scheme.body;
   const w = o.stroke;
-  // An outline is drawn inside the box, so every form is the same size.
-  const [l, r, t, b] = line
-    ? [o.l + w / 2, o.r - w / 2, o.t + w / 2, o.b - w / 2]
-    : [o.l, o.r, o.t, o.b];
   const mid = (o.l + o.r) / 2;
-  const half = (r - l) / 2;
   // The head is tilted by turning every point of it, so the file has no transform.
   const angle = (o.tilt * Math.PI) / 180;
   const [ox, oy] = [mid, (o.t + o.b) / 2];
@@ -204,14 +205,22 @@ function owl(p, o, scheme) {
       if (cmd === "A") return [cmd, a[0], a[1], a[2], ...spin(a[3], a[4])];
       return [cmd, ...spin(a[0], a[1])];
     });
-  const head = turn([
-    ["M", l, t],
-    ["L", mid, t + o.dip],
-    ["L", r, t],
-    ["L", r, b - half],
-    ["A", half, 0, 1, l, b - half],
-    ["Z"],
-  ]);
+  /** The head's outline, in a box `inset` in from the owl's on every side. */
+  const outline = (inset) => {
+    const [l, r, t, b] = [o.l + inset, o.r - inset, o.t + inset, o.b - inset];
+    const half = (r - l) / 2;
+    return turn([
+      ["M", l, t],
+      ["L", mid, t + o.dip],
+      ["L", r, t],
+      ["L", r, b - half],
+      ["A", half, 0, 1, l, b - half],
+      ["Z"],
+    ]);
+  };
+  const head = outline(0);
+  // A line, outline or rim, is drawn inside the box, so every form is the same size.
+  const edge = outline(w / 2);
   const at = [mid - o.bridge / 2 - o.eye, mid + o.bridge / 2 + o.eye];
   const eyes = at.map((cx) => turn(circle(cx, o.eyeY, o.eye)));
   const pupils = at.map((cx) =>
@@ -244,7 +253,7 @@ function owl(p, o, scheme) {
     ];
   if (line)
     return [
-      ["body", [p.path(head, { stroke: scheme.ink, w })]],
+      ["body", [p.path(edge, { stroke: scheme.ink, w })]],
       // Solid eyes with the pupils cut out of them: the eyes stay the lightest thing.
       [
         "eyes",
@@ -252,11 +261,14 @@ function owl(p, o, scheme) {
       ],
       ["beak", [p.shape(beak, scheme.beak)]],
     ];
+  // The beak is drawn before the eyes, so they cover its top corners and it
+  // shows as a point below them, not as a third shape cut into them.
   return [
     ["body", [p.path(head, { fill: scheme.body })]],
+    ...(rim ? [["rim", [p.path(edge, { stroke: scheme.rim, w })]]] : []),
+    ["beak", [p.shape(beak, scheme.beak)]],
     ["eyes", eyes.map((d) => p.path(d, { fill: scheme.eye }))],
     ["pupils", pupils.map((d) => p.path(d, { fill: scheme.pupil }))],
-    ["beak", [p.shape(beak, scheme.beak)]],
   ];
 }
 
@@ -438,7 +450,7 @@ for (const [name, text] of Object.entries(files))
  * read it, and give each class its color themselves.
  */
 {
-  const parts = ["body", "eye", "pupil", "beak"];
+  const parts = ["body", "eye", "pupil", "beak", "rim"];
   const marked = Object.fromEntries(
     parts.map((part, i) => [part, `#00000${i}`]),
   );
@@ -446,20 +458,26 @@ for (const [name, text] of Object.entries(files))
     .flatMap(([, els]) => els)
     .map((el) =>
       el.replace(
-        /fill="(#00000\d)"/,
+        /(?:fill|stroke)="(#00000\d)"/,
         (_, hex) => `class="owl-${parts[Number(hex.at(-1))]}"`,
       ),
     )
     .join("\n  ");
+  // The rim is a line, so it is given a stroke where every other part is given a fill.
   const rules = (scheme) =>
-    parts.map((part) => `.owl-${part} { fill: ${scheme[part]} }`).join(" ");
+    parts
+      .map(
+        (part) =>
+          `.owl-${part} { ${part === "rim" ? "stroke" : "fill"}: ${scheme[part]} }`,
+      )
+      .join(" ");
   writeFileSync(
     fileURLToPath(new URL("../../public/favicon.svg", import.meta.url)),
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <!-- An owl with its head on one side, looking up and across. Written by
        design/logo/generate.mjs: change the drawing there, not here. Its body
-       is dark on every ground and its eyes are the lightest thing in it.
-       Everything is drawn inside the box. -->
+       is dark on every ground and its eyes are the lightest thing in it. On
+       a dark ground its rim is grey. Everything is drawn inside the box. -->
   <style>
     ${rules(SCHEMES.light)}
     @media (prefers-color-scheme: dark) { ${rules(SCHEMES.dark)} }
