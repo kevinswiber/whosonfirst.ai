@@ -258,11 +258,14 @@ function owl(p, o, scheme) {
       ],
       ["beak", [p.shape(beak, scheme.beak)]],
     ];
+  // The beak is drawn before the eyes, so they cover its top corners. Where
+  // the beak and eyes differ in color, as on a dark ground, the beak then
+  // shows the same shape it does where they are both white.
   return [
     ["body", [p.path(head, { fill: scheme.body })]],
+    ["beak", [p.shape(beak, scheme.beak)]],
     ["eyes", eyes.map((d) => p.path(d, { fill: scheme.eye }))],
     ["pupils", pupils.map((d) => p.path(d, { fill: scheme.pupil }))],
-    ["beak", [p.shape(beak, scheme.beak)]],
   ];
 }
 
