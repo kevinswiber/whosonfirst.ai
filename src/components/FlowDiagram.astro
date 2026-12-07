@@ -44,8 +44,14 @@ const y0 = top + boxH + 52;
 const rowH = 64;
 const LINE = 17; // line height of a two-line arrow label
 // The participant boxes are drawn in a strip of their own, so that it can stay
-// in view while a long sequence scrolls beneath it.
-const headH = top + boxH + 8;
+// in view while a long sequence scrolls beneath it. The strip ends at the foot
+// of the boxes and draws no lifeline: a browser may set the two drawings a
+// fraction of a pixel apart, and a lifeline begun in one and carried on in the
+// other was then in two pieces.
+const headH = top + boxH;
+// The lifelines start this far up behind the strip, which is drawn over them,
+// so that no gap shows under a box wherever a browser sets the two drawings.
+const tuck = 3;
 
 const idx = (id: string) => {
   const i = P.findIndex((p) => p.id === id);
@@ -273,7 +279,6 @@ const usedKinds = [...new Set(steps.map((s) => s.kind))];
             const x = xOf(p.id);
             return (
               <g class={`actor role-${p.role}`} data-actor={p.id}>
-                <line class="lifeline" x1={x} y1={top + boxH} x2={x} y2={headH} />
                 <rect class="actor-box" x={x - boxW / 2} y={top} width={boxW} height={boxH} rx="4" />
                 <text class="actor-label" x={x} y={top + (p.sub ? 21 : 29)} text-anchor="middle">
                   {p.label}
@@ -290,16 +295,17 @@ const usedKinds = [...new Set(steps.map((s) => s.kind))];
       </svg>
       <svg
         class="flow-lines"
-        viewBox={`0 ${headH} ${W} ${H - headH}`}
+        viewBox={`0 ${headH - tuck} ${W} ${H - headH + tuck}`}
         width={W}
-        height={H - headH}
+        height={H - headH + tuck}
+        style={`margin-top: -${((tuck / W) * 100).toFixed(4)}%`}
         role="img"
         aria-label={`${flow.title}: ${steps.length} steps between ${P.map((p) => p.label).join(', ')}. Each step is described in the list that follows.`}
       >
         {
           P.map((p) => (
             <g class={`actor role-${p.role}`} data-actor={p.id}>
-              <line class="lifeline" x1={xOf(p.id)} y1={headH} x2={xOf(p.id)} y2={H - 6} />
+              <line class="lifeline" x1={xOf(p.id)} y1={headH - tuck} x2={xOf(p.id)} y2={H - 6} />
             </g>
           ))
         }
@@ -764,7 +770,7 @@ const usedKinds = [...new Set(steps.map((s) => s.kind))];
       if (canvas.scrollHeight <= canvas.clientHeight + 1 && panel.scrollHeight > panel.clientHeight + 1) {
         const now = g.getBoundingClientRect();
         const heads = this.querySelector('.flow-heads')!.getBoundingClientRect();
-        const upper = Math.max(heads.bottom, 0) + 8;
+        const upper = Math.max(heads.bottom, 0) + 16;
         const lower = window.innerHeight - 16;
         const by = now.top < upper ? now.top - upper : now.bottom > lower ? now.bottom - lower : 0;
         if (by) {
@@ -896,6 +902,8 @@ const usedKinds = [...new Set(steps.map((s) => s.kind))];
     position: sticky;
     top: 0;
     z-index: 2;
+    /* a box's border is drawn half outside the strip, over the top of its lifeline */
+    overflow: visible;
     background: var(--bg-raised);
   }
   @media (min-width: 48rem) {
@@ -1314,6 +1322,8 @@ const usedKinds = [...new Set(steps.map((s) => s.kind))];
      messages drawn small. Anywhere else the diagram is beside the steps or above them. */
   .step-sketch {
     --sketch-ground: var(--bg-raised);
+    /* the part is drawn straight under the names: their lifelines run on into it */
+    --cast-under: 2px;
     display: none;
   }
   @media screen and (max-width: 47.99rem) {
@@ -1555,8 +1565,10 @@ const usedKinds = [...new Set(steps.map((s) => s.kind))];
       margin-inline: 0 !important;
       text-align: start;
     }
+    /* not pinned on paper, and still drawn over the tops of the lifelines */
     .flow .flow-heads {
-      position: static !important;
+      position: relative !important;
+      top: auto !important;
     }
     /* the legend goes with the diagram it explains, onto the next page if need be */
     .flow-figure {

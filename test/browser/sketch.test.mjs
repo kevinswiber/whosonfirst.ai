@@ -24,9 +24,40 @@ const names = () => {
     const box = cast.getBoundingClientRect();
     const all = [...cast.querySelectorAll("span")];
     const rects = all.map((s) => s.getBoundingClientRect());
-    const lines = [...cast.querySelectorAll("i")].map((i) =>
-      i.getBoundingClientRect(),
-    );
+    // The lifelines under the names, in the names' order. Those of the names a narrow row
+    // drops to a second line are in a drawing of their own, so they are put in order across.
+    const across = (a, b) =>
+      a.getBoundingClientRect().left - b.getBoundingClientRect().left;
+    const stubs = [...cast.querySelectorAll(".lives line")].sort(across);
+    const lines = stubs.map((l) => l.getBoundingClientRect());
+    if (stubs.length !== all.length) {
+      said.push(
+        `${where}, ${stubs.length} lifelines are drawn under ${all.length} names`,
+      );
+      continue;
+    }
+    // A lifeline is one line. The names draw it as the drawing under them draws it: in a
+    // drawing as wide, at the same place across and with the same stroke. And it runs on into
+    // what follows the names, a rule or that drawing, so that no gap shows where they meet.
+    const next = cast.closest(".glance")
+      ? cast.closest(".glance").querySelector(".key > svg")
+      : cast.nextElementSibling;
+    const below = next.getBoundingClientRect();
+    const lives = [...next.querySelectorAll("line.life")].sort(across);
+    for (const svg of cast.querySelectorAll(".lives")) {
+      const b = svg.getBoundingClientRect();
+      if (
+        Math.abs(b.left - below.left) > 0.02 ||
+        Math.abs(b.width - below.width) > 0.02
+      )
+        said.push(
+          `${where}, the lifelines under the names are in a drawing ${b.width}px wide at ${b.left}, and the drawing under them is ${below.width}px wide at ${below.left}`,
+        );
+      if (b.bottom < box.bottom + 0.4)
+        said.push(
+          `${where}, the lifelines under the names stop short of what follows them`,
+        );
+    }
     // a name is the first thing in its box: a line the diagram has under it may follow
     const called = (s) => s.firstChild.data.trim();
     all.forEach((s, i) => {
@@ -45,8 +76,22 @@ const names = () => {
         said.push(`${where}, “${name}” runs out of the drawing`);
       if (lines[i].left < r.left || lines[i].right > r.right)
         said.push(`${where}, “${name}” is not over its lifeline`);
-      if (Math.abs(lines[i].top - r.bottom) > 1.5)
+      // it starts behind the foot of its name, which is drawn over it
+      if (lines[i].top > r.bottom - 0.5 || lines[i].top < r.top)
         said.push(`${where}, the lifeline under “${name}” does not meet it`);
+      const one = lives[i]?.getBoundingClientRect();
+      const mid = (b) => (b.left + b.right) / 2;
+      if (!one || Math.abs(mid(lines[i]) - mid(one)) > 0.05)
+        said.push(
+          `${where}, the lifeline under “${name}” is not in line with the one drawn under it`,
+        );
+      else {
+        const [a, b] = [stubs[i], lives[i]].map((l) => getComputedStyle(l));
+        if (a.stroke !== b.stroke || a.strokeWidth !== b.strokeWidth)
+          said.push(
+            `${where}, the lifeline under “${name}” is drawn ${a.strokeWidth} wide in ${a.stroke}, and the one under it ${b.strokeWidth} in ${b.stroke}`,
+          );
+      }
       rects.forEach((o, j) => {
         const apart =
           r.right <= o.left + 0.5 ||
@@ -128,9 +173,14 @@ const drawings = () => {
     return (r.left + r.right) / 2;
   };
   const near = (a, b) => Math.abs(a - b) <= 1;
+  // where each party's lifeline is under the names: put in order across, since the names a
+  // narrow row drops to a second line have their lifelines in a drawing of their own
   const under = (cast) =>
     Object.fromEntries(
-      [...cast.querySelectorAll("i")].map((i, k) => [parties[k], middle(i)]),
+      [...cast.querySelectorAll(".lives line")]
+        .map(middle)
+        .sort((a, b) => a - b)
+        .map((x, k) => [parties[k], x]),
     );
 
   // One message as drawn: `m` holds its line, head and dot, or the mark of what a party does alone.
