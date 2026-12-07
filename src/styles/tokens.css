@@ -41,7 +41,7 @@
   /* The owl. Its body is dark on every ground, and on a dark one it is a
      grey that still stands 3 to 1 against the page. public/favicon.svg has
      the same values, for the tab. */
-  --mark-body: light-dark(#15171a, #8a8f99);
+  --mark-body: light-dark(#15171a, #7c818b);
   --mark-eye: light-dark(#ffffff, #ffffff);
   --mark-pupil: light-dark(#0b3fc4, #0b3fc4);
   --mark-beak: light-dark(#ffffff, #ffffff);

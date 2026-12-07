@@ -19,7 +19,7 @@
 <g id="mark-dark">
   <rect x="240" y="40" width="160" height="160" fill="#0e0f11"/>
   <g id="mark-dark-body">
-    <path d="M284.21 72.79L323.95 99.35L370.38 87.99L363.39 127.62A43.75 43.75 0 0 1 277.22 112.43Z" fill="#8a8f99" fill-rule="evenodd"/>
+    <path d="M284.21 72.79L323.95 99.35L370.38 87.99L363.39 127.62A43.75 43.75 0 0 1 277.22 112.43Z" fill="#7c818b" fill-rule="evenodd"/>
   </g>
   <g id="mark-dark-eyes">
     <path d="M281.65 114.99A18.38 18.38 0 0 1 317.85 121.37A18.38 18.38 0 0 1 281.65 114.99Z" fill="#ffffff" fill-rule="evenodd"/>
@@ -85,7 +85,7 @@
 <rect x="480" y="240" width="413.18" height="96" fill="#0e0f11"/>
 <g id="lockup-dark-mark">
   <g id="lockup-dark-body">
-    <path d="M507.55 261.02L530.26 276.2L556.79 269.71L552.79 292.36A25 25 0 0 1 503.55 283.67Z" fill="#8a8f99" fill-rule="evenodd"/>
+    <path d="M507.55 261.02L530.26 276.2L556.79 269.71L552.79 292.36A25 25 0 0 1 503.55 283.67Z" fill="#7c818b" fill-rule="evenodd"/>
   </g>
   <g id="lockup-dark-eyes">
     <path d="M506.09 285.14A10.5 10.5 0 0 1 526.77 288.78A10.5 10.5 0 0 1 506.09 285.14Z" fill="#ffffff" fill-rule="evenodd"/>
@@ -162,7 +162,7 @@
 <g id="app-icon">
   <rect x="600" y="368" width="96" height="96" fill="#15171a"/>
   <g id="app-icon-body">
-    <path d="M628.83 390.71L650.12 404.94L674.99 398.85L671.24 420.08A23.44 23.44 0 0 1 625.08 411.94Z" fill="#8a8f99" fill-rule="evenodd"/>
+    <path d="M628.83 390.71L650.12 404.94L674.99 398.85L671.24 420.08A23.44 23.44 0 0 1 625.08 411.94Z" fill="#7c818b" fill-rule="evenodd"/>
   </g>
   <g id="app-icon-eyes">
     <path d="M627.46 413.32A9.84 9.84 0 0 1 646.85 416.73A9.84 9.84 0 0 1 627.46 413.32Z" fill="#ffffff" fill-rule="evenodd"/>
