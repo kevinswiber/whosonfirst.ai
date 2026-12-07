@@ -1,12 +1,14 @@
 // Every sequence diagram, beside its steps on a desktop and opened on a phone:
-// its labels are drawn large enough, and no arrow label reaches into the
-// heading of the phase its step opens.
+// its labels are drawn large enough, no arrow label reaches into the heading of
+// the phase its step opens, and each lifeline is one line from behind the foot
+// of its party's box.
 import { strict as assert } from "node:assert";
 import { after, before, describe, test } from "node:test";
 import { device, open, useBrowser, VIEWPORTS } from "../support/browser.mjs";
 import {
   diagramLabels,
   labelsOnHeadings,
+  lifelines,
   MIN_LABEL,
 } from "../support/measure.mjs";
 import { DIAGRAM_PAGES } from "../support/site.mjs";
@@ -54,6 +56,14 @@ describe("every diagram", { concurrency: true }, () => {
             looked++;
             assert.ok(seen.labels > 0, "no arrow label drawn");
             assert.deepEqual(seen.on, []);
+          });
+          // The boxes are a drawing of their own, pinned while the sequence
+          // scrolls. A lifeline begun there and carried on below was in two
+          // pieces wherever a browser set the two a fraction of a pixel apart.
+          test("diagram: each lifeline is one line, from behind the foot of its box", async () => {
+            const seen = await page.evaluate(lifelines);
+            assert.ok(seen.n > 0, "no lifeline drawn");
+            assert.deepEqual(seen.said, []);
           });
         });
       }

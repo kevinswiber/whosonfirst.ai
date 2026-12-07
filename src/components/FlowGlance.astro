@@ -146,7 +146,9 @@ const parts = drawn.map((part) => ({
     padding: 0;
     list-style: none;
   }
+  /* a row's rule is drawn over the lifelines that end in it, from the row of names above */
   .ov-phases li {
+    position: relative;
     margin: 0;
     border-top: 1px solid var(--border);
   }

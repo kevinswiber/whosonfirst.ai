@@ -9,6 +9,54 @@ export const MIN_LABEL = 12; // px a diagram label may be drawn at
 export const MIN_PROSE = 16; // px for running text
 export const MAX_MEASURE = 82; // characters per line of running text
 
+/**
+ * What is wrong with the lifelines of the sequence diagrams on the page. A
+ * lifeline is one line. The strip of boxes over the diagram is a drawing of its
+ * own, which a browser may set a fraction of a pixel from the diagram's, so it
+ * draws no line: each lifeline is drawn once, under the middle of its party's
+ * box, and starts behind the strip, which is drawn over it.
+ */
+export const lifelines = () => {
+  const said = [];
+  let n = 0;
+  for (const sheet of document.querySelectorAll(".flow-sheet")) {
+    const heads = sheet.querySelector(".flow-heads");
+    const lines = sheet.querySelector(".flow-lines");
+    const strip = heads.getBoundingClientRect();
+    if (!strip.height) {
+      said.push("a diagram that is not shown");
+      continue;
+    }
+    if (heads.querySelector("line, path, polyline"))
+      said.push("the strip of boxes draws a line of its own");
+    if (getComputedStyle(heads).position === "static")
+      said.push("the strip of boxes is not drawn over the diagram");
+    for (const actor of heads.querySelectorAll(".actor")) {
+      const name = actor.querySelector(".actor-label").textContent.trim();
+      const box = actor.querySelector(".actor-box").getBoundingClientRect();
+      const drawn = lines.querySelectorAll(
+        `.actor[data-actor="${actor.dataset.actor}"] .lifeline`,
+      );
+      n++;
+      if (drawn.length !== 1) {
+        said.push(`“${name}” has ${drawn.length} lifelines`);
+        continue;
+      }
+      const line = drawn[0].getBoundingClientRect();
+      const off = (line.left + line.right) / 2 - (box.left + box.right) / 2;
+      if (Math.abs(off) > 0.75)
+        said.push(
+          `the lifeline of “${name}” is ${off.toFixed(2)}px from the middle of its box`,
+        );
+      if (line.top > strip.bottom - 1 || line.top < box.top)
+        said.push(
+          `the lifeline of “${name}” does not start behind the foot of its box`,
+        );
+    }
+  }
+  return { n, said };
+};
+
 /** Contrast of every label in the sequence diagram as drawn: fill × opacity, over what is behind it. */
 export const diagramLabels = () => {
   const cv = document.createElement("canvas");
