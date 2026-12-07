@@ -533,11 +533,28 @@ blockquote p:last-child {
 .doc-details > summary::-webkit-details-marker {
   display: none;
 }
-.doc-details > summary::after {
-  content: " ↓";
+/* The marker is the one a browser gives a disclosure: a triangle before the words, which turns
+   down when the details open. It is drawn here, so the underline is the words' alone. It is not
+   an arrow after the words: on a flow's page that is a link down the page, and this opens where
+   it is. */
+.doc-details > summary::before {
+  content: "";
+  display: inline-block;
+  width: 0.42em;
+  height: 0.62em;
+  margin-right: 0.5em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
-.doc-details[open] > summary::after {
-  content: " ↑";
+.doc-details[open] > summary::before {
+  rotate: 90deg;
+}
+/* Where a reader has set the colors, a background is not drawn: the marker is given the text's. */
+@media (forced-colors: active) {
+  .doc-details > summary::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
 }
 .doc-details > summary:hover {
   color: var(--fg);
