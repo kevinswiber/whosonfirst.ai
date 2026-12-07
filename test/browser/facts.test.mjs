@@ -1,6 +1,6 @@
 // A flow's and the tracker's first line of facts, in each theme, on a desktop
-// and on a phone: the review date and the specification up front, and the rest
-// behind a disclosure.
+// and on a phone: the review date and the specification up front, on a flow's
+// page its rating between them, and the rest behind a disclosure.
 import { strict as assert } from "node:assert";
 import { after, before, describe, test } from "node:test";
 import {
@@ -91,6 +91,38 @@ for (const theme of THEMES) {
                 f.links.some((h) => h.startsWith("/standards/#")) &&
                 /based on/i.test(f.text),
               f?.links.join(" ") ?? "",
+            );
+          });
+        // A level alone does not say what it is a level of: the rating has its name
+        // before it and, after it, a link whose words say where it leads. It is on
+        // the line, not in the details, so nothing has to be opened to see it.
+        if (name === "flow")
+          test("the flow’s rating is on that line, named, with a link that says where it leads", async () => {
+            const rated = await page.evaluate(() => {
+              const fact = [
+                ...document.querySelectorAll("main .doc-line .doc-fact"),
+              ].find((f) => /^\s*Flow maturity/.test(f.textContent));
+              const link = fact?.querySelector("a");
+              return (
+                fact && {
+                  text: fact.textContent.replace(/\s+/g, " ").trim(),
+                  key: fact.querySelector(".doc-key")?.textContent.trim(),
+                  seen: fact.checkVisibility() && !fact.closest("details"),
+                  leads: link?.getAttribute("href"),
+                  words: link?.textContent.trim(),
+                }
+              );
+            });
+            assert.ok(rated, "no rating on the line of facts");
+            assert.ok(
+              rated.seen &&
+                /^Flow maturity(, as drawn)?:$/.test(rated.key ?? "") &&
+                /^Flow maturity(, as drawn)?: \S.* \(what the rating means\)\.$/.test(
+                  rated.text,
+                ) &&
+                rated.words === "what the rating means" &&
+                rated.leads === "/about/#how-flows-are-rated",
+              JSON.stringify(rated),
             );
           });
       });

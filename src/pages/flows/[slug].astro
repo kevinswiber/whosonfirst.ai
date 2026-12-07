@@ -184,6 +184,14 @@ const makeup = [
 ]
   .filter(Boolean)
   .join(", ");
+// The rating is said in the open, in the line of facts, in the words the flow's card has. Where
+// the diagram draws one arrangement the rating is that arrangement's, and its label says so,
+// as the label of the specification beside it does.
+const ratingFact = {
+  key: drawn ? "Flow maturity, as drawn" : undefined,
+  label: maturityLabel(flow),
+  href: "/about/#how-flows-are-rated",
+};
 const aboutDetails = [
   {
     label: "This page",
@@ -304,7 +312,7 @@ const detailGroups = [
         <Fragment set:html={block(flow.summary, g)} />
       </div>
       <div class="more">
-        <DocMeta based={based} lead={flow.noBasis} reviewed={REVIEWED} subject="Guide" groups={detailGroups} />
+        <DocMeta based={based} lead={flow.noBasis} rating={ratingFact} reviewed={REVIEWED} subject="Guide" groups={detailGroups} />
         {
           (taught || likened || compared.length > 0) && (
             <ul class="ways-in">
