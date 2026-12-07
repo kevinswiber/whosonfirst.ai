@@ -379,6 +379,35 @@ const drawings = () => {
   return said;
 };
 
+/**
+ * What is wrong with a part's row under the title as a link, if anything. The
+ * whole row is the part's link, as a row of the diagram is its step's: a
+ * pointer or a finger on its drawing, on the drawing's words or in a corner of
+ * the row is on the link, as one on the part's name is.
+ */
+const rows = () => {
+  const said = [];
+  [...document.querySelectorAll(".glance .ov-phases li")].forEach((li, k) => {
+    li.scrollIntoView({ block: "center", behavior: "instant" });
+    const link = li.querySelector("a");
+    const row = li.getBoundingClientRect();
+    const key = li.querySelector(".key").getBoundingClientRect();
+    const words = li.querySelector(".said").getBoundingClientRect();
+    const middle = (b) => [(b.left + b.right) / 2, (b.top + b.bottom) / 2];
+    for (const [where, [x, y]] of [
+      ["its drawing", middle(key)],
+      ["its message’s words", middle(words)],
+      ["the first corner of its row", [row.left + 2, row.top + 2]],
+      ["the last corner of its row", [row.right - 2, row.bottom - 2]],
+    ])
+      if (document.elementFromPoint(x, y)?.closest("a") !== link)
+        said.push(
+          `part ${k + 1} under the title: a pointer on ${where} is not on its link`,
+        );
+  });
+  return said;
+};
+
 for (const vp of VIEWPORTS) {
   describe(`${vp.name}: a flow told in short`, () => {
     let page;
@@ -398,6 +427,12 @@ for (const vp of VIEWPORTS) {
           ],
           [],
         );
+      });
+    }
+    for (const path of FLOWS) {
+      test(`${path}: the whole row of a part is its link`, async () => {
+        await open(page, site.url(path));
+        assert.deepEqual(await page.evaluate(rows), []);
       });
     }
   });

@@ -5,7 +5,8 @@
  * message to remember from the part, drawn between the diagram's own parties
  * and lettered with the diagram's own words. So a reader sees how the flow goes,
  * and that the page draws it, before reading the opening. Each part links to the
- * step it starts at, and the last line leads to the diagram.
+ * step it starts at, and its whole row is that link, as a row of the diagram is
+ * its step's. The last line leads to the diagram.
  *
  * It is set quietly: a part's name is in the weight of the text around it, and
  * only the last line looks like a link. Its heading shows as how much the rows
@@ -151,6 +152,37 @@ const parts = drawn.map((part) => ({
     position: relative;
     margin: 0;
     border-top: 1px solid var(--border);
+  }
+  /* The whole row is the part's link, as a row of the diagram is its step's: the link is
+     stretched over the row, the drawing with it. */
+  .ov-phases a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  /* so the keyboard's ring is around the row, which is what the link is */
+  .ov-phases a:focus-visible {
+    outline: none;
+  }
+  .ov-phases a:focus-visible::after {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  /* A pointer over a row shows it as the diagram shows a row of its own: in the diagram's tint
+     where the page is light, and on the raised ground where it is dark, since the sunken one
+     hardly differs from the page there. Both are between grounds that text is held to. The
+     drawing's ground is the row's, so its words and marks stand on the tint too. A tap leaves
+     :hover stuck on a touch screen, so only a pointer gets it. */
+  @media (hover: hover) {
+    .ov-phases li:hover {
+      --sketch-ground: light-dark(color-mix(in srgb, var(--bg-sunken) 70%, var(--bg)), var(--bg-raised));
+      background: var(--sketch-ground);
+      box-shadow:
+        -0.6rem 0 0 var(--sketch-ground),
+        0.6rem 0 0 var(--sketch-ground);
+    }
   }
   /* a part's name, in the weight of the text around it */
   .ov-phases a {
