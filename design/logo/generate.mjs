@@ -150,7 +150,8 @@ const circle = (cx, cy, r) => [
  *  line  one ink on a dark ground: the owl in outline, with solid eyes
  *
  * The owl is the same on both grounds: a dark body, white eyes, the strongest
- * thing that can be put on it, and pupils in the links' blue. On a light
+ * thing that can be put on it, pupils in the links' blue and a beak in the
+ * amber of the diagrams. On a light
  * page its edge is where the dark body meets the page. On a dark page the
  * two are nearly the same, so a grey rim, drawn inside the edge as the line
  * form is, stands 3 to 1 against the page and the raised surface in its
@@ -166,8 +167,8 @@ const fill = (body, eye, pupil, beak, rim = body) => ({
   rim,
 });
 const SCHEMES = {
-  light: fill("#15171a", "#ffffff", "#0b3fc4", "#ffffff"),
-  dark: fill("#15171a", "#ffffff", "#0b3fc4", "#ffffff", "#7c818b"),
+  light: fill("#15171a", "#ffffff", "#0b3fc4", "#e8c063"),
+  dark: fill("#15171a", "#ffffff", "#0b3fc4", "#e8c063", "#7c818b"),
   mono: { mode: "cut", ink: "#15171a" },
   white: { mode: "line", ink: "#ffffff", beak: "#ffffff" },
 };
@@ -260,12 +261,14 @@ function owl(p, o, scheme) {
       ],
       ["beak", [p.shape(beak, scheme.beak)]],
     ];
+  // The beak is drawn before the eyes, so they cover its top corners and it
+  // shows as a point below them, not as a third shape cut into them.
   return [
     ["body", [p.path(head, { fill: scheme.body })]],
     ...(rim ? [["rim", [p.path(edge, { stroke: scheme.rim, w })]]] : []),
+    ["beak", [p.shape(beak, scheme.beak)]],
     ["eyes", eyes.map((d) => p.path(d, { fill: scheme.eye }))],
     ["pupils", pupils.map((d) => p.path(d, { fill: scheme.pupil }))],
-    ["beak", [p.shape(beak, scheme.beak)]],
   ];
 }
 

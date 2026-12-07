@@ -36,6 +36,7 @@ const FG = "#15171a";
 const MUTED = "#434850";
 const BORDER = "#cfd2d7";
 const ACCENT = "#0b3fc4";
+const BEAK = "#e8c063";
 
 /**
  * The site's mark, from public/favicon.svg, in the light theme's colors. That
@@ -47,7 +48,7 @@ const INK = {
   "owl-body": `fill="${FG}"`,
   "owl-eye": `fill="${BG}"`,
   "owl-pupil": `fill="${ACCENT}"`,
-  "owl-beak": `fill="${BG}"`,
+  "owl-beak": `fill="${BEAK}"`,
   "owl-rim": `stroke="${FG}"`,
 };
 const MARK = readFileSync(

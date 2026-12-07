@@ -7,6 +7,9 @@
   <g id="rim">
     <path d="M3.39 2.23L8.46 5.91L14.47 4.18L13.58 9.23A5.63 5.63 0 0 1 2.5 7.28Z" fill="none" stroke="#7c818b" stroke-width="1.25" stroke-linecap="butt" stroke-linejoin="miter"/>
   </g>
+  <g id="beak">
+    <polygon points="6.5,9.25 9.16,9.72 7.36,12.14" fill="#e8c063"/>
+  </g>
   <g id="eyes">
     <path d="M2.49 7.22A2.7 2.7 0 0 1 7.81 8.16A2.7 2.7 0 0 1 2.49 7.22Z" fill="#ffffff" fill-rule="evenodd"/>
     <path d="M8.3 8.25A2.7 2.7 0 0 1 13.62 9.19A2.7 2.7 0 0 1 8.3 8.25Z" fill="#ffffff" fill-rule="evenodd"/>
@@ -14,9 +17,6 @@
   <g id="pupils">
     <path d="M4.54 7.08A1.4 1.4 0 0 1 7.3 7.56A1.4 1.4 0 0 1 4.54 7.08Z" fill="#0b3fc4" fill-rule="evenodd"/>
     <path d="M10.35 8.1A1.4 1.4 0 0 1 13.11 8.59A1.4 1.4 0 0 1 10.35 8.1Z" fill="#0b3fc4" fill-rule="evenodd"/>
-  </g>
-  <g id="beak">
-    <polygon points="6.5,9.25 9.16,9.72 7.36,12.14" fill="#ffffff"/>
   </g>
 </g>
 </svg>
