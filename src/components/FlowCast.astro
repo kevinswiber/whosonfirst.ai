@@ -17,6 +17,13 @@
  *
  * With `subs`, a name has under it the line the diagram gives it (“OAuth
  * client”), where the row is wide enough to be read as the diagram's own heads.
+ *
+ * A lifeline is drawn here as the drawing under this row draws it: a line in an
+ * SVG as wide as the row, at the same percentage across. A browser sets a box
+ * on whole pixels and a drawn line between them, so a box here over a line
+ * there was a lifeline in two pieces, half a pixel apart. A figure that puts a
+ * drawing straight under this row says in `--cast-under` how far the lifelines
+ * run on into it, so that no gap shows where the two meet.
  */
 import type { Drawn } from "../lib/sketch";
 import { sketch } from "../lib/sketch";
@@ -46,14 +53,22 @@ const least = Math.min(
 <div class="cast" aria-hidden="true">
   <div class={`names below-${least}${subs ? " with-subs" : ""}`} style={`--n: ${n}`}>
     {
+      /* the lifelines of the names on the first line, and of those a narrow row drops to a second */
+      [0, 1].map((line) => (
+        <svg class={`lives${line ? " dropped" : ""}`} width="100%" height="100%" focusable="false">
+          {cast.map(
+            (p, i) =>
+              i % 2 === line && <line class={`role-${p.role}`} x1={`${p.x}%`} x2={`${p.x}%`} y1="0" y2="100%" />,
+          )}
+        </svg>
+      ))
+    }
+    {
       cast.map((p, i) => (
-        <>
-          <i class={`role-${p.role}`} style={`grid-column: ${i + 1}`} />
-          <span class={`role-${p.role}`} style={`grid-column: ${i + 1}`}>
-            {p.label}
-            {subs && p.sub && <small>{p.sub}</small>}
-          </span>
-        </>
+        <span class={`role-${p.role}`} style={`grid-column: ${i + 1}`}>
+          {p.label}
+          {subs && p.sub && <small>{p.sub}</small>}
+        </span>
       ))
     }
   </div>
@@ -68,6 +83,7 @@ const least = Math.min(
     --s: 0;
     --second: 1;
     --below: 2;
+    position: relative;
     display: grid;
     grid-template-columns: repeat(var(--n), minmax(0, 1fr));
     /* the last row is the lifelines alone, under the names: how far they run is the figure's to say */
@@ -139,15 +155,29 @@ const least = Math.min(
     max-width: calc(100% - 0.15rem + var(--s) * (50% - 0.25rem));
     transform: translateX(min(-50%, calc(50cqi / var(--n) - 100%)));
   }
-  /* the lifeline, from under its name to the foot of the row */
-  i {
+  /* The lifelines, from under their names to the foot of the row: a drawing as tall as the lines
+     under the names, which takes no room of its own. It is as wide as the row itself, and not
+     as its columns, which a browser may make a fraction of a pixel narrower together.
+
+     A browser sets a drawing on a whole pixel, so either end of it may be half a pixel off. It
+     starts behind the foot of the names, and it ends inside what follows the row, which is
+     drawn over it: half a pixel into a rule, or as far as a figure says in `--cast-under`. */
+  .lives {
+    --under: var(--cast-under, 0.5px);
+    position: absolute;
+    top: -2px;
+    left: 0;
     grid-row: 2 / 4;
-    justify-self: center;
-    width: 1.5px;
-    background: color-mix(in srgb, var(--role) 50%, var(--sketch-ground, var(--bg)));
+    display: block;
+    width: 100%;
+    height: calc(100% + 2px + var(--under));
   }
-  i:nth-of-type(even) {
+  .lives.dropped {
     grid-row: var(--below) / 4;
+  }
+  .lives line {
+    stroke: color-mix(in srgb, var(--role) 50%, var(--sketch-ground, var(--bg)));
+    stroke-width: 1.5;
   }
   /* Too narrow for the names side by side: every second one drops to a line of its own. The
      row carries the width it needs in its class, to the 2rem above. */

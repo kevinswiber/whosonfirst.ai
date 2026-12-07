@@ -26,9 +26,40 @@ const names = () => {
     const box = cast.getBoundingClientRect();
     const all = [...cast.querySelectorAll("span")];
     const rects = all.map((s) => s.getBoundingClientRect());
-    const lines = [...cast.querySelectorAll("i")].map((i) =>
-      i.getBoundingClientRect(),
-    );
+    // The lifelines under the names, in the names' order. Those of the names a narrow row
+    // drops to a second line are in a drawing of their own, so they are put in order across.
+    const across = (a, b) =>
+      a.getBoundingClientRect().left - b.getBoundingClientRect().left;
+    const stubs = [...cast.querySelectorAll(".lives line")].sort(across);
+    const lines = stubs.map((l) => l.getBoundingClientRect());
+    if (stubs.length !== all.length) {
+      said.push(
+        `${where}, ${stubs.length} lifelines are drawn under ${all.length} names`,
+      );
+      continue;
+    }
+    // A lifeline is one line. The names draw it as the drawing under them draws it: in a
+    // drawing as wide, at the same place across and with the same stroke. And it runs on into
+    // what follows the names, a rule or that drawing, so that no gap shows where they meet.
+    const next = cast.closest(".glance")
+      ? cast.closest(".glance").querySelector(".key > svg")
+      : cast.nextElementSibling;
+    const below = next.getBoundingClientRect();
+    const lives = [...next.querySelectorAll("line.life")].sort(across);
+    for (const svg of cast.querySelectorAll(".lives")) {
+      const b = svg.getBoundingClientRect();
+      if (
+        Math.abs(b.left - below.left) > 0.02 ||
+        Math.abs(b.width - below.width) > 0.02
+      )
+        said.push(
+          `${where}, the lifelines under the names are in a drawing ${b.width}px wide at ${b.left}, and the drawing under them is ${below.width}px wide at ${below.left}`,
+        );
+      if (b.bottom < box.bottom + 0.4)
+        said.push(
+          `${where}, the lifelines under the names stop short of what follows them`,
+        );
+    }
     // a name is the first thing in its box: a line the diagram has under it may follow
     const called = (s) => s.firstChild.data.trim();
     all.forEach((s, i) => {
@@ -47,8 +78,22 @@ const names = () => {
         said.push(`${where}, “${name}” runs out of the drawing`);
       if (lines[i].left < r.left || lines[i].right > r.right)
         said.push(`${where}, “${name}” is not over its lifeline`);
-      if (Math.abs(lines[i].top - r.bottom) > 1.5)
+      // it starts behind the foot of its name, which is drawn over it
+      if (lines[i].top > r.bottom - 0.5 || lines[i].top < r.top)
         said.push(`${where}, the lifeline under “${name}” does not meet it`);
+      const one = lives[i]?.getBoundingClientRect();
+      const mid = (b) => (b.left + b.right) / 2;
+      if (!one || Math.abs(mid(lines[i]) - mid(one)) > 0.05)
+        said.push(
+          `${where}, the lifeline under “${name}” is not in line with the one drawn under it`,
+        );
+      else {
+        const [a, b] = [stubs[i], lives[i]].map((l) => getComputedStyle(l));
+        if (a.stroke !== b.stroke || a.strokeWidth !== b.strokeWidth)
+          said.push(
+            `${where}, the lifeline under “${name}” is drawn ${a.strokeWidth} wide in ${a.stroke}, and the one under it ${b.strokeWidth} in ${b.stroke}`,
+          );
+      }
       rects.forEach((o, j) => {
         const apart =
           r.right <= o.left + 0.5 ||
@@ -193,9 +238,14 @@ const drawings = () => {
     return (r.left + r.right) / 2;
   };
   const near = (a, b) => Math.abs(a - b) <= 1;
+  // where each party's lifeline is under the names: put in order across, since the names a
+  // narrow row drops to a second line have their lifelines in a drawing of their own
   const under = (cast) =>
     Object.fromEntries(
-      [...cast.querySelectorAll("i")].map((i, k) => [parties[k], middle(i)]),
+      [...cast.querySelectorAll(".lives line")]
+        .map(middle)
+        .sort((a, b) => a - b)
+        .map((x, k) => [parties[k], x]),
     );
 
   // One message as drawn: `m` holds its line, head and dot, or the mark of what a party does alone.
@@ -333,13 +383,41 @@ const drawings = () => {
   // Where the page says its diagram draws one arrangement of the flow, the
   // drawing is of that arrangement too. It says so, and leads to which.
   const which = document.querySelector("#arrangement");
-  const one = glance.querySelector(".glance-one a");
+  const note = glance.querySelector(".glance-one");
+  const named = note?.matches(".glance-drawn") ? note : null;
+  const one = named ? null : note?.querySelector("a");
   if (which && !one)
     said.push("the drawing does not say that it is of one arrangement");
   if (one && !which)
     said.push("the drawing says it is of one arrangement, and the page not");
   if (one && one.getAttribute("href") !== "#arrangement")
     said.push(`“${one.textContent.trim()}” does not lead to the arrangement`);
+  // Where the page tells of other ways lower down and not above its diagram,
+  // the drawing names the way drawn: in a few words on one line, inside the
+  // figure, that lead to the passage.
+  if (named) {
+    const words = named.textContent.replace(/\s+/g, " ").trim();
+    const link = named.querySelector("a");
+    const to = document.getElementById(
+      link?.getAttribute("href").slice(1) ?? "",
+    );
+    const box = named.getBoundingClientRect();
+    const figure = glance.getBoundingClientRect();
+    if (!/^Drawn: \S/.test(words) || `Drawn: ${link?.textContent}` !== words)
+      said.push(`“${words}” does not name the way drawn as a link`);
+    if (!to) said.push(`“${words}” leads to nothing on the page`);
+    else if (
+      !(glance.compareDocumentPosition(to) & Node.DOCUMENT_POSITION_FOLLOWING)
+    )
+      said.push(`“${words}” leads back up the page`);
+    if (
+      box.height >
+      1.5 * Number.parseFloat(getComputedStyle(named).lineHeight)
+    )
+      said.push(`“${words}” takes more than one line`);
+    if (box.left < figure.left - 1 || box.right > figure.right + 1)
+      said.push(`“${words}” runs outside the figure`);
+  }
 
   // Where the diagram is beside the steps, no part is drawn twice. Where it
   // opens on demand, each part is drawn whole above its first step.
@@ -366,6 +444,35 @@ const drawings = () => {
   return said;
 };
 
+/**
+ * What is wrong with a part's row under the title as a link, if anything. The
+ * whole row is the part's link, as a row of the diagram is its step's: a
+ * pointer or a finger on its drawing, on the drawing's words or in a corner of
+ * the row is on the link, as one on the part's name is.
+ */
+const rows = () => {
+  const said = [];
+  [...document.querySelectorAll(".glance .ov-phases li")].forEach((li, k) => {
+    li.scrollIntoView({ block: "center", behavior: "instant" });
+    const link = li.querySelector("a");
+    const row = li.getBoundingClientRect();
+    const key = li.querySelector(".key").getBoundingClientRect();
+    const words = li.querySelector(".said").getBoundingClientRect();
+    const middle = (b) => [(b.left + b.right) / 2, (b.top + b.bottom) / 2];
+    for (const [where, [x, y]] of [
+      ["its drawing", middle(key)],
+      ["its message’s words", middle(words)],
+      ["the first corner of its row", [row.left + 2, row.top + 2]],
+      ["the last corner of its row", [row.right - 2, row.bottom - 2]],
+    ])
+      if (document.elementFromPoint(x, y)?.closest("a") !== link)
+        said.push(
+          `part ${k + 1} under the title: a pointer on ${where} is not on its link`,
+        );
+  });
+  return said;
+};
+
 for (const vp of VIEWPORTS) {
   describe(`${vp.name}: a flow told in short`, () => {
     let page;
@@ -386,6 +493,12 @@ for (const vp of VIEWPORTS) {
           ],
           [],
         );
+      });
+    }
+    for (const path of FLOWS) {
+      test(`${path}: the whole row of a part is its link`, async () => {
+        await open(page, site.url(path));
+        assert.deepEqual(await page.evaluate(rows), []);
       });
     }
   });

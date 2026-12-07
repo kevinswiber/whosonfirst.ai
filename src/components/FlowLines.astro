@@ -24,6 +24,9 @@ const head = (r: { x1: number; x2: number }) =>
 ---
 
 <svg class="lines" width="100%" height={part.height} aria-hidden="true" focusable="false">
+  {/* The names over this drawing run their lifelines on into its top, so that no gap shows where
+      the two meet. The ground here covers those ends, and each lifeline is drawn over it once. */}
+  <rect class="ground" x="0" y="0" width="100%" height="3" />
   {cast.map((p) => <line class={`life role-${p.role}`} x1={`${p.x}%`} x2={`${p.x}%`} y1="0" y2={part.height} />)}
   {
     part.rows.map((r) =>
@@ -47,8 +50,13 @@ const head = (r: { x1: number; x2: number }) =>
 
 <style>
   .lines {
+    /* drawn over the row of names before it, where the two overlap */
+    position: relative;
     display: block;
     overflow: visible;
+  }
+  .ground {
+    fill: var(--sketch-ground, var(--bg));
   }
   .lines svg {
     overflow: visible;

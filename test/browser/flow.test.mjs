@@ -287,6 +287,41 @@ for (const theme of THEMES) {
             JSON.stringify(linked),
           );
         });
+        // The whole row is the part's link, as a row of the diagram is its step's: a
+        // pointer on the part's drawing is on the link. The row is tinted under it, the
+        // ground of the drawing's words with it, and the part's name is underlined.
+        test("a pointer on a part's drawing tints its row, and a click there shows the part's first step", async () => {
+          const { starts } = await ov();
+          const at = await page.evaluate(() => {
+            const li = document.querySelector(".ov-phases li:nth-child(2)");
+            li.scrollIntoView({ block: "center", behavior: "instant" });
+            const b = li.querySelector(".key").getBoundingClientRect();
+            return [b.left + b.width * 0.75, b.top + b.height / 2];
+          });
+          await page.mouse.move(...at);
+          const over = await page.evaluate(() => {
+            const li = document.querySelector(".ov-phases li:nth-child(2)");
+            const ground = (el) => getComputedStyle(el).backgroundColor;
+            return {
+              row: ground(li),
+              words: ground(li.querySelector(".said")),
+              another: ground(document.querySelector(".ov-phases li")),
+              name: getComputedStyle(li.querySelector(".ov-t"))
+                .textDecorationLine,
+            };
+          });
+          await page.mouse.click(...at);
+          await page.waitForTimeout(150);
+          const shown = await stepText(page);
+          await page.mouse.move(0, 0);
+          assert.ok(
+            over.row !== over.another &&
+              over.words === over.row &&
+              over.name === "underline" &&
+              shown.startsWith(`Step ${starts[1]} `),
+            JSON.stringify({ ...over, shown }),
+          );
+        });
         // the last part starts a screen or more down the diagram: its row has to be
         // brought into view too, not only the top of the diagram
         test("a link to a late part leaves that step’s row in view in the diagram", async () => {
@@ -406,6 +441,40 @@ for (const theme of THEMES) {
             summary: !!document.querySelector(".flow-stage > summary")
               ?.offsetParent,
           })));
+        // A tap leaves :hover on what was tapped, so a touch screen gets no tint. A tap
+        // on a part's drawing is still a tap on its link.
+        test("a tap on a part's drawing follows the part's link, and leaves no tint on its row", async () => {
+          const { was, at } = await page.evaluate(() => {
+            const li = document.querySelector(".ov-phases li:nth-child(2)");
+            li.scrollIntoView({ block: "center", behavior: "instant" });
+            const b = li.querySelector(".key").getBoundingClientRect();
+            return {
+              was: location.hash,
+              at: [b.left + b.width * 0.75, b.top + b.height / 2],
+            };
+          });
+          await page.touchscreen.tap(...at);
+          await page.waitForTimeout(150);
+          const tapped = await page.evaluate(() => {
+            const li = document.querySelector(".ov-phases li:nth-child(2)");
+            const ground = (el) => getComputedStyle(el).backgroundColor;
+            return {
+              hash: location.hash,
+              leads: li.querySelector("a").getAttribute("href"),
+              row: ground(li),
+              another: ground(document.querySelector(".ov-phases li")),
+            };
+          });
+          // leave the history as it was found, for the diagram that opens over it
+          if (tapped.hash !== was) await page.goBack();
+          await page.evaluate(() => scrollTo(0, 0));
+          assert.ok(
+            was !== tapped.leads &&
+              tapped.hash === tapped.leads &&
+              tapped.row === tapped.another,
+            JSON.stringify({ was, ...tapped }),
+          );
+        });
         test("every step is readable as a narrative", async () => {
           const s = await state();
           assert.equal(s.shown, count, `${s.shown} of ${count}`);

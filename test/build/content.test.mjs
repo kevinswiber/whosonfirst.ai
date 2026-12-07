@@ -239,6 +239,7 @@ test("every listing in a comparison's figure is one of its two flows' own, and b
 test("a flow's Markdown copy has its opening under its title, and under “In short” and “Use it when” only their lists", () => {
   const wrong = [];
   let arrangements = 0;
+  let ways = 0;
   for (const path of FLOWS) {
     const html = main(pageAt(path));
     const [top, ...sections] = copy(path).split(/^## /m);
@@ -279,20 +280,45 @@ test("a flow's Markdown copy has its opening under its title, and under “In sh
       wrong.push(
         `${path}: “In short” ${drawn ? "does not say" : "says"} it is one arrangement`,
       );
-    // its parts, the line that leads on to the diagram, and that it is one arrangement
+    // one that names the way its diagram draws has those words there, and where they lead
+    const drawnLine = /^Drawn: \[([^\]]+)\]\((\S+)\)$/;
+    const named =
+      /<p class="glance-one glance-drawn"[^>]*>\s*Drawn:\s*<a href="(#[^"]+)"[^>]*>([^<]+)<\/a>/.exec(
+        html,
+      );
+    if (named) ways++;
+    const told = under("In short")
+      .map((line) => drawnLine.exec(line))
+      .find(Boolean);
+    if (Boolean(told) !== Boolean(named))
+      wrong.push(
+        `${path}: “In short” ${named ? "does not name" : "names"} the way drawn`,
+      );
+    else if (
+      named &&
+      (told[1] !== plain(named[2]) ||
+        told[2] !== `https://whosonfirst.ai${path}${named[1]}`)
+    )
+      wrong.push(
+        `${path}: “In short” names the way drawn as “${told[1]}”, at ${told[2]}`,
+      );
+    // its parts, the line that leads on to the diagram, and what the diagram draws
     const on = /^\[Drawn and explained, step by step\]\(\S+#walkthrough\)$/;
     if (!under("In short").some((line) => on.test(line)))
       wrong.push(`${path}: “In short” does not lead on to the diagram`);
     wrong.push(
       ...not(
         "In short",
-        new RegExp(`${part.source}|${on.source}|${one.source}`),
+        new RegExp(
+          `${part.source}|${on.source}|${one.source}|${drawnLine.source}`,
+        ),
       ),
       ...not("Use it when", /^[-*] /),
     );
   }
   assert.deepEqual(some(wrong), []);
   assert.ok(arrangements > 0, "no flow draws one arrangement of several");
+  assert.ok(ways > 0, "no flow names the way its diagram draws");
 });
 
 // A flow's rating is in the open on its page: under its title, as a link to

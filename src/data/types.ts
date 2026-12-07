@@ -192,6 +192,15 @@ export interface Flow {
     references: string;
   };
   /**
+   * For a flow whose diagram draws one way of several that its page tells, and that does not
+   * need `illustrated`. `what` names the way drawn in a few words. It is shown under the title
+   * after “Drawn:”, as a link to `where`: the address on the page of the passage that says so
+   * and tells the others, such as `#step-6` or a section's or a note's. It says nothing of the
+   * references or the rating. Where those belong to the arrangement drawn and not to every
+   * one, the flow says so in `illustrated`, and has that and not this.
+   */
+  draws?: { what: string; where: string };
+  /**
    * How the flow appears in different settings. For a flow that is a pattern more than a
    * protocol, where the steps have to stay general. Shown as a table where there is room, and as
    * one block of labeled fields per row where there is not; both come from this data, so nothing
