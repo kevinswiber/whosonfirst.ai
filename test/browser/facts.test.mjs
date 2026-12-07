@@ -1,6 +1,6 @@
 // A flow's and the tracker's first line of facts, in each theme, on a desktop
 // and on a phone: the review date and the specification up front, on a flow's
-// page its rating between them, and the rest behind a disclosure.
+// page its rating between them, and the rest behind a disclosure marked as one.
 import { strict as assert } from "node:assert";
 import { after, before, describe, test } from "node:test";
 import {
@@ -63,6 +63,61 @@ for (const theme of THEMES) {
               return d.open && d.querySelector("dl").offsetParent !== null;
             }),
             "the details do not open",
+          );
+        });
+        // An arrow after a link's words is a link down the page, and the details open
+        // where they are. So their marker is the one a browser gives a disclosure, a
+        // triangle before the words, in the words' color, which turns when they open.
+        test("the details are marked as a disclosure, before their words, and the mark turns when they open", async () => {
+          const mark = await page.evaluate(() => {
+            const d = document.querySelector("main .doc-details");
+            const s = d.querySelector("summary");
+            const was = d.open;
+            const look = (open) => {
+              d.open = open;
+              const before = getComputedStyle(s, "::before");
+              const words = document.createRange();
+              words.selectNodeContents(s);
+              return {
+                width: parseFloat(before.width),
+                height: parseFloat(before.height),
+                shape: before.clipPath,
+                color: before.backgroundColor,
+                turned: before.rotate,
+                // the room the mark takes before the first word
+                lead:
+                  words.getBoundingClientRect().left -
+                  s.getBoundingClientRect().left,
+                said: `${before.content}${getComputedStyle(s, "::after").content}${s.textContent}`,
+              };
+            };
+            const seen = {
+              shut: look(false),
+              open: look(true),
+              ink: getComputedStyle(s).color,
+            };
+            d.open = was;
+            return seen;
+          });
+          for (const state of [mark.shut, mark.open]) {
+            assert.ok(
+              state.width > 0 &&
+                state.height > 0 &&
+                state.shape !== "none" &&
+                state.color === mark.ink &&
+                state.lead >= state.width,
+              JSON.stringify(mark),
+            );
+            assert.doesNotMatch(
+              state.said,
+              /[↓↑]/,
+              "an arrow marks the details",
+            );
+          }
+          assert.notEqual(
+            mark.shut.turned,
+            mark.open.turned,
+            "the mark does not turn when the details open",
           );
         });
         test("review values and notes remain separate paragraphs with literal spacing", async () => {
