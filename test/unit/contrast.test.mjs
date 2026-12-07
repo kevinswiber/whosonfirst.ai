@@ -79,14 +79,15 @@ for (const theme of ["light", "dark"]) {
 
 /**
  * The site's mark is a drawing, not text, so its parts are held to 3:1: the
- * owl against whatever it sits on, its eyes against its body, its pupils
- * against its eyes. A dark owl on a dark page fails the first, so in the dark
- * theme the body is a grey.
+ * owl's edge against whatever it sits on, its eyes against its body, its
+ * pupils against its eyes. The edge is its rim. On a light page the rim is
+ * the body's own color, the body's edge; a dark owl on a dark page would fail,
+ * so in the dark theme the rim is a grey.
  */
 const GRAPHIC = 3;
 const MARK_PAIRS = [
-  ["--mark-body", "--bg"],
-  ["--mark-body", "--bg-raised"],
+  ["--mark-rim", "--bg"],
+  ["--mark-rim", "--bg-raised"],
   ["--mark-eye", "--mark-body"],
   ["--mark-pupil", "--mark-eye"],
   ["--mark-beak", "--mark-body"],
@@ -115,13 +116,15 @@ test("the icon is drawn in the mark's colors, in both themes", () => {
     .split("@media (prefers-color-scheme: dark)");
   const fills = (rules) =>
     Object.fromEntries(
-      [...rules.matchAll(/\.owl-(\w+)\s*\{\s*fill:\s*(#[0-9a-f]{6})/g)].map(
-        ([, part, hex]) => [`--mark-${part}`, hex],
-      ),
+      [
+        ...rules.matchAll(
+          /\.owl-(\w+)\s*\{\s*(?:fill|stroke):\s*(#[0-9a-f]{6})/g,
+        ),
+      ].map(([, part, hex]) => [`--mark-${part}`, hex]),
     );
   const want = (theme) =>
     Object.fromEntries(
-      ["body", "eye", "pupil", "beak"].map((part) => [
+      ["body", "eye", "pupil", "beak", "rim"].map((part) => [
         `--mark-${part}`,
         tokens[`--mark-${part}`]?.[theme],
       ]),

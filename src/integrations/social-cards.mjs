@@ -48,6 +48,7 @@ const INK = {
   "owl-eye": `fill="${BG}"`,
   "owl-pupil": `fill="${ACCENT}"`,
   "owl-beak": `fill="${BG}"`,
+  "owl-rim": `stroke="${FG}"`,
 };
 const MARK = readFileSync(
   new URL("../../public/favicon.svg", import.meta.url),
