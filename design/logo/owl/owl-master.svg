@@ -30,7 +30,7 @@
     <path d="M336.98 121.19A8.75 8.75 0 0 1 354.21 124.23A8.75 8.75 0 0 1 336.98 121.19Z" fill="#0b3fc4" fill-rule="evenodd"/>
   </g>
   <g id="mark-dark-beak">
-    <polygon points="310.14,129.79 326.51,132.67 315.44,147.6" fill="#ffffff"/>
+    <polygon points="310.14,129.79 326.51,132.67 315.44,147.6" fill="#0e0f11"/>
   </g>
 </g>
 <g id="mark-black">
@@ -96,7 +96,7 @@
     <path d="M537.7 288.68A5 5 0 0 1 547.55 290.42A5 5 0 0 1 537.7 288.68Z" fill="#0b3fc4" fill-rule="evenodd"/>
   </g>
   <g id="lockup-dark-beak">
-    <polygon points="522.37,293.59 531.72,295.24 525.4,303.77" fill="#ffffff"/>
+    <polygon points="522.37,293.59 531.72,295.24 525.4,303.77" fill="#0e0f11"/>
   </g>
 </g>
 <g id="lockup-dark-wordmark">
@@ -173,7 +173,7 @@
     <path d="M657.1 416.64A4.69 4.69 0 0 1 666.33 418.27A4.69 4.69 0 0 1 657.1 416.64Z" fill="#0b3fc4" fill-rule="evenodd"/>
   </g>
   <g id="app-icon-beak">
-    <polygon points="642.72,421.24 651.49,422.79 645.56,430.79" fill="#ffffff"/>
+    <polygon points="642.72,421.24 651.49,422.79 645.56,430.79" fill="#0e0f11"/>
   </g>
 </g>
 </svg>

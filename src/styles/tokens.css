@@ -44,7 +44,7 @@
   --mark-body: light-dark(#15171a, #7c818b);
   --mark-eye: light-dark(#ffffff, #ffffff);
   --mark-pupil: light-dark(#0b3fc4, #0b3fc4);
-  --mark-beak: light-dark(#ffffff, #ffffff);
+  --mark-beak: light-dark(#ffffff, #0e0f11);
 
   --font-display:
     "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;

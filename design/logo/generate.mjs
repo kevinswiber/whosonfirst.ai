@@ -150,11 +150,14 @@ const circle = (cx, cy, r) => [
  *  line  one ink on a dark ground: the owl in outline, with solid eyes
  *
  * On a dark ground the body is a grey between two limits. It stands 3 to 1
- * against the page and the raised surface, and the white eyes and beak stand
- * 3 to 1 against it. Near the lower limit the eyes are all that shows at the
- * size of the header; near the upper one the owl looks washed out. The eyes
- * are white, the strongest thing that can be put on a dark body, and the
- * pupils are the links' blue.
+ * against the page and the raised surface, and the white eyes stand 3 to 1
+ * against it. Near the lower limit the eyes are all that shows at the size of
+ * the header; near the upper one the owl looks washed out. The eyes are
+ * white, the strongest thing that can be put on a dark body, and the pupils
+ * are the links' blue. The beak is the page's own color on either ground,
+ * white on a light page and black on a dark one, so it reads as a notch cut
+ * through the body, as it is in one ink, and not as a third pale shape
+ * beside the eyes.
  * src/styles/tokens.css has the same values as --mark-, and
  * test/unit/contrast.test.mjs holds them to that rule.
  */
@@ -167,7 +170,7 @@ const fill = (body, eye, pupil, beak) => ({
 });
 const SCHEMES = {
   light: fill("#15171a", "#ffffff", "#0b3fc4", "#ffffff"),
-  dark: fill("#7c818b", "#ffffff", "#0b3fc4", "#ffffff"),
+  dark: fill("#7c818b", "#ffffff", "#0b3fc4", "#0e0f11"),
   mono: { mode: "cut", ink: "#15171a" },
   white: { mode: "line", ink: "#ffffff", beak: "#ffffff" },
 };

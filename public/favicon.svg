@@ -5,7 +5,7 @@
        Everything is drawn inside the box. -->
   <style>
     .owl-body { fill: #15171a } .owl-eye { fill: #ffffff } .owl-pupil { fill: #0b3fc4 } .owl-beak { fill: #ffffff }
-    @media (prefers-color-scheme: dark) { .owl-body { fill: #7c818b } .owl-eye { fill: #ffffff } .owl-pupil { fill: #0b3fc4 } .owl-beak { fill: #ffffff } }
+    @media (prefers-color-scheme: dark) { .owl-body { fill: #7c818b } .owl-eye { fill: #ffffff } .owl-pupil { fill: #0b3fc4 } .owl-beak { fill: #0e0f11 } }
   </style>
   <path d="M5.77 2.51L17.13 10.1L30.39 6.85L28.4 18.18A12.5 12.5 0 0 1 3.78 13.84Z" class="owl-body" fill-rule="evenodd"/>
   <path d="M5.04 14.57A5.25 5.25 0 0 1 15.38 16.39A5.25 5.25 0 0 1 5.04 14.57Z" class="owl-eye" fill-rule="evenodd"/>
