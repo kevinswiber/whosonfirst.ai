@@ -109,6 +109,13 @@ export interface Flow {
    * heading on the page stays `title`.
    */
   searchTitle?: string;
+  /**
+   * What a search result says under the title, in place of `tagline`. Give one
+   * where the tagline does not say what the flow is in the words people type
+   * for it. It says only what the page's summary says. The page still shows
+   * `tagline`.
+   */
+  searchDescription?: string;
   /** Name used in cards and nav. */
   short: string;
   group: FlowGroup;

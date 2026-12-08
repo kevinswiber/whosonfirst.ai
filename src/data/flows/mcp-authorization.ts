@@ -5,6 +5,8 @@ export const mcpAuthorization: Flow = {
   slug: "mcp-authorization",
   title: "MCP authorization",
   searchTitle: "MCP authorization: OAuth 2.1 for MCP clients and servers",
+  searchDescription:
+    "MCP authorization is a profile of OAuth 2.1 with three discovery steps. An MCP client that has never seen a server finds where to sign in, identifies itself, and gets a token for that server alone.",
   short: "MCP authorization",
   group: "human-present",
   human: "present",
@@ -14,6 +16,8 @@ export const mcpAuthorization: Flow = {
   summary: `The Model Context Protocol has a problem classic OAuth never had to solve: any client may meet any server, with no prior arrangement. A user pastes in a server URL, and the client has to work out which authorization server protects it, introduce itself to that server, and obtain a token, all at runtime.
 
 MCP answers this with a profile of OAuth 2.1 plus three discovery steps. The MCP server is an OAuth **resource server**. It points to its authorization server through protected resource metadata. The client identifies itself with a URL that the authorization server can fetch, called a Client ID Metadata Document, instead of registering in advance. Every token request names one MCP server through the \`resource\` parameter.
+
+Authentication, which is signing the user in, is the authorization server’s work. The MCP server only checks the token that results.
 
 This page describes the **2026-07-28** revision of the specification. Authorization is optional in MCP and applies to HTTP transports; a server launched over stdio takes its credentials from its environment.`,
   fits: [

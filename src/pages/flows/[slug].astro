@@ -110,7 +110,7 @@ const follows = new Intl.ListFormat("en", { type: "conjunction" }).format(
   ),
 );
 const description = [
-  flow.tagline,
+  flow.searchDescription ?? flow.tagline,
   flow.noBasis
     ? `${flow.noBasis}.`
     : `${drawn ? "The diagram follows" : "Follows"} ${follows}.`,
