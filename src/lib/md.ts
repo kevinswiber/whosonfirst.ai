@@ -59,6 +59,19 @@ function emphasis(html: string): string {
     .replace(/(^|[\s(])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
 }
 
+/**
+ * The same string as words alone, for where no markup can go: a page's
+ * description. The marks come off and what they held stays, and a link is
+ * left as its label.
+ */
+export function plain(text: string): string {
+  return text
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/(^|[\s(])\*([^*\s][^*]*)\*/g, "$1$2");
+}
+
 /** Paragraphs separated by a blank line. */
 export function block(text: string, g?: Gloss): string {
   return text
