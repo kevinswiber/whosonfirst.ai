@@ -26,7 +26,7 @@ import {
   spellDate,
   versionsOf,
 } from "../../lib/history";
-import { inline } from "../../lib/md";
+import { inline, plain } from "../../lib/md";
 
 export function getStaticPaths() {
   return standards.map((s) => ({ params: { id: s.id }, props: { s } }));
@@ -80,12 +80,17 @@ const listed = flows.filter((f) => f.standards.includes(s.id));
 const used = listed.filter((f) => !f.roles || f.roles[s.id] === "required");
 const mentioned = listed.filter((f) => f.roles && f.roles[s.id] !== "required");
 const began = spellDate(recordBegan(history));
+
+// What a search result shows. An RFC is looked for by its number, so the
+// number comes first. The description is the page's own two opening lines:
+// what the document is, and what it means for agents.
+const title = s.ref.startsWith("RFC ")
+  ? `${s.ref}: ${s.name}`
+  : `${s.name} (${s.ref})`;
+const description = `${plain(s.summary)} For agents: ${plain(s.agents)}`;
 ---
 
-<Base
-  title={`${s.name} (${s.ref}): status and history`}
-  description={`${s.name}, ${s.ref}: what it defines, where it stands, its versions and what has happened to it, each with its source.`}
->
+<Base title={title} description={description}>
   <div class="page-head">
     <div class="wrap">
       <p class="eyebrow"><a href="/standards/">Standards</a></p>

@@ -7,6 +7,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { standards } from "../../src/data/standards.ts";
 import { KIND_LABEL, spellDate } from "../../src/lib/history.ts";
 import { faults, kind } from "../support/mermaid.mjs";
 import {
@@ -553,6 +554,35 @@ test("no two pages a search engine may list share a title or a description", () 
     }
   }
   assert.deepEqual(some(shared), []);
+});
+
+// A standard's page is found by what its document is called, and chosen by
+// what a result says of it. So its title opens with the number of an RFC, and
+// its description is the page's own opening: what the document is, and what it
+// means for agents, in words alone.
+test("a standard's page is titled by its document, an RFC's number first, and described by its own opening lines", () => {
+  const wrong = [];
+  for (const s of standards) {
+    const p = pageAt(`/standards/${s.id}/`);
+    const title = /<title>([^<]*)<\/title>/.exec(head(p))?.[1] ?? "";
+    const description = attr(p, /name="description"/, "content") ?? "";
+    const words = (text) =>
+      text
+        .replace(/&#39;|&apos;/g, "'")
+        .replace(/&quot;/g, '"')
+        .replace(/&amp;/g, "&");
+    if (!words(title).includes(s.name) || !words(title).includes(s.ref))
+      wrong.push(`${p.path} (its title does not name ${s.name}, ${s.ref})`);
+    if (s.ref.startsWith("RFC ") && !title.startsWith(`${s.ref}: `))
+      wrong.push(`${p.path} (its title does not open with ${s.ref})`);
+    if (/[`*]|\]\(/.test(description))
+      wrong.push(`${p.path} (its description has markup in it)`);
+    if (!words(description).includes(" For agents: "))
+      wrong.push(
+        `${p.path} (its description does not say what it means for agents)`,
+      );
+  }
+  assert.deepEqual(some(wrong), []);
 });
 
 // What a page offers a reader who wants it as text, and a browser that can
