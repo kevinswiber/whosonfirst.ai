@@ -4,7 +4,12 @@
 #
 # script-src and style-src allow inline code because the theme switch has to
 # run before the first paint, and code samples and diagrams are colored and
-# laid out with style attributes. Everything else must come from this origin.
+# laid out with style attributes. Everything else must come from this origin,
+# but for one script: Cloudflare's Web Analytics beacon, which Cloudflare adds
+# to each page as it serves it. It counts visits, sets no cookie, and reports
+# to /cdn-cgi/rum on this origin, so connect-src stays as it is. The script's
+# address has a version after `beacon.min.js/`, and the slash that ends the
+# entry is what lets any version through.
 #
 # Strict-Transport-Security tells a browser that has reached the site over
 # HTTPS to use nothing else for the next year, so a link or a typed address
@@ -15,11 +20,11 @@
 # because a request that asks for Markdown (Accept: text/markdown) is answered
 # with a page's Markdown copy at the page's own address, by src/worker.ts.
 #
-# If something from another origin is ever added (analytics, an embed, a font),
-# it has to be allowed here as well. `npm run check:rendered` serves the built
+# If something else from another origin is ever added (an embed, a font), it
+# has to be allowed here as well. `npm run check:rendered` serves the built
 # site with these headers and fails if any page breaks them.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com/beacon.min.js/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
