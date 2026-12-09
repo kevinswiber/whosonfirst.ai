@@ -66,3 +66,35 @@ for (const viewport of VIEWPORTS) {
     );
   });
 }
+
+test("each group of flows has a link to itself, and a link to a group the filters hide clears them", async (t) => {
+  const context = await site.context({
+    viewport: { width: 1280, height: 900 },
+    reducedMotion: "reduce",
+  });
+  t.after(() => context.close());
+  const page = await context.newPage();
+  await open(page, site.url("/flows/"));
+
+  const groups = await page.locator(".fl-group").evaluateAll((sections) =>
+    sections.map((s) => {
+      const h = s.querySelector("h3");
+      return [h.id, s.querySelector("section-link a")?.getAttribute("href")];
+    }),
+  );
+  assert.ok(groups.length > 1);
+  for (const [id, href] of groups) assert.equal(href, `#${id}`, id);
+
+  await page.getByRole("checkbox", { name: /^Cross-cutting/ }).check();
+  const delegation = page.locator("#g-delegation");
+  assert.equal(await delegation.isVisible(), false);
+  await page.evaluate(() => {
+    location.hash = "g-delegation";
+  });
+  await delegation.waitFor({ state: "visible" });
+  assert.equal(
+    await page.getByRole("checkbox", { name: /^Cross-cutting/ }).isChecked(),
+    false,
+  );
+  assert.equal((await page.locator(".fl-cell:visible").count()) > 0, true);
+});

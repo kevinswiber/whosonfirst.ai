@@ -20,7 +20,10 @@
  *   name is not read into it.
  * - A heading is left alone where a link beside it would be wrong: in a link,
  *   a list item, a menu, a dialog, a card, or a part of the page that is a
- *   script's (a custom element), and where it is already a link.
+ *   script's (a custom element), and where it is already a link. A custom
+ *   element that only shows and hides sections the page has without it, as
+ *   the flows page's catalog does, says so with `data-sections`, and its
+ *   headings are linked.
  */
 
 const LABEL = "Link to this section: ";
@@ -190,7 +193,7 @@ export function linkSections(html: string): string {
       name,
       barred:
         NOT_IN.has(name) ||
-        name.includes("-") ||
+        (name.includes("-") && !hasAttr(attrs, "data-sections")) ||
         hasAttr(attrs, "hidden") ||
         classes.some((c) => NOT_IN_CLASS.has(c)),
     });

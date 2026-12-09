@@ -119,3 +119,12 @@ test("a page with no section heading comes back as it was", () => {
   const html = "<p>One</p><h1>Title</h1><h4>Small</h4>";
   assert.equal(linkSections(html), html);
 });
+
+test("a heading in a custom element is left alone, unless the element says its sections are the page's", () => {
+  const html =
+    '<flow-diagram><h2 id="a">A</h2></flow-diagram><flow-catalog data-sections><h2 id="b">B</h2><h3 id="c">C</h3><form><h3 id="d">D</h3></form></flow-catalog>';
+  const out = linkSections(html);
+  assert.equal(out.match(/<section-link/g).length, 2);
+  assert.ok(out.includes(LINK("b", "B")));
+  assert.ok(out.includes(LINK("c", "C")));
+});
