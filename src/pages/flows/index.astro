@@ -121,7 +121,7 @@ const start = START.map(([slug, when]) => ({ flow: flow(slug), when }));
     </div>
   </div>
 
-  <flow-catalog class="wrap fl">
+  <flow-catalog class="wrap fl" data-sections>
     <section class="fl-start" aria-labelledby="start">
       <div class="section-head">
         <h2 id="start">Start with these</h2>
@@ -341,6 +341,16 @@ const start = START.map(([slug, when]) => ({ flow: flow(slug), when }));
         heading.focus({ preventScroll: true });
         heading.scrollIntoView({ block: 'start' });
       });
+      // A link to a section the filters hide clears them, so the section is there to read.
+      const reveal = () => {
+        const id = decodeURIComponent(location.hash.slice(1));
+        const target = id && document.getElementById(id);
+        if (!target || !this.contains(target) || !target.closest('[data-filtered]')) return;
+        clear();
+        filter();
+        target.scrollIntoView({ block: 'start' });
+      };
+      window.addEventListener('hashchange', reveal);
       filter();
       form.hidden = false;
       count.hidden = false;
@@ -466,7 +476,6 @@ const start = START.map(([slug, when]) => ({ flow: flow(slug), when }));
   .fl-start h2,
   .fl-all {
     margin: 0;
-    font-size: 1.6rem;
   }
   .fl-all {
     margin-top: 2rem;
@@ -517,9 +526,10 @@ const start = START.map(([slug, when]) => ({ flow: flow(slug), when }));
     padding-top: 0;
     border-top: 0;
   }
+  /* A group is set as large as the page's h2s, the site's size for a section */
   .fl-group h3 {
     margin: 0;
-    font-size: 1.6rem;
+    font-size: calc(clamp(1.6rem, 3.2vw, 2.2rem) * var(--display-scale));
   }
   .fl-cell {
     display: grid;
@@ -538,7 +548,6 @@ const start = START.map(([slug, when]) => ({ flow: flow(slug), when }));
   }
   .fl-table h2 {
     margin: 0;
-    font-size: 1.6rem;
   }
   .fl-compare-filter:not([hidden]) {
     display: flex;
