@@ -114,14 +114,14 @@ The MCP security guidance has [a rule for this arrangement](https://modelcontext
 Here is the attack with one user and a calendar service.
 
 1. **Alice connects her calendar through the gateway.** The calendar service asks her whether the gateway may read her calendar, and she agrees. It keeps her answer in a cookie.
-2. **An attacker registers a client with the gateway.** Its redirect address is the attacker's own.
-3. **The attacker sends Alice a link.** It starts a sign-in at the gateway for the attacker's client.
+2. **An attacker registers a client with the gateway.** Its redirect address is the attacker’s own.
+3. **The attacker sends Alice a link.** It starts a sign-in at the gateway for the attacker’s client.
 4. **The gateway sends her on to the calendar service, under its one client ID.** The calendar service finds its cookie, skips its consent screen and returns a code to the gateway.
-5. **The gateway sends a code of its own to the attacker's redirect address.** The attacker's client trades it for a token, and can now reach Alice's calendar through the gateway.
+5. **The gateway sends a code of its own to the attacker’s redirect address.** The attacker’s client trades it for a token, and can now reach Alice’s calendar through the gateway.
 
-Alice approved the gateway once, in step 1. Nobody asked her about the attacker's client. The calendar service cannot see which client is behind the gateway, and the gateway did not ask.
+Alice approved the gateway once, in step 1. Nobody asked her about the attacker’s client. The calendar service cannot see which client is behind the gateway, and the gateway did not ask.
 
-The guidance requires the gateway to ask the user itself, on a page of its own, before step 4. That page names the MCP client, lists what it is asking for at the third party, and shows where the code will be sent. The gateway records the approval for that user and that client, and does not treat it as "this user has consented."
+The guidance requires the gateway to ask the user itself, on a page of its own, before step 4. That page names the MCP client, lists what it is asking for at the third party, and shows where the code will be sent. The gateway records the approval for that user and that client, and does not treat it as “this user has consented.”
 
 Two more rules hold that approval in place.
 
