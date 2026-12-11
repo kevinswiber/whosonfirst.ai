@@ -109,11 +109,26 @@ An agent that works as itself, with nobody signed in, is a different case. There
 
 In the third row each user connects a third-party service once, through the gateway, and the gateway stores the refresh token. It is now a token store with a row for every user at every service, and [where the tokens live](/deployments/web-apps/#where-the-tokens-live) on a hosted app applies to it line for line. MCP has a way to send the user to that sign-in in the middle of a tool call: [URL elicitation](/flows/url-elicitation/).
 
-The MCP security guidance has a rule for this arrangement, which it calls an MCP proxy server. The trouble starts when three things are true at once: the gateway signs users in to the third party under one client ID of its own, it accepts any MCP client that registers with it, and the third party remembers that the user has already approved the gateway.
+The MCP security guidance has [a rule for this arrangement](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices), which it calls an MCP proxy server. The trouble starts when three things are true at once: the gateway signs users in to the third party under one client ID of its own, it accepts any MCP client that registers with it, and the third party remembers that the user has already approved the gateway.
 
-An attacker registers a client with the gateway and sends the user a link. The third party recognizes the user, skips its consent screen, and the gateway hands the attacker's client a code. The user approved nothing.
+Here is the attack with one user and a calendar service.
 
-The guidance requires the gateway to ask the user itself, on a page of its own, before it sends them on. That page names the MCP client and shows where the code will be sent. The gateway records the approval for that client, and does not treat it as "this user has consented."
+1. **Alice connects her calendar through the gateway.** The calendar service asks her whether the gateway may read her calendar, and she agrees. It keeps her answer in a cookie.
+2. **An attacker registers a client with the gateway.** Its redirect address is the attacker's own.
+3. **The attacker sends Alice a link.** It starts a sign-in at the gateway for the attacker's client.
+4. **The gateway sends her on to the calendar service, under its one client ID.** The calendar service finds its cookie, skips its consent screen and returns a code to the gateway.
+5. **The gateway sends a code of its own to the attacker's redirect address.** The attacker's client trades it for a token, and can now reach Alice's calendar through the gateway.
+
+Alice approved the gateway once, in step 1. Nobody asked her about the attacker's client. The calendar service cannot see which client is behind the gateway, and the gateway did not ask.
+
+The guidance requires the gateway to ask the user itself, on a page of its own, before step 4. That page names the MCP client, lists what it is asking for at the third party, and shows where the code will be sent. The gateway records the approval for that user and that client, and does not treat it as "this user has consented."
+
+Two more rules hold that approval in place.
+
+- **The redirect address has to match the registered one exactly.**
+- **The gateway stores the `state` value for its request to the third party only after the user approves.** It checks that value when the third party sends the user back, so a link made to skip the consent page is refused there.
+
+**Binding tokens to a key does not close this.** [DPoP](/flows/dpop/) makes a copied token useless to anyone without the client's key. Here the code is sent to the attacker's client, and a token bound to a key would be bound to that client's key. What is missing is the user's decision, and only asking supplies it.
 
 ### Rules at the gateway
 
