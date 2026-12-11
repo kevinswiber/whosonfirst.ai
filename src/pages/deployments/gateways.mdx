@@ -128,8 +128,6 @@ Two more rules hold that approval in place.
 - **The redirect address has to match the registered one exactly.**
 - **The gateway stores the `state` value for its request to the third party only after the user approves.** It checks that value when the third party sends the user back, so a link made to skip the consent page is refused there.
 
-**Binding tokens to a key does not close this.** [DPoP](/flows/dpop/) makes a copied token useless to anyone without the client's key. Here the code is sent to the attacker's client, and a token bound to a key would be bound to that client's key. What is missing is the user's decision, and only asking supplies it.
-
 ### Rules at the gateway
 
 The core MCP specification has no permissions for individual tools. A token that is good for the gateway is good for every tool behind it, until the gateway's own policy says otherwise. That policy is the authorization, so what it reads matters. The [AuthZEN flow](/flows/tool-call-authorization/) shows how a tool service can ask a separate policy service about the exact arguments and enforce its answer.
