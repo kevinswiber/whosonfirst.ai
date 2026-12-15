@@ -139,6 +139,19 @@ test("list_pages and read_page give the guide's own Markdown", async () => {
   await page.context().close();
 });
 
+test("on a page with no canonical link, the site's own addresses are still read", async () => {
+  // /search/ is not indexed, so it names its address only in og:url. The
+  // addresses list_pages gives are the site's own, not this server's.
+  const page = await pageWithRegistry();
+  await open(page, site.url("/search/"));
+  const { pages } = await call(page, "list_pages");
+  const dpop = pages.find((p) => new URL(p.url).pathname === "/flows/dpop/");
+  assert.notEqual(new URL(dpop.url).origin, site.origin);
+  const read = await call(page, "read_page", { path: dpop.url });
+  assert.equal(read.url, dpop.url);
+  await page.context().close();
+});
+
 test("list_flows and list_standards read the published records", async () => {
   const page = await pageWithRegistry();
   await open(page, site.url("/"));

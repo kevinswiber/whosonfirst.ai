@@ -601,12 +601,22 @@ export function registerSiteTools(
   return registered;
 }
 
-/** The site's own origin, from the page's canonical link. */
-function siteOriginOf(doc: Document): string | undefined {
-  const href = doc.querySelector<HTMLLinkElement>(
-    'link[rel="canonical"]',
-  )?.href;
-  return href ? new URL(href).origin : undefined;
+/**
+ * The site's own origin, from the page's canonical link. A page that is not
+ * indexed, as /search/ is not, has none, and names its address in og:url.
+ */
+export function siteOriginOf(
+  doc: Pick<Document, "querySelector">,
+): string | undefined {
+  const href =
+    doc.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ||
+    doc.querySelector<HTMLMetaElement>('meta[property="og:url"]')?.content;
+  if (!href) return undefined;
+  try {
+    return new URL(href).origin;
+  } catch {
+    return undefined;
+  }
 }
 
 /**

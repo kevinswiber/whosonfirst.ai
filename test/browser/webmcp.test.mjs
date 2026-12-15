@@ -34,7 +34,15 @@ test("Chromium runs a tool and gives back what it returned, as JSON", async () =
   const answer = await page.evaluate(async () => {
     const tools = await document.modelContext.getTools();
     const tool = tools.find((t) => t.name === "list_standards");
-    return document.modelContext.executeTool(tool, { name: "9449" });
+    const input = { name: "9449" };
+    // Chrome 158 takes the input as an object, as the draft does. Chrome
+    // 153, the headless shell continuous integration runs, takes it as JSON
+    // text and refuses an object. Either way the tool is given the object.
+    try {
+      return await document.modelContext.executeTool(tool, input);
+    } catch {
+      return document.modelContext.executeTool(tool, JSON.stringify(input));
+    }
   });
   const { standards } = JSON.parse(answer);
   assert.deepEqual(

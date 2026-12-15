@@ -7,6 +7,7 @@ import {
   listedPages,
   pageAddress,
   registerSiteTools,
+  siteOriginOf,
   siteTools,
 } from "../../src/lib/site-tools.ts";
 
@@ -44,6 +45,32 @@ test("an address elsewhere, or of a file, is refused", () => {
     "//example.com/x/",
   ])
     assert.throws(() => pageAddress(address, origin, site), Error, address);
+});
+
+test("the site's own origin is read from the canonical link, or else from og:url", () => {
+  const doc = (found) => ({
+    querySelector: (selector) => found[selector] ?? null,
+  });
+  const canonical = 'link[rel="canonical"]';
+  const ogUrl = 'meta[property="og:url"]';
+  assert.equal(
+    siteOriginOf(
+      doc({
+        [canonical]: { href: `${site}/flows/` },
+        [ogUrl]: { content: "https://other.example/" },
+      }),
+    ),
+    site,
+  );
+  assert.equal(
+    siteOriginOf(doc({ [ogUrl]: { content: `${site}/search/` } })),
+    site,
+  );
+  assert.equal(siteOriginOf(doc({})), undefined);
+  assert.equal(
+    siteOriginOf(doc({ [ogUrl]: { content: "not an address" } })),
+    undefined,
+  );
 });
 
 test("list_pages gives each link of /llms.txt under its heading", () => {
