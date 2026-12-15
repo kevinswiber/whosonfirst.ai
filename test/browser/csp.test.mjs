@@ -30,15 +30,20 @@ describe("no page loads or runs anything its content security policy refuses", {
   test("every page was built", () => {
     assert.ok(built.length > 0, "no page was built");
   });
-  for (const p of built) {
-    test(p.path, async () => {
+  // `built` has the pages with an address, and the page for an address the
+  // site does not have is sent under the same policy
+  for (const path of [...built.map((p) => p.path), "/404.html"]) {
+    test(path, async () => {
       const page = await ctx.newPage();
       const refused = [];
       page.on("console", (m) => {
         if (refusal(m)) refused.push(m.text().slice(0, 160));
       });
-      await page.goto(site.url(p.path), { waitUntil: "networkidle" });
+      const response = await page.goto(site.url(path), {
+        waitUntil: "networkidle",
+      });
       await page.close();
+      assert.equal(response.status(), 200);
       assert.deepEqual(refused, []);
     });
   }
