@@ -5,7 +5,7 @@
 import { strict as assert } from "node:assert";
 import { after, before, describe, test } from "node:test";
 import {
-  axePath,
+  axe,
   device,
   drawAll,
   open,
@@ -167,7 +167,7 @@ describe("every kind of page", { concurrency: true }, () => {
 
             test("axe: no WCAG A/AA violations", async () => {
               await drawAll(page);
-              await page.addScriptTag({ path: axePath });
+              await page.evaluate(axe);
               const violations = await page.evaluate(async () => {
                 const r = await window.axe.run(document, {
                   runOnly: {

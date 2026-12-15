@@ -2,8 +2,13 @@
 // file. The browser tests serve every page with them, and fail on a page that
 // breaks its own content security policy.
 import { strict as assert } from "node:assert";
+import { readdirSync } from "node:fs";
 import { test } from "node:test";
-import { SITE_HEADERS } from "../support/site.mjs";
+import {
+  inlineScripts,
+  scriptHash,
+} from "../../src/integrations/script-hashes.mjs";
+import { file, root, SITE_HEADERS } from "../support/site.mjs";
 
 test("every response carries a content security policy and the headers beside it", () => {
   const csp = SITE_HEADERS["content-security-policy"] ?? "";
@@ -42,4 +47,30 @@ test("the policy names one address at another origin, and only for a script", ()
   assert.deepEqual(outside, [
     "script-src https://static.cloudflareinsights.com/beacon.min.js/",
   ]);
+});
+
+// The browser tests show that every script in the pages is allowed: the policy
+// would refuse one it does not name. They cannot show that nothing else is.
+test("the policy allows the scripts written into the pages, and no other", () => {
+  const [, ...sources] =
+    (SITE_HEADERS["content-security-policy"] ?? "")
+      .split(";")
+      .map((directive) => directive.trim().split(/\s+/))
+      .find(([name]) => name === "script-src") ?? [];
+  const pages = readdirSync(root, { recursive: true }).filter((f) =>
+    f.endsWith(".html"),
+  );
+  assert.ok(pages.includes("404.html"));
+  const written = new Set(
+    pages.flatMap((page) => inlineScripts(file(page)).map(scriptHash)),
+  );
+  assert.ok(written.size > 0, "no script was found in any page");
+  assert.deepEqual(
+    sources.toSorted(),
+    [
+      "'self'",
+      ...written,
+      "https://static.cloudflareinsights.com/beacon.min.js/",
+    ].toSorted(),
+  );
 });

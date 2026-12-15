@@ -19,8 +19,14 @@ import { after, before } from "node:test";
 import { chromium } from "playwright";
 import { root, SITE_HEADERS } from "./site.mjs";
 
-export const axePath = createRequire(import.meta.url).resolve(
-  "axe-core/axe.min.js",
+/**
+ * axe, as source to pass to page.evaluate(). addScriptTag() would write it
+ * into the page as a script of the page's own, and the site's content security
+ * policy refuses one the build did not write.
+ */
+export const axe = readFileSync(
+  createRequire(import.meta.url).resolve("axe-core/axe.min.js"),
+  "utf8",
 );
 
 export const VIEWPORTS = [
