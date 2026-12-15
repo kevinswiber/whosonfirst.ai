@@ -128,6 +128,8 @@ Every page of the guide is also published as Markdown, made from the page as bui
 
 A request for a page that asks for Markdown, with `Accept: text/markdown`, gets the copy at the page’s own address. Each page also names its copy in a `<link rel="alternate" type="text/markdown">`, and `robots.txt` says, in the terms of [contentsignals.org](https://contentsignals.org/), that the site may be indexed, used to answer questions, and used for training.
 
+In a browser that has [WebMCP](https://webmachinelearning.github.io/webmcp/), each page also offers an agent working in it six tools: `search_guide`, `list_pages`, `read_page`, `list_flows`, `list_standards` and `open_page`. They read the same files and the site’s search, and change nothing.
+
 Some ways to put that to work:
 
 **Ask an assistant that can browse.** Give it the index and your situation:

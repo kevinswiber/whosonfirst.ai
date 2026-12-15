@@ -129,6 +129,7 @@ The workflow names each action by commit, not by tag. `.github/dependabot.yml` o
 | `src/pages/data/*.json.ts`             | The site's data as JSON at `/data/`, for a program: what each file holds is in its own opening     |
 | `src/worker.ts`                        | The Worker in front of the pages: sends a page's Markdown copy to a request that asks for it       |
 | `src/lib/markdown-negotiation.ts`      | Reads an `Accept` header as RFC 9110 defines it, and chooses between a page and its copy           |
+| `src/lib/site-tools.ts`                | The tools every page offers an agent in the browser, through WebMCP                                |
 | `cloudflare.config.ts` (Worker config) | Names the Worker, its asset binding and the routes it handles                                      |
 | `src/components/FlowDiagram.astro`     | Sequence diagram and step-through panel; a step narrative on a phone                               |
 | `src/data/verify.ts`                   | “What can the API verify?”: two credentials, four checks, and the wording of each verdict          |
@@ -399,6 +400,19 @@ The workflow can be run by hand from the Actions tab, for every page, or for the
 - `/llms-full.txt` is all of the pages in one file.
 
 The records the pages are built from are also written as JSON, by the routes in `src/pages/data/`: `/data/flows.json`, `/data/standards.json`, `/data/history.json` and `/data/implementations.json`. Each opens the same way, from `src/lib/data-files.ts`: what it holds, the month the data was last checked, the license and where the source is. `/llms.txt` lists them from that opening, in a section of its own. A file says only what its pages say: what is kept for a record's reviewers, such as a source's copied passage, is left out. Any origin may read them, by a rule in `public/_headers`. `test/build/data-files.test.mjs` checks that every reference in them resolves, and `test/worker/negotiation.test.mjs` how they are sent.
+
+**For an agent working in the browser.** Every page offers tools through [WebMCP](https://webmachinelearning.github.io/webmcp/), from `src/lib/site-tools.ts`, which a script in `src/layouts/Base.astro` starts. Each reads what the site already publishes:
+
+| Tool             | What it reads                                                                                                               |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `search_guide`   | `/search?q=…&format=json`, as the search box asks it. Where that does not answer, the names in `/search/quick-matches.json` |
+| `list_pages`     | `/llms.txt`                                                                                                                 |
+| `read_page`      | A page's `index.md`                                                                                                         |
+| `list_flows`     | `/data/flows.json`                                                                                                          |
+| `list_standards` | `/data/standards.json`, narrowed by status, topic or name                                                                   |
+| `open_page`      | Nothing: it opens a page of the site in the tab                                                                             |
+
+None of them changes anything or reaches another origin, and a tool gives addresses on the site's own origin, from the page's canonical link, for citing. The draft has moved where a tool is registered: a tool goes to the first of `navigator.modelContext`, `window.toolManager` and `document.modelContext` that has `registerTool()`, in a shape each of them reads. A browser with none of them runs nothing more. The tools are withdrawn, by aborting their signal, when the page is left, and offered again if the browser brings it back. A page opened ahead of time offers them once it is shown. `test/unit/site-tools.test.mjs` checks how an address is read and how the tools are registered, and `test/browser/site-tools.test.mjs` calls each one on the built site, so a change to the records that a tool reads fails there.
 
 A reader is offered the copy too. The footer of every page that has one links to it, and with the script a button copies it, for pasting into an assistant. On the documentation sites that have published what their readers press, copying the page as Markdown is pressed far more than anything else offered beside it. The button is not printed.
 
