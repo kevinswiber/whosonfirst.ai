@@ -87,8 +87,10 @@ export const refusal = (m) =>
  *   site.origin           where the server listens
  *   site.url(path)        the address of a page on it
  *   site.context(opts)    a new browser context, watched as described above
+ *
+ * `features` names Chromium features to turn on for the file, such as WebMCP.
  */
-export function useBrowser() {
+export function useBrowser({ features = [] } = {}) {
   let server;
   let browser;
   const contexts = new Set();
@@ -118,7 +120,12 @@ export function useBrowser() {
     // hinted text runs a few pixels wider, so a line that just fits on one
     // machine did not on another. No hinting is what phones and Macs draw, and
     // it is the same here and in continuous integration.
-    browser = await chromium.launch({ args: ["--font-render-hinting=none"] });
+    browser = await chromium.launch({
+      args: [
+        "--font-render-hinting=none",
+        ...(features.length ? [`--enable-features=${features.join(",")}`] : []),
+      ],
+    });
   };
   // When a name pattern leaves a file no test to run, Node runs its `after`
   // hook without waiting for `before`. A browser started after that would keep

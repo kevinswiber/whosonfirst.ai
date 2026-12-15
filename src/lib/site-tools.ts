@@ -7,15 +7,15 @@
  * Nothing here changes what a page shows, and a browser without WebMCP runs
  * none of it. src/layouts/Base.astro calls offerSiteTools() on every page.
  *
- * Where a tool is registered has moved as the draft has. The draft of
- * 14 December 2026 registers one with `window.toolManager.registerTool()`,
- * and puts its description and schemas under `naturalLanguageProperties`. The
- * explainer beside it (README.md in webmachinelearning/webmcp) registers one
- * with `document.modelContext.registerTool()`, with those fields on the tool
- * itself, and isitagentready.com looks for tools there or at
- * `navigator.modelContext`. Each tool is registered once, at the first of
- * these the browser has. A dictionary ignores members it does not know, so
- * each tool is given in both shapes.
+ * Where a tool is registered has moved as the draft has. Chrome registers one
+ * with `document.modelContext.registerTool()`, with its description and
+ * schemas on the tool itself, as its guide to the imperative API and the
+ * draft's explainer (README.md in webmachinelearning/webmcp) show. The draft
+ * of 14 December 2026 registers one with `window.toolManager.registerTool()`,
+ * and puts those fields under `naturalLanguageProperties`. isitagentready.com
+ * also looks at `navigator.modelContext`. Each tool is registered once, at the
+ * first of these the browser has, in that order. A dictionary ignores members
+ * it does not know, so each tool is given in both shapes.
  */
 import {
   STATUS_LABEL,
@@ -554,13 +554,13 @@ export function siteTools(context: SiteToolsContext): SiteTool[] {
 /**
  * Where this browser registers a tool, if it has WebMCP. In the draft,
  * `document.modelContext` is where an agent finds tools, and has no
- * registerTool(), so it is passed over there.
+ * registerTool(), so a browser that follows the draft passes over it.
  */
 function registryOf(win: Window): ToolRegistry | undefined {
   const places = [
-    (win.navigator as Navigator & { modelContext?: unknown }).modelContext,
-    (win as Window & { toolManager?: unknown }).toolManager,
     (win.document as Document & { modelContext?: unknown }).modelContext,
+    (win as Window & { toolManager?: unknown }).toolManager,
+    (win.navigator as Navigator & { modelContext?: unknown }).modelContext,
   ];
   return places.find(
     (place): place is ToolRegistry =>

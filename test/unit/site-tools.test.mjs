@@ -125,17 +125,19 @@ const registry = () => {
   };
 };
 
-test("the tools are registered with navigator.modelContext, in both shapes", () => {
-  const navigator = registry();
+test("the tools are registered with document.modelContext first, in both shapes", () => {
+  const document = registry();
   const toolManager = registry();
+  const navigator = registry();
   const controller = new AbortController();
   const names = registerSiteTools(
     controller.signal,
-    fakeWindow({ navigator, window: toolManager }),
+    fakeWindow({ document, window: toolManager, navigator }),
   );
   assert.equal(names.length, 6);
   assert.equal(toolManager.calls.length, 0, "registered once, not twice");
-  const { tool, options } = navigator.calls[0];
+  assert.equal(navigator.calls.length, 0, "registered once, not twice");
+  const { tool, options } = document.calls[0];
   assert.equal(options.signal, controller.signal);
   assert.equal(tool.name, "search_guide");
   assert.equal(typeof tool.execute, "function");
@@ -148,19 +150,24 @@ test("the tools are registered with navigator.modelContext, in both shapes", () 
   assert.equal(nl.name, undefined);
 });
 
-test("window.toolManager is used where the browser has only it", () => {
+test("window.toolManager comes next, and navigator.modelContext last", () => {
   const toolManager = registry();
+  const navigator = registry();
   registerSiteTools(
     new AbortController().signal,
-    fakeWindow({ window: toolManager }),
+    fakeWindow({ window: toolManager, navigator }),
   );
   assert.equal(toolManager.calls.length, 6);
+  assert.equal(navigator.calls.length, 0);
+  const alone = registry();
+  registerSiteTools(
+    new AbortController().signal,
+    fakeWindow({ navigator: alone }),
+  );
+  assert.equal(alone.calls.length, 6);
 });
 
-test("document.modelContext is used where the browser has only it", () => {
-  const document = registry();
-  registerSiteTools(new AbortController().signal, fakeWindow({ document }));
-  assert.equal(document.calls.length, 6);
+test("a document.modelContext with no registerTool is passed over", () => {
   const toolManager = registry();
   registerSiteTools(
     new AbortController().signal,
@@ -169,7 +176,7 @@ test("document.modelContext is used where the browser has only it", () => {
   assert.equal(
     toolManager.calls.length,
     6,
-    "a document.modelContext with no registerTool is passed over",
+    "as in the draft, where it is where an agent finds tools",
   );
 });
 

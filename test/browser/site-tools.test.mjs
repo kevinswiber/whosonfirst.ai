@@ -1,7 +1,8 @@
 // The tools a page offers an agent through WebMCP, on the built site. Chromium
-// here has no WebMCP, so each test gives the page a registry of its own before
-// its scripts run, as navigator.modelContext or as window.toolManager, and
-// calls the tools the page registered with it.
+// here runs without WebMCP, so each test gives the page a registry of its own
+// before its scripts run, as document.modelContext or as window.toolManager,
+// and calls the tools the page registered with it. webmcp.test.mjs runs them
+// through Chromium's own WebMCP.
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { open, useBrowser } from "../support/browser.mjs";
@@ -17,8 +18,8 @@ function giveRegistry(where) {
       registered.push({ tool, signal: options?.signal });
     },
   };
-  if (where === "navigator")
-    Object.defineProperty(Navigator.prototype, "modelContext", {
+  if (where === "document")
+    Object.defineProperty(Document.prototype, "modelContext", {
       value: registry,
       configurable: true,
     });
@@ -33,7 +34,7 @@ function giveRegistry(where) {
   };
 }
 
-async function pageWithRegistry(where = "navigator") {
+async function pageWithRegistry(where = "document") {
   const ctx = await site.context();
   await ctx.addInitScript(giveRegistry, where);
   return ctx.newPage();
@@ -42,7 +43,7 @@ async function pageWithRegistry(where = "navigator") {
 const call = (page, name, input = {}) =>
   page.evaluate(([n, i]) => window.__call(n, i), [name, input]);
 
-test("every page registers its tools with navigator.modelContext on load", async () => {
+test("every page registers its tools with document.modelContext on load", async () => {
   const page = await pageWithRegistry();
   for (const path of ["/", "/flows/dpop/", "/standards/", "/search/"]) {
     await open(page, site.url(path));
