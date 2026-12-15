@@ -381,8 +381,14 @@ const preloadFonts = [plexSans400, plexSans600, plexMono500, plexMono600];
           const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
           const picked = localStorage.getItem('theme');
           if (picked !== 'light' && picked !== 'dark') return;
-          if (picked === system) localStorage.removeItem('theme');
-          else document.documentElement.dataset.theme = picked;
+          if (picked === system) return localStorage.removeItem('theme');
+          document.documentElement.dataset.theme = picked;
+          // The browser's own bar takes the first of these that applies. The two
+          // above follow the system, so the picked theme's color goes before them.
+          const own = document.querySelector(`meta[name="theme-color"][media*="${picked}"]`);
+          const bar = own.cloneNode();
+          bar.removeAttribute('media');
+          document.querySelector('meta[name="theme-color"]').before(bar);
         } catch {}
       })();
     </script>
@@ -703,8 +709,20 @@ const preloadFonts = [plexSans400, plexSans600, plexMono500, plexMono600];
       const root = document.documentElement;
       const dark = window.matchMedia('(prefers-color-scheme: dark)');
       const system = () => (dark.matches ? 'dark' : 'light');
+      // The bar a browser draws around the page, in the picked theme's color. With
+      // none picked the two that follow the system are left to it. The script in
+      // the head does the same before the first paint.
+      const colorBar = (picked?: string) => {
+        document.querySelector('meta[name="theme-color"]:not([media])')?.remove();
+        const own = picked && document.querySelector<HTMLMetaElement>(`meta[name="theme-color"][media*="${picked}"]`);
+        if (!own) return;
+        const bar = own.cloneNode() as HTMLMetaElement;
+        bar.removeAttribute('media');
+        document.querySelector('meta[name="theme-color"]')!.before(bar);
+      };
       const follow = () => {
         delete root.dataset.theme;
+        colorBar();
         try {
           localStorage.removeItem('theme');
         } catch {}
@@ -713,6 +731,7 @@ const preloadFonts = [plexSans400, plexSans600, plexMono500, plexMono600];
         const next = (root.dataset.theme ?? system()) === 'dark' ? 'light' : 'dark';
         if (next === system()) return follow();
         root.dataset.theme = next;
+        colorBar(next);
         try {
           localStorage.setItem('theme', next);
         } catch {}
