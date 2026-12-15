@@ -9,6 +9,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { standards } from "../../src/data/standards.ts";
 import { KIND_LABEL, spellDate } from "../../src/lib/history.ts";
+import { madeFrom } from "../../src/lib/page-sources.ts";
 import { faults, kind } from "../support/mermaid.mjs";
 import {
   attr,
@@ -493,14 +494,18 @@ test("a page's date in the sitemap is the one in its structured data and in its 
 // A record's page shows the day its evidence was reviewed. That is one fact
 // and the day the page last changed is another, so it gives both, and a
 // review cannot be later than the last change to the record that carries it.
-test("where pages are dated, a record's page says when it last changed as well as when its evidence was reviewed", () => {
+// The footer links to the history of the file that change was made in, which
+// is one of those the page is made from: the records, or the flow whose
+// parties it names, whichever changed later.
+test("where pages are dated, a record's page says when it last changed as well as when its evidence was reviewed", (t) => {
   const changedOn = (p) =>
     /This page last changed <time datetime="([^"]*)"/.exec(p.html)?.[1];
   const records = indexed.filter((p) =>
     /^\/implementations\/[^/]+\/$/.test(p.path),
   );
   assert.ok(records.length > 1);
-  if (!indexed.some(changedOn)) return; // a build without the history dates nothing
+  if (!indexed.some(changedOn))
+    return t.skip("this build was made without the history, and has no dates");
   const wrong = [];
   for (const p of records) {
     const changed = changedOn(p);
@@ -513,13 +518,18 @@ test("where pages are dated, a record's page says when it last changed as well a
     // a review is dated by its day alone, wherever it was made, so a day's grace
     else if (Date.parse(reviewed) - Date.parse(changed) > 24 * 60 * 60 * 1000)
       wrong.push(`${p.path} (reviewed ${reviewed}, after it last changed)`);
-    if (
-      changed &&
-      !/\(<a href="[^"]*\/commits\/main\/src\/data\/implementations\/records\.ts"/.test(
+    // a record's page is made from the same files whatever else the site holds
+    const sources = madeFrom(p.path, { records: [] }).map(
+      (source) => source.split("#")[0],
+    );
+    const linked =
+      /This page last changed <time[^>]*>[^<]*<\/time> \(<a href="[^"]*\/commits\/main\/([^"]*)"/.exec(
         p.html,
-      )
-    )
-      wrong.push(`${p.path} (does not link to the history of the records)`);
+      )?.[1];
+    if (changed && !sources.includes(linked))
+      wrong.push(
+        `${p.path} (links to the history of ${linked ?? "nothing"}, not of ${sources.join(" or ")})`,
+      );
   }
   assert.deepEqual(some(wrong), []);
 });

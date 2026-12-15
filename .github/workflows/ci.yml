@@ -61,8 +61,11 @@ jobs:
     # The build and the checks take about two minutes between them.
     timeout-minutes: 10
     steps:
+      # The whole history, as the release checks it out: a shallow clone cannot
+      # date a page, and the checks of the dates are then passed over.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
