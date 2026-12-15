@@ -5,11 +5,26 @@ import { test } from "node:test";
 import { publishProfile } from "../../src/data/implementations/model.ts";
 import { entriesFor } from "../../src/data/implementations/names.ts";
 import { profiles } from "../../src/data/implementations/records.ts";
-import { open, useBrowser } from "../support/browser.mjs";
+import {
+  open as arrive,
+  drawAll,
+  frames,
+  useBrowser,
+} from "../support/browser.mjs";
 import { FLOWS } from "../support/site.mjs";
 
 const site = useBrowser();
 const records = ".evidence-record:visible";
+
+/**
+ * Opens a page with every record of the directory laid out: these tests ask
+ * which records and entries it shows, and not when the browser lays one out.
+ * The test of what is put off opens the page as it is, with `arrive`.
+ */
+const open = async (page, url) => {
+  await arrive(page, url);
+  await drawAll(page);
+};
 
 test("the compact directory, full record and flow guide connect without JavaScript", async (t) => {
   const ctx = await site.context({ javaScriptEnabled: false });
@@ -839,6 +854,51 @@ test("a flow fragment reveals a record excluded by saved filters", async (t) => 
   assert.equal(new URL(page.url()).search, "");
   assert.equal(new URL(page.url()).hash, "#dpop");
 });
+
+// A record out of the window is not laid out until the reader comes near, so
+// the ones above a link's target have only an estimated height when it is followed.
+for (const viewport of [
+  { width: 1280, height: 900 },
+  { width: 390, height: 844 },
+])
+  test(`${viewport.width}px: a link to a record far down the directory lands on it, and print draws them all`, async (t) => {
+    const ctx = await site.context({ viewport, reducedMotion: "reduce" });
+    t.after(() => ctx.close());
+    const page = await ctx.newPage();
+    await arrive(page, site.url("/implementations/"));
+    const drawn = () =>
+      page.$$eval(".evidence-record", (all) =>
+        all.map((el) =>
+          el.firstElementChild.checkVisibility({ contentVisibilityAuto: true }),
+        ),
+      );
+    assert.ok((await drawn()).includes(false), "every record is laid out");
+    const id = await page
+      .locator(".evidence-record")
+      .nth(-2)
+      .getAttribute("id");
+    const gap = () =>
+      page.evaluate(
+        (id) =>
+          document.getElementById(id).getBoundingClientRect().top -
+          document.querySelector(".site-header").getBoundingClientRect().bottom,
+        id,
+      );
+    const lands = async (how) => {
+      await frames(page);
+      const at = await gap();
+      assert.ok(at >= 0 && at < 48, `${how}: ${at}px below the header`);
+    };
+    await page.evaluate((id) => {
+      location.hash = id;
+    }, id);
+    await lands("from the top of the page");
+    await arrive(page, site.url(`/implementations/?from=elsewhere#${id}`));
+    await lands("from another page");
+    await page.emulateMedia({ media: "print" });
+    await frames(page);
+    assert.ok(!(await drawn()).includes(false), "print leaves a record out");
+  });
 
 // A specification from outside the flow, named in an entry, previews its
 // tracker entry and leads to it, with or without scripts.

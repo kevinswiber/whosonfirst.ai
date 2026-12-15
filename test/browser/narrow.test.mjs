@@ -5,7 +5,7 @@
 // its own credentials, labels and figures.
 import { strict as assert } from "node:assert";
 import { after, before, describe, test } from "node:test";
-import { open, useBrowser } from "../support/browser.mjs";
+import { drawAll, open, useBrowser } from "../support/browser.mjs";
 import { sideways } from "../support/measure.mjs";
 import { FLOWS, LESSONS, PAGES } from "../support/site.mjs";
 
@@ -32,6 +32,7 @@ describe(`no sideways overflow at ${NARROW.width}px`, () => {
   for (const path of NARROW_PAGES) {
     test(path, async () => {
       await open(page, site.url(path));
+      await drawAll(page);
       const over = await page.evaluate(sideways);
       assert.ok(over.by <= 0, `${over.by}px: ${over.what}`);
     });

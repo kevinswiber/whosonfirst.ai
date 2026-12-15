@@ -1,5 +1,6 @@
 // The color theme follows the system setting, live, and a theme picked with
-// the footer button lasts only until the system setting next changes.
+// the footer button lasts only until the system setting next changes. The color
+// a browser draws its own bar in is the page's background all the while.
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { frames, open, useBrowser } from "../support/browser.mjs";
@@ -21,14 +22,21 @@ test("theme follows the system setting, and a picked theme ends when it changes"
       const [r, g, b] = getComputedStyle(document.body)
         .backgroundColor.match(/[\d.]+/g)
         .map(Number);
+      // a browser takes the first that applies
+      const bar = [
+        ...document.querySelectorAll('meta[name="theme-color"]'),
+      ].find((m) => !m.media || matchMedia(m.media).matches);
       return {
         dark: r + g + b < 384,
+        page: `#${[r, g, b].map((n) => n.toString(16).padStart(2, "0")).join("")}`,
+        bar: bar?.content,
         picked: document.documentElement.dataset.theme ?? null,
         stored: localStorage.getItem("theme"),
       };
     });
     const ok =
       got.dark === want.dark &&
+      got.bar === got.page &&
       got.picked === want.picked &&
       got.stored === want.picked;
     if (!ok) steps.push(`${name}: ${JSON.stringify(got)}`);
@@ -41,6 +49,10 @@ test("theme follows the system setting, and a picked theme ends when it changes"
   await step("button on a light system", { dark: true, picked: "dark" });
   await page.reload({ waitUntil: "load" });
   await step("reload keeps the choice", { dark: true, picked: "dark" });
+  await page.click("button.theme");
+  await step("button again: page follows", { dark: false, picked: null });
+  await page.click("button.theme");
+  await step("button a third time", { dark: true, picked: "dark" });
   await page.emulateMedia({ colorScheme: "dark" });
   await step("system changes to dark: choice dropped", {
     dark: true,
