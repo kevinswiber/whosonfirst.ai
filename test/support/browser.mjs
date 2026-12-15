@@ -173,3 +173,18 @@ export async function open(page, url) {
   await page.evaluate(() => document.fonts.ready);
   if (!scriptless.has(page.context())) await frames(page);
 }
+
+/**
+ * Lays out the whole of a page, with what the browser has put off until the
+ * reader comes near (`content-visibility: auto`). What is put off is hidden to
+ * Playwright at one moment and visible at the next, axe does not read its
+ * colors, and a line too wide for it is cut off and widens nothing. So a test
+ * of everything on a page asks for this first. Asking twice does no harm.
+ */
+export const drawAll = (page) =>
+  // addStyleTag() waits for an event that never comes where scripts are off
+  page.evaluate(() => {
+    const style = document.createElement("style");
+    style.textContent = "* { content-visibility: visible !important }";
+    document.head.append(style);
+  });

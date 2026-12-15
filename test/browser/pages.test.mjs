@@ -7,6 +7,7 @@ import { after, before, describe, test } from "node:test";
 import {
   axePath,
   device,
+  drawAll,
   open,
   THEMES,
   useBrowser,
@@ -155,6 +156,7 @@ describe("every kind of page", { concurrency: true }, () => {
 
             test("no sideways overflow", async () => {
               await line();
+              await drawAll(page);
               const overflow = await page.evaluate(
                 () =>
                   document.documentElement.scrollWidth -
@@ -164,6 +166,7 @@ describe("every kind of page", { concurrency: true }, () => {
             });
 
             test("axe: no WCAG A/AA violations", async () => {
+              await drawAll(page);
               await page.addScriptTag({ path: axePath });
               const violations = await page.evaluate(async () => {
                 const r = await window.axe.run(document, {

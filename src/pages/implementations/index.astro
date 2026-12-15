@@ -638,6 +638,18 @@ const partiesOf = (entry: (typeof groups)[number]["entries"][number]) =>
     border-radius: var(--radius);
     overflow-wrap: anywhere;
   }
+  /* The records are long, and most are far below the window. A browser leaves one
+     it is not showing until the reader comes near, and holds a place for it: about
+     what a record comes to, in a wide window and on a phone. On paper all are drawn. */
+  @media screen {
+    .evidence-record {
+      content-visibility: auto;
+      contain-intrinsic-size: auto none auto 88rem;
+    }
+  }
+  @media screen and (max-width: 40rem) {
+    .evidence-record { contain-intrinsic-size: auto none auto 130rem; }
+  }
   .evidence-record:target {
     border-color: var(--accent);
     box-shadow: 4px 4px 0 var(--accent-soft);
