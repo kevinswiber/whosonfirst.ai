@@ -720,6 +720,10 @@ const preloadFonts = [plexSans400, plexSans600, plexMono500, plexMono600];
         bar.removeAttribute('media');
         document.querySelector('meta[name="theme-color"]')!.before(bar);
       };
+      const show = (picked: string) => {
+        root.dataset.theme = picked;
+        colorBar(picked);
+      };
       const follow = () => {
         delete root.dataset.theme;
         colorBar();
@@ -730,13 +734,31 @@ const preloadFonts = [plexSans400, plexSans600, plexMono500, plexMono600];
       document.querySelector<HTMLButtonElement>('.theme')?.addEventListener('click', () => {
         const next = (root.dataset.theme ?? system()) === 'dark' ? 'light' : 'dark';
         if (next === system()) return follow();
-        root.dataset.theme = next;
-        colorBar(next);
+        show(next);
         try {
           localStorage.setItem('theme', next);
         } catch {}
       });
-      dark.addEventListener('change', follow);
+      // The choice is the site's and not one page's, so a page drawn before it was
+      // made, or before it was dropped, reads it again: in another tab, when the
+      // button is pressed in this one; when Back brings a page back as it was left;
+      // and when a page loaded ahead of the press is opened. The system setting
+      // changing is read the same way: a choice that now agrees with it is over,
+      // and one that does not was made since.
+      const reread = () => {
+        let kept: string | null = null;
+        try {
+          kept = localStorage.getItem('theme');
+        } catch {}
+        if ((kept !== 'light' && kept !== 'dark') || kept === system()) follow();
+        else show(kept);
+      };
+      dark.addEventListener('change', reread);
+      window.addEventListener('storage', reread);
+      window.addEventListener('pageshow', (e) => {
+        if (e.persisted) reread();
+      });
+      document.addEventListener('prerenderingchange', reread);
 
       // Glossary terms and RFC numbers in running text. Each is a link to its entry,
       // in the glossary or the standards tracker, that carries what it is with it. Hover or keyboard focus previews the definition where
