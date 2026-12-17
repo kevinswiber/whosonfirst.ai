@@ -20,6 +20,7 @@ import {
 const TYPED_NAMES = [
   ["mutual TLS", 5],
   ["RFC9728", 1],
+  ["RFC10092", 1],
   ["OAuth2.1", 4],
   ["CIMD", 1],
   ["DPoP", 4],
@@ -30,6 +31,7 @@ const TYPED_NAMES = [
   ["PAR", 1],
   ["RAR", 1],
   ["device flow", 1],
+  ["draft-ietf-oauth-identity-chaining", 1],
 ];
 
 const site = useBrowser();

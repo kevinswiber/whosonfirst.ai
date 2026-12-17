@@ -213,4 +213,19 @@ export const events: HistoryEvent[] = [
       date: "2026-11-02",
     },
   },
+  {
+    entry: "identity-chaining",
+    kind: "publication",
+    date: "2026-12-16",
+    recorded: "2026-12-17",
+    summary:
+      "Published as RFC 10092, a Proposed Standard, from draft-ietf-oauth-identity-chaining-17.",
+    standing: "Published as a Proposed Standard.",
+    status: "rfc",
+    source: history("draft-ietf-oauth-identity-chaining"),
+    version: {
+      label: "RFC 10092",
+      url: "https://www.rfc-editor.org/rfc/rfc10092",
+    },
+  },
 ];
