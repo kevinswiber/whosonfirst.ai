@@ -18,7 +18,7 @@ export interface Term {
 export const glossary: Term[] = [
   {
     term: "AAuth",
-    standard: "aauth-hardt",
+    standard: "aauth-openid",
     def: "A draft protocol, separate from OAuth, for agents with their own signing keys and signed requests. Depending on the access mode, an API learns the agent’s identity or accepts a person server’s assertion about the user. An unrelated OAuth draft shares the name.",
     see: { href: "/flows/aauth/", label: "AAuth" },
   },

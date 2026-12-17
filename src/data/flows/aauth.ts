@@ -1,7 +1,7 @@
 import type { Flow } from "../types";
 
-// Reference: AAuth e287b1e, protocol -11; HTTP Signature Keys -09.
-// Review and step-to-source map: docs/reviews/aauth-2026-11-12.md.
+// Reference: AAuth Protocol 1.0 Draft 00 and OpenID Signature Keys 1.0 Draft 01.
+// Review and step-to-source map: docs/reviews/aauth-2026-12-17.md.
 // This is one PS authorization scenario, not a composite of access modes.
 export const aauth: Flow = {
   slug: "aauth",
@@ -9,14 +9,14 @@ export const aauth: Flow = {
   short: "AAuth",
   group: "human-present",
   human: "reachable",
-  maturity: "experimental",
+  maturity: "emerging",
   tagline:
     "An agent proves which person it acts for, obtains their consent, and signs its request. The API still decides what to allow.",
   summary: `Alice asks an assistant to read her calendar. An **agent provider** names the agent, a **person server (PS)** represents Alice, and the **calendar API** enforces access to her data.
 
 AAuth is a separate protocol from OAuth. An unrelated individual draft, [draft-rosenberg-oauth-aauth](/standards/#aauth-rosenberg), also uses the name: it extends OAuth, and this page does not use it. This page follows **PS authorization**, one of its five resource access modes. The API has no separate access server: it accepts identity and consent from Alice’s person server, then applies its own policy.
 
-The diagram follows the last full IETF protocol, draft-hardt-oauth-aauth-protocol-11, with HTTP Signature Keys -09. Development has moved to the [OpenID AAuth working group’s drafts](/standards/aauth-openid/); this diagram has not been re-reviewed against them.`,
+The diagram follows [AAuth Protocol 1.0 Draft 00](/standards/aauth-openid/) and [OpenID Signature Keys 1.0 Draft 01](/standards/signature-keys-openid/). Both are working group drafts at the OpenID Foundation.`,
   fits: [
     "Exploring agents that encounter APIs without being registered as clients at each one.",
     "Understanding what a user-chosen person server asserts, and what an API must still enforce.",
@@ -115,9 +115,9 @@ The diagram follows the last full IETF protocol, draft-hardt-oauth-aauth-protoco
       kind: "resp",
       label: "Agent token",
       title: "The provider signs the agent’s identity",
-      body: `The provider issues an **agent token** with \`typ: aa-agent+jwt\`. Its signature binds the agent identifier to \`cnf.jwk\`, the agent’s public key. The provider’s signing key is separate from the agent’s key. The recommended lifetime is at most 24 hours. The required \`ps\` claim names Alice’s person server.
+      body: `The provider issues an **agent token** with \`typ: aa-agent+jwt\`. Its signature binds the agent identifier to \`cnf.jwk\`, the agent’s public key. The provider’s signing key is separate from the agent’s key. The recommended lifetime is at most 24 hours. The optional \`ps\` claim names Alice’s person server. The API learns which server actually vouched for Alice from the issuer of her verified person token in step 9.
 
-The listing shows the decoded JWT header and payload.`,
+The listing shows the decoded JWT header and payload. The agent can rotate its request-signing key and keep its identifier while its enrollment key stays the same.`,
       code: {
         lang: "json",
         text: `{
@@ -186,9 +186,9 @@ Host: calendar.example`,
       kind: "back",
       label: "Ask for a person token",
       title: "The agent asks for a person token for this API",
-      body: `The agent reads the PS’s metadata at \`https://ps.example/.well-known/aauth-person.json\` and checks its \`issuer\`. The metadata supplies \`person_token_endpoint\` and \`auth_token_endpoint\`, here \`/person\` and \`/token\`.
+      body: `The agent reads the PS’s metadata at \`https://ps.example/.well-known/aauth-person.json\` and checks its \`issuer\`. The metadata gives two HTTPS URLs, \`https://ps.example/person\` for \`person_token_endpoint\` and \`https://ps.example/token\` for \`auth_token_endpoint\`.
 
-The request names the calendar API as the token’s audience. \`Signature-Key\` carries the **agent token**; the agent signs with its own private key. \`Signature-Input\` lists the signed components, and \`Signature\` carries the result. Body-bearing requests to the PS must cover \`content-digest\` and \`content-type\`, in addition to method, authority, path and signature-key.`,
+The request names the calendar API as the token’s audience. The PS accepts the agent’s capabilities in the JSON body. The API takes them in a header in step 8. \`Signature-Key\` carries the **agent token**; the agent signs with its own private key. \`Signature-Input\` lists the signed components, and \`Signature\` carries the result. Body-bearing requests to the PS must cover \`content-digest\` and \`content-type\`, in addition to method, authority, path and signature-key.`,
       code: {
         lang: "http",
         text: `POST /person HTTP/1.1
@@ -209,7 +209,7 @@ Signature: sig=:SIGNATURE_BYTES:
       kind: "resp",
       label: "Person token for this API",
       title: "The person server identifies Alice to this API",
-      body: `The PS verifies the provider’s signature on the agent token and the agent’s HTTP signature. It checks the existing agent–person binding and resource approval, so it can answer immediately.
+      body: `The PS verifies the provider’s signature on the agent token and checks the agent’s HTTP signature with the public key in that token. It recognizes the agent by its provider and agent identifier. It checks the existing agent–person binding and resource approval, so it can answer immediately.
 
 The response contains \`person_token\` and \`expires_in\`. In the decoded JWT below, \`typ\` is \`aa-person+jwt\`, \`aud\` names this API, \`sub\` is Alice’s directed identifier there, and \`cnf.jwk\` is the agent’s public key. It carries no scope or account claim. Its lifetime is at most one hour and cannot exceed the agent token’s expiry.`,
       code: {
@@ -247,16 +247,17 @@ The response contains \`person_token\` and \`expires_in\`. In the decoded JWT be
       kind: "back",
       label: "Signed request, person token",
       title: "The agent calls the API as Alice’s agent",
-      body: `The agent signs \`GET /events\` with its private key and presents the **person token** in \`Signature-Key\`. The API receives the PS’s assertion about Alice, but no agent identifier.
+      body: `The agent signs \`GET /events?week=next\` with its private key and presents the **person token** in \`Signature-Key\`. The signature must cover \`@query\` as well as \`@path\` because the URL includes \`?week=next\`. The API receives the PS’s assertion about Alice, but no agent identifier.
 
 \`AAuth-Capabilities: interaction\` says the agent can direct Alice to a consent page.`,
       code: {
         lang: "http",
-        text: `GET /events HTTP/1.1
+        text: `GET /events?week=next HTTP/1.1
 Host: calendar.example
 AAuth-Capabilities: interaction
 Signature-Key: sig=jwt;jwt="PERSON_TOKEN"
-Signature-Input: sig=("@method" "@authority" "@path" "signature-key");created=1794268801
+Signature-Input: sig=("@method" "@authority" "@path" "@query"
+  "signature-key");created=1794268801
 Signature: sig=:SIGNATURE_BYTES:`,
       },
     },
@@ -266,7 +267,7 @@ Signature: sig=:SIGNATURE_BYTES:`,
       kind: "resp",
       label: "401 with a resource token",
       title: "The API says what it needs, in a token of its own",
-      body: `The API verifies the person token’s type, issuer signature, expiry, audience and key binding, and verifies the HTTP signature. This endpoint also requires consent for \`calendar.read\`, so it does not return her events yet.
+      body: `The API checks the person token’s type and metadata name, verifies the issuer’s signature and checks expiry, audience and key binding. It verifies the HTTP signature with the bound key. The pair \`(iss, sub)\` identifies Alice here. This endpoint also requires consent for \`calendar.read\`, so it does not return her events yet.
 
 It responds with \`401 Unauthorized\` and \`AAuth-Requirement: requirement=auth-token; resource-token="RESOURCE_TOKEN"\`. The API signs this resource token, decoded below, with its own issuer key. It describes the requested access.
 
@@ -301,7 +302,7 @@ It responds with \`401 Unauthorized\` and \`AAuth-Requirement: requirement=auth-
       kind: "self",
       label: "Verify API challenge",
       title: "The agent checks what it will ask Alice to approve",
-      body: "Before forwarding the challenge, the agent verifies the resource token’s JWT signature and expiry. Its issuer must be the API just called, `agent_jkt` must match the agent’s own key, and `ps`, `sub` and `presented_jti` must match the person server and person token used on that call. A mismatched challenge is rejected; it is not sent on as a request for consent.",
+      body: "Before forwarding the challenge, the agent checks the resource token’s type, metadata name, issuer signature and expiry. Its issuer must be the API just called, `agent_jkt` must match the agent’s own key, and `ps`, `sub` and `presented_jti` must match the person server and person token used on that call. A mismatched challenge is rejected; it is not sent on as a request for consent.",
     },
     {
       from: "agent",
@@ -338,13 +339,13 @@ Signature: sig=:SIGNATURE_BYTES:
       kind: "resp",
       label: "202: the user must approve",
       title: "The person server answers: not yet",
-      body: `The PS verifies the resource token’s type, API signature and expiry. It checks that \`aud\` and \`ps\` name itself and \`agent_jkt\` matches the requesting agent’s key. It verifies \`presented_token\` too: its audience must be the API, its key must match, and its \`jti\`, issuer and subject must match the resource token’s \`presented_jti\`, \`ps\` and \`sub\`.
+      body: `The PS checks the agent token and request signature again. It verifies the resource token’s type, metadata name, API signature and expiry. It checks that \`aud\` and \`ps\` name itself and \`agent_jkt\` matches the requesting agent’s key. It verifies \`presented_token\` too: its audience must be the API, its key must match, and its \`jti\`, issuer and subject must match the resource token’s \`presented_jti\`, \`ps\` and \`sub\`.
 
-The PS needs Alice’s consent, so it returns \`202 Accepted\`. The agent polls the pending URL in \`Location\`; Alice visits the interaction \`url\` with its \`code\`. The pending URL must have the PS’s origin. The code links Alice’s visit to this request; it does not approve access.`,
+The PS needs Alice’s consent, so it returns \`202 Accepted\`. The agent polls the pending URL in \`Location\`; Alice visits the interaction \`url\` with its \`code\`. The pending URL must be unguessable and have the PS’s origin. The single-use code links Alice’s visit to this request. Only her authenticated decision can approve access.`,
       code: {
         lang: "http",
         text: `HTTP/1.1 202 Accepted
-Location: /pending/f7a3b9c
+Location: /pending/f7a3b9c90c4a469388b474df3db220ae
 Retry-After: 5
 Cache-Control: no-store
 AAuth-Requirement: requirement=interaction;
@@ -361,7 +362,7 @@ Content-Type: application/json
       kind: "oob",
       label: "Link and code",
       title: "The agent sends Alice to her person server",
-      body: `This PS advertises no \`interaction_endpoint\`, so the agent uses the direct-interaction fallback: it sends Alice the URL and code through its existing channel to her. The person server’s page must show the full request so Alice can recognize a link to someone else’s request.`,
+      body: `This PS advertises no \`interaction_endpoint\`, so the agent uses the direct-interaction fallback: it sends Alice the URL and code through its existing channel to her. Alice compares the code and checks that the page describes her own request. The PS generates the code from at least eight random Crockford base32 symbols. The grouping hyphen is optional.`,
       code: {
         lang: "text",
         text: "To approve, open https://ps.example/interact?code=A1B2-C3D4",
@@ -373,7 +374,7 @@ Content-Type: application/json
       kind: "front",
       label: "Sign in, read, approve",
       title: "Alice decides at her person server",
-      body: `Alice signs in to her person server. The page identifies the agent asking for access and shows **Example Calendar** and its scope description, “Read your calendar events”, from the API’s metadata. It presents the agent’s justification separately, marked as the agent’s claim. The PS must not decide on that justification alone when the API describes the access.
+      body: `Alice signs in to her person server. The page identifies the agent asking for access and shows **Example Calendar** and its scope description, “Read your calendar events”, from the API’s metadata. It sanitizes the agent’s justification before displaying it separately, marked as the agent’s claim. The PS must not decide on that justification alone when the API describes the access.
 
 Alice approves or refuses on the person server’s page. The agent does not control that page.`,
     },
@@ -385,12 +386,12 @@ Alice approves or refuses on the person server’s page. The agent does not cont
       title: "The agent polls",
       body: `The agent sends signed \`GET\` requests to the pending URL, using its agent token and respecting \`Retry-After\`. It does not resend the original POST body. The PS verifies the requesting agent on every poll.
 
-While the decision is pending the PS returns \`202\`. A body with \`status: "interacting"\` means Alice has arrived: stop prompting her, but keep polling. A non-\`202\` response ends this polling exchange.
+While the decision is pending the PS returns \`202\` with \`Location\`. A body with \`status: "interacting"\` means Alice has arrived. Stop prompting her, but keep polling. A \`202\` without \`Location\` is a result and ends polling. On \`429\`, increase the polling interval by five seconds.
 
 The auth token returns through polling, not through Alice’s browser.`,
       code: {
         lang: "http",
-        text: `GET /pending/f7a3b9c HTTP/1.1
+        text: `GET /pending/f7a3b9c90c4a469388b474df3db220ae HTTP/1.1
 Host: ps.example
 Signature-Key: sig=jwt;jwt="AGENT_TOKEN"
 Signature-Input: sig=("@method" "@authority" "@path" "signature-key");created=1794268890
@@ -451,15 +452,15 @@ The token’s lifetime is at most one hour. It must expire no later than either 
       title: "The agent calls again, with the auth token",
       body: `The agent retries step 8 with the **auth token** in \`Signature-Key\`. It signs again with the same private key and a fresh \`created\` time. Replacing the person token without signing again would invalidate the request signature, which covers \`signature-key\`.
 
-This request has no body or query string.`,
+The signature covers \`?week=next\` again. That limits this request to next week. The grant itself still covers \`calendar.read\`.`,
       code: {
         lang: "http",
-        text: `GET /events HTTP/1.1
+        text: `GET /events?week=next HTTP/1.1
 Host: calendar.example
 AAuth-Capabilities: interaction
 Signature-Key: sig=jwt;jwt="AUTH_TOKEN"
-Signature-Input: sig=("@method" "@authority" "@path" "signature-key");
-  created=1794268891
+Signature-Input: sig=("@method" "@authority" "@path" "@query"
+  "signature-key");created=1794268891
 Signature: sig=:SIGNATURE_BYTES:`,
       },
     },
@@ -468,11 +469,11 @@ Signature: sig=:SIGNATURE_BYTES:`,
       kind: "self",
       label: "Verify and enforce",
       title: "The API checks both signatures and its own policy",
-      body: `**Token:** require \`aa-auth+jwt\`, the expected metadata document name, a valid issuer signature, an unexpired token, this API as audience, and a usable \`cnf.jwk\`. A person token must fail here even if it has the same issuer, subject and key.
+      body: `**Token:** require \`aa-auth+jwt\` and, for this PS-issued token, \`dwk: aauth-person.json\`. Check the issuer’s metadata, find the signing key by \`kid\` in its key set and verify the JWT signature. Require a future expiry, this API as audience and a usable \`cnf.jwk\`. A person token must fail here even if it has the same issuer, subject and key.
 
 **Request:** check the required signed components and freshness, then verify the HTTP signature using that confirmed agent key. A token signature alone does not prove possession of the agent key.
 
-**Policy:** resolve \`(iss, sub)\` to Alice’s existing account and check \`calendar.read\` against the requested operation. A different issuer using the same subject string is a different identity. Verified signatures do not entitle that identity to Alice’s calendar. A failed policy check denies access.`,
+**Policy:** resolve \`(ps, sub)\` to Alice’s existing account and check \`calendar.read\` against the requested operation. Here \`ps\` must equal \`iss\` because the person server issued the auth token. A different person server using the same subject string identifies someone else. Verified signatures do not entitle that identity to Alice’s calendar. A failed policy check denies access.`,
     },
     {
       from: "api",
@@ -480,42 +481,44 @@ Signature: sig=:SIGNATURE_BYTES:`,
       kind: "resp",
       label: "200 OK: Alice’s events",
       title: "The API returns the calendar events",
-      body: `The API returns Alice’s events only after all the checks in step 18 pass. It has evidence of a person-server assertion, consented scope, and possession of the bound key.
+      body: `The API returns Alice’s events for next week only after all the checks in step 18 pass. It has evidence of a person-server assertion, consented scope, and possession of the bound key.
 
 Later reads can reuse the unexpired auth token with a new HTTP signature on each request. The PS does not approve or observe every calendar read. The API enforces the allowed scope on every call.`,
     },
   ],
   standards: [
-    "aauth-hardt",
-    "signature-key",
-    "rfc9421",
-    "rfc7638",
-    "rfc9449",
     "aauth-openid",
     "signature-keys-openid",
+    "rfc9421",
+    "rfc9530",
+    "rfc7638",
+    "rfc9449",
+    "aauth-hardt",
+    "signature-key",
   ],
-  basis: ["aauth-hardt"],
+  basis: ["aauth-openid", "signature-keys-openid"],
   roles: {
-    "aauth-hardt": "required",
-    "signature-key": "required",
+    "aauth-openid": "required", // PS authorization, tokens and HTTP signature profile
+    "signature-keys-openid": "required", // jwt scheme and key discovery
     rfc9421: "required",
+    rfc9530: "required", // signed Content-Digest on both POSTs
     rfc7638: "required",
     rfc9449: "background",
-    "aauth-openid": "background",
-    "signature-keys-openid": "background",
+    "aauth-hardt": "background", // last full IETF protocol and implementation evidence
+    "signature-key": "background", // predecessor of OpenID Signature Keys
   },
   illustrated: {
     steps: `**One scenario: a returning user grants read access to their calendar.** The PS requires fresh consent for this scope.`,
     preconditions: [
       "Alice has connected this agent to her person server.",
       "She has allowed it to act as her at this API.",
-      "The API maps her `(iss, sub)` to her existing calendar.",
+      "The API already knows Alice’s person server and subject as a pair and maps them to her calendar.",
       "She has not yet granted `calendar.read`.",
     ],
     examples:
       "JWT listings show decoded headers and payloads. Token strings and signature bytes are placeholders, not cryptographic test vectors. HTTP headers wrap for readability.",
     references:
-      "The diagram follows protocol -11: agent, person, resource and auth tokens, HTTP request signatures, and a JWK thumbprint binding. Enrollment is shown conceptually, without choosing a bootstrap mechanism. The access-mode comparison describes the other arrangements; this diagram follows only PS authorization.",
+      "The diagram follows the OpenID working group drafts for PS authorization with signed requests. It uses agent, person, resource and auth tokens, HTTP request signatures, and a JWK thumbprint binding. Enrollment is shown conceptually, without choosing a bootstrap mechanism. The access-mode comparison describes the other arrangements; this diagram follows only PS authorization.",
   },
   related: ["web-bot-auth", "dpop", "ciba", "mcp-authorization", "gnap"],
   comparison: {
@@ -661,17 +664,23 @@ Companion drafts cover enrollment, authorization in an API’s own vocabulary, a
       parts: [
         {
           title: "Identity continuity and account access",
-          body: `The draft describes looking up \`(iss, sub)\`: a known pair matches an existing user record; an unknown pair creates a new one. The subject is opaque and proves continuity under that issuer, not a legal identity. A new record does not identify another user’s existing calendar; the API still applies its own policy.
+          body: `For a person token the API looks up \`(iss, sub)\`. For an auth token it uses \`(ps, sub)\`. In this example the pairs agree. In federated authorization the access server issues the auth token, but the person server still defines the subject. Using the access server’s issuer in the lookup could mix up people at different person servers.
+
+The draft matches a known pair to an existing user record and creates a new one for an unknown pair. The opaque subject establishes continuity under that person server. A new record does not identify another user’s existing calendar; the API still applies its own policy.
 
 **This guide’s recommendation:** if the API also has accounts from another sign-in system, require a separate authenticated decision before linking one to this pair. The draft does not define that account-linking procedure.`,
           sources: [
             {
               label: "Person tokens and verification",
-              href: "https://github.com/dickhardt/AAuth/blob/e287b1e5d4616b61e5fcda1ac56b1be14f9d8d06/draft-hardt-oauth-aauth-protocol.md#L848",
+              href: "https://openid.net/specs/aauth-protocol-1_0-00.html#section-7.1.4",
+            },
+            {
+              label: "Auth token and account lookup",
+              href: "https://openid.net/specs/aauth-protocol-1_0-00.html#section-9.4.3.2",
             },
             {
               label: "Trust in PS authorization",
-              href: "https://github.com/dickhardt/AAuth/blob/e287b1e5d4616b61e5fcda1ac56b1be14f9d8d06/draft-hardt-oauth-aauth-protocol.md#L2864",
+              href: "https://openid.net/specs/aauth-protocol-1_0-00.html#section-13.7",
             },
           ],
         },
@@ -681,41 +690,41 @@ Companion drafts cover enrollment, authorization in an API’s own vocabulary, a
           sources: [
             {
               label: "Consent presentation",
-              href: "https://github.com/dickhardt/AAuth/blob/e287b1e5d4616b61e5fcda1ac56b1be14f9d8d06/draft-hardt-oauth-aauth-protocol.md#L1031",
+              href: "https://openid.net/specs/aauth-protocol-1_0-00.html#section-7.4",
             },
             {
               label: "Scopes",
-              href: "https://github.com/dickhardt/AAuth/blob/e287b1e5d4616b61e5fcda1ac56b1be14f9d8d06/draft-hardt-oauth-aauth-protocol.md#L2641",
+              href: "https://openid.net/specs/aauth-protocol-1_0-00.html#section-11.10",
             },
           ],
         },
         {
           title: "Proof of possession and replay",
-          body: "Copying a token alone is insufficient without the bound private key. Copying an entire signed request may still permit replay within its freshness window unless the verifier detects duplicates. The default window is 60 seconds and can be advertised differently. An API request’s query string and body are not implicitly signed. The API must require coverage for components that affect the operation. The draft separately requires signed content-digest and content-type for bodies sent to a PS or access server, and for revocation requests with bodies.",
+          body: "Copying a token alone is insufficient without the bound private key. Copying an entire signed request may still permit replay within its freshness window unless the verifier detects duplicates. The default window is 60 seconds and can be advertised differently. Steps 8 and 17 sign @query because the target has a query string. A request with a body must cover content-digest and content-type when sent to the PS, an access server, a resource’s authorization endpoint or any revocation endpoint. For other API calls, a resource can require extra components through additional_signature_components. Check the digest against the body before relying on it.",
           sources: [
             {
               label: "Signed components",
-              href: "https://github.com/dickhardt/AAuth/blob/e287b1e5d4616b61e5fcda1ac56b1be14f9d8d06/draft-hardt-oauth-aauth-protocol.md#L2202",
+              href: "https://openid.net/specs/aauth-protocol-1_0-00.html#section-11.3.3.1",
             },
             {
               label: "Freshness and replay",
-              href: "https://github.com/dickhardt/AAuth/blob/e287b1e5d4616b61e5fcda1ac56b1be14f9d8d06/draft-hardt-oauth-aauth-protocol.md#L2268",
+              href: "https://openid.net/specs/aauth-protocol-1_0-00.html#section-11.3.4.2",
             },
           ],
         },
         {
           title: "Renewal and revocation",
-          body: `Reuse tokens only while valid, with a fresh request signature each time. AAuth uses re-authorization rather than OAuth refresh tokens. Renew the person token before expiry and obtain a fresh resource token and auth token; a new grant remains bounded by the token presented to obtain it. If the resource token expires before redemption, obtain a new one. Key rotation requires new tokens bound to the new key.
+          body: `Reuse tokens only while valid, with a fresh request signature each time. AAuth has no refresh token. The draft recommends renewing agent, person and auth tokens when less than five minutes remain and avoiding their use in that window. Start with the agent token if it needs renewal, then the person token. Obtain a new resource token and redeem it promptly for an auth token. The five-minute margin does not apply to the resource token. If the resource token expires before redemption, obtain a new one. Key rotation requires new tokens bound to the new key.
 
 The protocol also defines revocation and cascading notices. Stopping new issuance alone does not erase an already issued JWT from an API’s view. Recipients need the revocation handling the draft defines; otherwise expiry remains relevant. This diagram does not demonstrate a revocation deployment.`,
           sources: [
             {
               label: "Re-authorization",
-              href: "https://github.com/dickhardt/AAuth/blob/e287b1e5d4616b61e5fcda1ac56b1be14f9d8d06/draft-hardt-oauth-aauth-protocol.md#L1289",
+              href: "https://openid.net/specs/aauth-protocol-1_0-00.html#section-7.9",
             },
             {
               label: "Token revocation",
-              href: "https://github.com/dickhardt/AAuth/blob/e287b1e5d4616b61e5fcda1ac56b1be14f9d8d06/draft-hardt-oauth-aauth-protocol.md#L2666",
+              href: "https://openid.net/specs/aauth-protocol-1_0-00.html#section-11.12",
             },
           ],
         },
@@ -726,28 +735,19 @@ The protocol also defines revocation and cascading notices. Stopping new issuanc
       afterNotes: true,
       title: "Status and sources",
       intro:
-        "Reviewed on 12 November 2026 against protocol -11 and HTTP Signature Keys -09, both individual Internet-Drafts. The author’s draft repository is the reference; the explorer and JavaScript packages are supporting material.",
+        "Reviewed on 17 December 2026 against two OpenID Foundation working group drafts. The examples follow the specifications. The explorer and JavaScript packages are separate implementation examples.",
       parts: [
         {
           title: "The protocol draft",
-          body: "The protocol Markdown at e287b1e matches the last full IETF revision, -11. On 6 December 2026, IETF protocol -12 and HTTP Signature Keys -10 replaced their text with move notices. Development continues as AAuth Protocol 1.0 Draft 00 and OpenID Signature Keys 1.0 Draft 00 in the OpenID Foundation’s AAuth working group. This diagram still follows IETF protocol -11 and Signature Keys -09, both individual drafts. Its rating remains experimental; the OpenID successors are background references until the arrangement has been re-reviewed against them.",
+          body: "The diagram uses AAuth Protocol 1.0 Draft 00 and the jwt scheme in OpenID Signature Keys 1.0 Draft 01. AAuth names Signature Keys without pinning a revision. The former IETF protocol and HTTP Signature Keys drafts now point to the OpenID working group. The last full IETF texts were -11 and -09 respectively.",
           sources: [
             {
-              label: "Author’s README at e287b1e",
-              href: "https://github.com/dickhardt/AAuth/blob/e287b1e5d4616b61e5fcda1ac56b1be14f9d8d06/README.md",
+              label: "AAuth Protocol 1.0 Draft 00",
+              href: "https://openid.net/specs/aauth-protocol-1_0-00.html",
             },
             {
-              label: "Reviewed protocol source (e287b1e)",
-              href: "https://github.com/dickhardt/AAuth/blob/e287b1e5d4616b61e5fcda1ac56b1be14f9d8d06/draft-hardt-oauth-aauth-protocol.md",
-            },
-            {
-              label: "Official IETF draft record",
-              href: "https://datatracker.ietf.org/doc/draft-hardt-oauth-aauth-protocol/",
-            },
-            {
-              label:
-                "OpenID Foundation: Announcing the Agent Auth (AAuth) Working Group",
-              href: "https://openid.net/announcing-the-agent-auth-aauth-working-group/",
+              label: "OpenID Signature Keys 1.0 Draft 01",
+              href: "https://openid.net/specs/openid-signature-keys-1_0-01.html#section-3.9",
             },
             {
               label: "OpenID Foundation: AAuth Working Group",
@@ -757,15 +757,15 @@ The protocol also defines revocation and cascading notices. Stopping new issuanc
         },
         {
           title: "The Protocol Explorer",
-          body: "The reviewed explorer covers person tokens and the five modes, but its PS authorization examples still use EdDSA, omit alg from the confirmation JWK, and include alg in Signature-Input. Protocol -11 requires fully specified algorithm identifiers such as Ed25519, requires alg in the key, and prohibits the HTTP signature alg parameter. Use its interactions to explore the sequence; check wire examples against the draft.",
+          body: "The explorer’s PS authorization example asks at the resource’s authorization endpoint. The calendar example uses a 401 challenge. The draft allows both. The explorer uses EdDSA, omits alg from the confirmation JWK and adds alg to Signature-Input. The draft requires a fully specified identifier such as Ed25519 in the key and forbids alg in Signature-Input.",
           sources: [
             {
-              label: "Reviewed explorer scenario (e6d7913)",
-              href: "https://github.com/aauth-dev/explorer/blob/e6d79137cda1a6a650d4394a37095393e1cc62ba/lib/scenarios/ps-asserted.json",
+              label: "Reviewed explorer scenario (871bdf6)",
+              href: "https://github.com/aauth-dev/explorer/blob/871bdf6b14518c9a211ae29cfed9dd9d4894ece1/lib/scenarios/ps-asserted.json",
             },
             {
               label: "Signature algorithms and keying",
-              href: "https://github.com/dickhardt/AAuth/blob/e287b1e5d4616b61e5fcda1ac56b1be14f9d8d06/draft-hardt-oauth-aauth-protocol.md#L2164",
+              href: "https://openid.net/specs/aauth-protocol-1_0-00.html#section-11.3.1",
             },
           ],
         },
@@ -774,12 +774,12 @@ The protocol also defines revocation and cascading notices. Stopping new issuanc
           body: "The reviewed resource verifier requires callers to name acceptable token types, checks audience and key binding, and rejects EdDSA in favor of fully specified algorithms. That is useful implementation evidence for the distinctions on this page, not a claim that the whole SDK conforms to every draft requirement. Its top-level README still illustrates an older exchange without the person-token step. Follow the draft and inspect the code path you use.",
           sources: [
             {
-              label: "Reviewed token verifier (9002b28)",
-              href: "https://github.com/aauth-dev/packages-js/blob/9002b289db6fe9614831fe734d142c119139463b/resource/src/verify-token.ts",
+              label: "Reviewed token verifier (8c352c0)",
+              href: "https://github.com/aauth-dev/packages-js/blob/8c352c0864359e525728dc4e671c1057e7cf65f3/resource/src/verify-token.ts",
             },
             {
               label: "README at the same revision",
-              href: "https://github.com/aauth-dev/packages-js/blob/9002b289db6fe9614831fe734d142c119139463b/README.md",
+              href: "https://github.com/aauth-dev/packages-js/blob/8c352c0864359e525728dc4e671c1057e7cf65f3/README.md",
             },
           ],
         },

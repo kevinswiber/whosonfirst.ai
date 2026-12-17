@@ -113,7 +113,7 @@ A flow page that names a version in its own sentence reads the name from the log
 
 | The site says                                                                                                                            | Where                                                                                                                                                              |
 | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| The AAuth diagram remains reviewed against IETF protocol -11 and HTTP Signature Keys -09; their OpenID successors are tracked separately | `standards.ts` (`aauth-hardt`, `signature-key`); `flows/aauth.ts` (every step, the comparison, cautions and notes)                                                 |
+| The AAuth diagram follows the published AAuth Protocol 1.0 Draft 00 and OpenID Signature Keys 1.0 Draft 01                               | `standards.ts` (`aauth-openid`, `signature-keys-openid`); `flows/aauth.ts` (every step, the comparison, cautions and notes)                                        |
 | Attestation-based client authentication -12 lets a DPoP proof serve as its proof of possession, as `attest_jwt_client_auth_dpop`         | `standards.ts` (`attestation-client-auth`); `flows/dpop.ts` (notes); `flows/client-attestation.ts` (every step, cautions and notes); `pages/deployments/local.mdx` |
 | Attestation-based client authentication -12 made the attestation’s `iat` claim required and changed the syntax of its header fields      | `flows/client-attestation.ts` (cautions)                                                                                                                           |
 | Client ID Metadata Documents -03 has a server refuse a token request that carries client authentication from a client it reads as `none` | `flows/client-attestation.ts` (the note “How the client is registered”)                                                                                            |
@@ -154,7 +154,7 @@ Statements about the future, or about a process that was unfinished at the last 
 | No WIMSE document is an RFC yet                                                                                                          | `standards.ts` (`wimse-arch`)                                                         |
 | WIMSE architecture: at IETF 127 the chairs were to start a working group last call in the next few weeks                                 | `standards.ts` (`wimse-arch`)                                                         |
 | ID-JAG and OAuth 2.1: interim meetings were asked for at IETF 127, on gateways and key binding and on the open issues                    | `standards.ts` (`id-jag`, `oauth-2-1`)                                                |
-| AAuth (Hardt): draft implementations are exploratory; the explorer and SDK must be checked separately against the pinned protocol        | `flows/aauth.ts` (cautions and source review); `docs/reviews/aauth-2026-11-12.md`     |
+| AAuth: check the explorer and SDK independently against the published OpenID drafts                                                      | `flows/aauth.ts` (cautions and source review); `docs/reviews/aauth-2026-12-17.md`     |
 | Mission-bound and actor drafts: individual, not adopted; SCIM agent resource -00 expired on December 7, 2026                             | `standards.ts` (`mission-bound`, `actor-profile`, `txn-tokens-agents`, `scim-agents`) |
 | Client Attester Endorsement: individual, not adopted                                                                                     | `standards.ts` (`client-attesters`)                                                   |
 | Workload Authorization Grant: individual, not adopted; a poll at IETF 127 supported a call for adoption, and none has been issued        | `standards.ts` (`wag`); `flows/workload-identity-federation.ts` (notes)               |
@@ -456,6 +456,6 @@ When a link is added to the tracker, to a flow's `sources`, to a deployment guid
 
 Being on the list does not mean a host answers. If one refuses the run, list the items that depend on it as not checked, with what was tried.
 
-### AAuth deep dive, 12 November 2026
+### AAuth deep dive, 17 December 2026
 
-See [the source and validation record](reviews/aauth-2026-11-12.md) for the exact draft, explorer and SDK commits, the chosen PS authorization scenario, and the step-to-source map. Recheck protocol examples against the draft before adopting a change from either supporting project.
+See [the source and validation record](reviews/aauth-2026-12-17.md) for the exact draft, explorer and SDK commits, the chosen PS authorization scenario, and the step-to-source map. Recheck protocol examples against the draft before adopting a change from either supporting project.

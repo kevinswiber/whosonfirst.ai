@@ -46,6 +46,15 @@ export const citations: Citation[] = [
       "https://www.ietf.org/archive/id/draft-hardt-oauth-aauth-protocol-11.txt",
   },
   {
+    from: "aauth-openid@1.0 Draft 00",
+    to: "signature-keys-openid",
+    kind: "normative",
+    how: "builds on",
+    source:
+      "https://openid.net/specs/aauth-protocol-1_0-00.html#OpenID.SignatureKeys",
+    note: "AAuth cites OpenID Signature Keys 1.0 without naming a draft revision.",
+  },
+  {
     from: "spiffe-client-auth@-03",
     to: "attestation-client-auth@-12",
     kind: "normative",

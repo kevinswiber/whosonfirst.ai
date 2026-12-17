@@ -276,7 +276,7 @@ export const events: HistoryEvent[] = [
     summary:
       "draft-hardt-oauth-aauth-protocol-12 replaces the protocol text with a move notice to AAuth Protocol 1.0 at the OpenID Foundation. The last full IETF protocol is draft-hardt-oauth-aauth-protocol-11.",
     standing:
-      "The IETF draft now only points to AAuth Protocol 1.0 in the OpenID Foundation’s AAuth working group. No further IETF revisions are planned. The guide’s diagram remains reviewed against draft-hardt-oauth-aauth-protocol-11.",
+      "The IETF draft now only points to AAuth Protocol 1.0 in the OpenID Foundation’s AAuth working group. No further IETF revisions are planned.",
     source: archive("draft-hardt-oauth-aauth-protocol-12"),
     version: {
       label: "-12",
@@ -292,7 +292,7 @@ export const events: HistoryEvent[] = [
     summary:
       "draft-hardt-httpbis-signature-key-10 replaces the specification text with a move notice to OpenID Signature Keys 1.0. The last full IETF specification is draft-hardt-httpbis-signature-key-09.",
     standing:
-      "The IETF draft now only points to OpenID Signature Keys 1.0 in the OpenID Foundation’s AAuth working group. No further IETF revisions are planned. The guide’s AAuth diagram remains reviewed against draft-hardt-httpbis-signature-key-09.",
+      "The IETF draft now only points to OpenID Signature Keys 1.0 in the OpenID Foundation’s AAuth working group. No further IETF revisions are planned.",
     source: archive("draft-hardt-httpbis-signature-key-10"),
     version: {
       label: "-10",
@@ -311,9 +311,44 @@ export const events: HistoryEvent[] = [
     version: {
       label: "1.0 Draft 00",
       name: "AAuth Protocol 1.0 Draft 00",
-      url: "https://openid.github.io/aauth-protocol/main.html",
+      url: "https://openid.net/specs/aauth-protocol-1_0-00.html",
       date: "2026-12-06",
     },
+  },
+  {
+    entry: "signature-keys-openid",
+    kind: "publication",
+    date: "2026-12-08",
+    recorded: "2026-12-17",
+    summary:
+      "The OpenID Foundation published OpenID Signature Keys 1.0 Draft 00.",
+    standing: "OpenID Signature Keys 1.0 Draft 00, December 8, 2026.",
+    source: "https://openid.net/specs/openid-signature-keys-1_0-00.html",
+    version: {
+      label: "1.0 Draft 00",
+      name: "OpenID Signature Keys 1.0 Draft 00",
+      url: "https://openid.net/specs/openid-signature-keys-1_0-00.html",
+    },
+  },
+  {
+    entry: "signature-keys-openid",
+    kind: "version",
+    date: "2026-12-12",
+    recorded: "2026-12-17",
+    summary:
+      "OpenID Signature Keys 1.0 Draft 01 adds the JWT claim registration for dwk.",
+    standing: "OpenID Signature Keys 1.0 Draft 01, December 12, 2026.",
+    source: "https://openid.net/specs/openid-signature-keys-1_0-01.html",
+    version: {
+      label: "1.0 Draft 01",
+      name: "OpenID Signature Keys 1.0 Draft 01",
+      url: "https://openid.net/specs/openid-signature-keys-1_0-01.html",
+    },
+    changes: [
+      "The draft includes the registry entry for dwk, the name of the metadata document used to find the issuer’s signing keys.",
+      "The reference to AAuth Protocol 1.0 now points to the published OpenID draft.",
+    ],
+    changesSource: "https://openid.net/specs/openid-signature-keys-1_0-01.html",
   },
   {
     entry: "signature-keys-openid",
@@ -322,12 +357,16 @@ export const events: HistoryEvent[] = [
     recorded: "2026-12-17",
     status: "wg-draft",
     standing:
-      "OpenID Signature Keys 1.0 Draft 00, published on December 6, 2026 by the OpenID Foundation’s AAuth working group. Continues the former individual IETF draft.",
+      "OpenID Signature Keys 1.0 Draft 01, published on December 12, 2026 by the OpenID Foundation’s AAuth working group.",
     version: {
-      label: "1.0 Draft 00",
-      name: "OpenID Signature Keys 1.0 Draft 00",
-      url: "https://openid.github.io/signature-keys/main.html",
-      date: "2026-12-06",
+      label: "1.0 Draft 01",
+      name: "OpenID Signature Keys 1.0 Draft 01",
+      url: "https://openid.net/specs/openid-signature-keys-1_0-01.html",
+      date: "2026-12-12",
+    },
+    corrected: {
+      on: "2026-12-17",
+      note: "The original baseline used the editors’ copy dated December 6. OpenID published Draft 00 dated December 8 and Draft 01 dated December 12.",
     },
   },
   {

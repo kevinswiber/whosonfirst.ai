@@ -505,7 +505,7 @@ export const rules: Rule[] = [
       target: ["api"],
       boundary: ["cross"],
     },
-    why: "A separate draft protocol for agents that were not registered as clients at each API. A user-chosen person server asserts identity and consent; the API still maps the person to an account and enforces access. The walkthrough shows one calendar-read scenario. Treat it as experimental.",
+    why: "A separate draft protocol for agents that were not registered as clients at each API. A user-chosen person server asserts identity and consent; the API still maps the person to an account and enforces access. The calendar example follows two OpenID Foundation working group drafts.",
   },
 
   // ── approvals ──
