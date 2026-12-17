@@ -175,6 +175,8 @@ For calls between an agent and tools you run, the usual answer is mutual TLS wit
 - **SPIRE.** A node agent attests each calling process and issues SPIFFE credentials over the Workload API. More to operate, and more control: identities can span clusters and clouds, and selectors can include the container image.
 - **Pod Certificates.** New and native. The kubelet handles the key and rotation; you supply the signer. The SPIFFE project has published a specification for reading credentials from files that is designed around this.
 
+The certificate identifies the workload. Its peer also needs trust anchors to verify it. Since SPIRE 1.16.1, the server’s [ClusterTrustBundle publisher](https://github.com/spiffe/spire/blob/v1.16.1/doc/plugin_server_bundlepublisher_k8s_clustertrustbundle.md) can keep those anchors up to date in Kubernetes. Even a pod that does not use the SPIFFE Workload API can mount them in a projected volume.
+
 Mutual TLS authenticates. It does not authorize. Pair it with policy that names which identities may call which endpoints, or every workload in the trust domain can reach every other.
 
 Where a gateway terminates TLS between agent and tool, the certificate does not arrive. That gap is what [workload identity tokens with proof of possession](/flows/wimse-workload-tokens/) are being standardized to close.
