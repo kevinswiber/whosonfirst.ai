@@ -530,15 +530,23 @@ const entries: StandardEntry[] = [
   },
   {
     id: "identity-chaining",
-    name: "Identity and Authorization Chaining Across Domains",
-    ref: "draft-ietf-oauth-identity-chaining",
+    name: "OAuth Identity and Authorization Chaining Across Domains",
+    ref: "RFC 10092",
+    otherNames: ["draft-ietf-oauth-identity-chaining"],
     body: "IETF",
     topics: ["delegation"],
     summary:
       "Token exchange in one domain yields a JWT grant that is redeemed at another domain’s authorization server.",
     agents:
       "The general mechanism for carrying identity across a trust boundary. ID-JAG is a profile of it.",
-    url: draft("draft-ietf-oauth-identity-chaining"),
+    url: rfc(10092),
+    related: [
+      {
+        kind: "source",
+        name: "Publication history",
+        url: "https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining/history/",
+      },
+    ],
   },
   {
     id: "txn-tokens",

@@ -6,14 +6,14 @@ export const identityChaining: Flow = {
   short: "Identity chaining",
   group: "delegation",
   human: "any",
-  maturity: "emerging",
+  maturity: "stable",
   tagline:
     "Carry who-is-this-for across an organizational boundary, with each side keeping control of its own tokens.",
   summary: `Token exchange works inside one trust domain, where a single authorization server (AS) can mint a token for any hop. Agent workflows do not stay inside one domain. An agent in company A calls a service run by company B. Company B will not accept company A’s tokens, and should not.
 
 Identity chaining combines two existing pieces to cross the boundary. In its home domain, the agent uses token exchange to obtain a short-lived **JWT authorization grant** addressed to the other domain’s authorization server. It then presents that grant to the other side using the JWT bearer grant, and receives an access token that the second domain issued under its own policy. Each domain validates only what it issued or explicitly agreed to trust, and the pattern repeats for every further boundary.
 
-The specification is through IETF approval and waiting in the RFC Editor’s queue.`,
+The specification is published as RFC 10092, a Proposed Standard.`,
   fits: [
     "Agents that call services in another organization, cloud or business unit with its own authorization server.",
     "Cases where the user’s identity must survive the crossing so the far side can apply per-user policy.",
@@ -122,7 +122,7 @@ grant_type=urn:ietf:params:oauth:grant-type:token-exchange
       kind: "back",
       label: "JWT bearer grant",
       title: "The agent presents the grant across the boundary",
-      body: `An RFC 7523 assertion grant at domain B’s token endpoint. Whether the agent must also authenticate as a client is domain B’s decision. The request shown carries no client credentials. Requiring them is one of the draft’s defenses against a copied grant: only a client domain B knows can then redeem it.`,
+      body: `An RFC 7523 assertion grant at domain B’s token endpoint. Whether the agent must also authenticate as a client is domain B’s decision. The request shown carries no client credentials. Requiring them is one of the specification’s defenses against a copied grant: only a client domain B knows can then redeem it.`,
       code: {
         lang: "http",
         text: `POST /token HTTP/1.1
@@ -139,7 +139,7 @@ grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer
       kind: "self",
       label: "Trust A’s key; map claims",
       title: "Domain B applies its own policy",
-      body: `Domain B verifies the signature against keys it has agreed to trust for domain A, checks it is the audience, and maps the incoming subject and [claims](/glossary/#claim) to its own. It is free to grant less than was asked. Whether a grant can be used twice is also domain B’s choice: the draft lets a client present the same grant again when its access token expires, if the grant has not expired, and lists accepting each grant only once among its defenses against a copied one.`,
+      body: `Domain B verifies the signature against keys it has agreed to trust for domain A, checks it is the audience, and maps the incoming subject and [claims](/glossary/#claim) to its own. It is free to grant less than was asked. Whether a grant can be used twice is also domain B’s choice: the specification lets a client present the same grant again when its access token expires, if the grant has not expired, and lists accepting each grant only once among its defenses against a copied one.`,
     },
     {
       from: "asb",
@@ -178,10 +178,10 @@ grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer
     "rfc8707",
   ],
   roles: {
-    "identity-chaining": "required", // the stated basis, at revision -17: every step
+    "identity-chaining": "required", // the stated basis, RFC 10092: every step
     rfc8693: "required", // the token exchange request and response, steps 2 and 4
     rfc7523: "required", // the JWT bearer grant, step 5, and how domain B validates it, step 6
-    rfc10070: "required", // replaces item 3 of RFC 7523 section 3, the audience rule that step 6 checks. The draft does not cite it, but points at that item (section 2.3.3), and its own rule (section 2.4.2) agrees with the new text
+    rfc10070: "required", // replaces item 3 of RFC 7523 section 3, the audience rule that step 6 checks; RFC 10092 section 2.3.3 cites it, and section 2.4.2 agrees with the new text
     "id-jag": "optional", // a profile of this pattern for one case, named in the note; the flow drawn does not use it
     "wimse-aims": "background", // guidance that recommends this pattern to agents; named in the note
     rfc7519: "required", // the grant in step 4 is a JWT; step 6 checks its signature and audience

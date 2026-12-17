@@ -130,9 +130,6 @@
     "etag": "W/\"9e3e469411707b3da2a495641ec7a403\""
   },
   "https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-assertion-authz-grant/history/": {},
-  "https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining/doc.json": {
-    "etag": "W/\"6a33b70d1b12516139a3f27188b6cae9\""
-  },
   "https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining/history/": {},
   "https://datatracker.ietf.org/doc/draft-ietf-oauth-rar-metadata-remediation/doc.json": {
     "etag": "W/\"ae7b874ed43e46f39fe6d783b75cdca7\""
@@ -981,6 +978,7 @@
   "https://www.rfc-editor.org/rfc/rfc10070.json": {
     "etag": "\"124ae35aa581757130ba3d046cfa13b9\""
   },
+  "https://www.rfc-editor.org/rfc/rfc10092.json": {},
   "https://www.rfc-editor.org/rfc/rfc6749.json": {
     "etag": "\"98484c6bf6b69d50e8b411d6248eecf0\""
   },
