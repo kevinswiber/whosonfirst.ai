@@ -514,9 +514,9 @@
   "https://github.com/aauth-dev/aauth-go/blob/main/CHANGELOG.md": {},
   "https://github.com/aauth-dev/aauth-go/blob/main/README.md": {},
   "https://github.com/aauth-dev/dotnet-samples": {},
-  "https://github.com/aauth-dev/explorer/blob/e6d79137cda1a6a650d4394a37095393e1cc62ba/lib/scenarios/ps-asserted.json": {},
-  "https://github.com/aauth-dev/packages-js/blob/9002b289db6fe9614831fe734d142c119139463b/README.md": {},
-  "https://github.com/aauth-dev/packages-js/blob/9002b289db6fe9614831fe734d142c119139463b/resource/src/verify-token.ts": {},
+  "https://github.com/aauth-dev/explorer/blob/871bdf6b14518c9a211ae29cfed9dd9d4894ece1/lib/scenarios/ps-asserted.json": {},
+  "https://github.com/aauth-dev/packages-js/blob/8c352c0864359e525728dc4e671c1057e7cf65f3/README.md": {},
+  "https://github.com/aauth-dev/packages-js/blob/8c352c0864359e525728dc4e671c1057e7cf65f3/resource/src/verify-token.ts": {},
   "https://github.com/aauth-dev/packages-js/blob/main/agent/README.md": {},
   "https://github.com/aauth-dev/packages-js/blob/main/bootstrap/README.md": {},
   "https://github.com/aauth-dev/packages-js/blob/main/protocol/README.md": {},
@@ -534,7 +534,6 @@
   "https://github.com/cosai-oasis/ws4-secure-design-agentic-systems": {},
   "https://github.com/cosai-oasis/ws4-secure-design-agentic-systems/blob/main/whitepapers/agentic-identity-and-access-control.md": {},
   "https://github.com/dickhardt/AAuth/blob/e287b1e5d4616b61e5fcda1ac56b1be14f9d8d06/README.md": {},
-  "https://github.com/dickhardt/AAuth/blob/e287b1e5d4616b61e5fcda1ac56b1be14f9d8d06/draft-hardt-oauth-aauth-protocol.md": {},
   "https://github.com/docker/cli/blob/master/internal/oauth/api/api.go": {},
   "https://github.com/eclipse-biscuit/biscuit-haskell/blob/main/README.md": {},
   "https://github.com/eclipse-biscuit/biscuit-haskell/blob/main/biscuit/README.md": {},
@@ -693,10 +692,6 @@
   "https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation": {},
   "https://modelcontextprotocol.io/specification/2026-07-28/deprecated": {},
   "https://openfga.dev/docs/interacting/authzen": {},
-  "https://openid.github.io/aauth-protocol/main.html": {
-    "etag": "W/\"6b19b51b-b4a13\"",
-    "lastModified": "Wed, 09 Dec 2026 20:07:55 GMT"
-  },
   "https://openid.github.io/authzen/authzen-access-request-approval-profile-1_0.html": {
     "etag": "W/\"6b0474e5-5be82\"",
     "lastModified": "Mon, 23 Nov 2026 17:16:21 GMT"
@@ -717,11 +712,15 @@
     "etag": "W/\"6b0474e5-130b5\"",
     "lastModified": "Mon, 23 Nov 2026 17:16:21 GMT"
   },
-  "https://openid.github.io/signature-keys/main.html": {
-    "etag": "W/\"6b201bc2-4ead5\"",
-    "lastModified": "Mon, 14 Dec 2026 16:39:30 GMT"
-  },
   "https://openid.net/announcing-the-agent-auth-aauth-working-group/": {},
+  "https://openid.net/specs/aauth-protocol-1_0-00.html": {
+    "etag": "\"b4a11-66224a4bcd864-gzip\"",
+    "lastModified": "Tue, 08 Dec 2026 19:49:42 GMT"
+  },
+  "https://openid.net/specs/aauth-protocol-1_0.html": {
+    "etag": "\"b4a11-66224a4bce41c-gzip\"",
+    "lastModified": "Tue, 08 Dec 2026 19:49:42 GMT"
+  },
   "https://openid.net/specs/authorization-api-1_0-final.html": {
     "etag": "\"3bb64-6482a0d30732a-gzip\"",
     "lastModified": "Mon, 12 Jan 2026 05:21:47 GMT"
@@ -761,6 +760,18 @@
   "https://openid.net/specs/openid-sharedsignals-framework-1_0-final.html": {
     "etag": "\"3c527-63d827e8b3b9d-gzip\"",
     "lastModified": "Fri, 29 Aug 2025 15:15:38 GMT"
+  },
+  "https://openid.net/specs/openid-signature-keys-1_0-00.html": {
+    "etag": "\"4ead9-66224706777ad-gzip\"",
+    "lastModified": "Tue, 08 Dec 2026 19:35:04 GMT"
+  },
+  "https://openid.net/specs/openid-signature-keys-1_0-01.html": {
+    "etag": "\"4f6ae-662981e34394e-gzip\"",
+    "lastModified": "Mon, 14 Dec 2026 13:35:41 GMT"
+  },
+  "https://openid.net/specs/openid-signature-keys-1_0.html": {
+    "etag": "\"4f6ae-662981e346c16-gzip\"",
+    "lastModified": "Mon, 14 Dec 2026 13:35:41 GMT"
   },
   "https://openid.net/top-firms-test-interoperability-of-final-ssf-and-caep/": {},
   "https://openid.net/wg/aauth/": {},

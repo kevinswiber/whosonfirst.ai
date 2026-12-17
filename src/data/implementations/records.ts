@@ -5838,7 +5838,7 @@ export const profiles: ImplementationProfile[] = [
     slug: "aauth",
     reviewedOn: "2026-11-19",
     scope:
-      "AAuth Internet-Draft -11 Person Server authorization. Record demonstrable parts of the signed request, person-token, resource-token and auth-token path. Separate adjacent access modes and generic HTTP message signatures.",
+      "These records cover parts of the person server flow reviewed against IETF AAuth draft -11. The diagram now follows the OpenID working group drafts. Support for the earlier exchange alone does not establish compatibility with those drafts.",
     searchNote:
       "Checked the draft’s implementation notes, project code and examples. Exploratory SDKs provide specific protocol components. No qualifying production account was found in the reviewed sources. A further search on 14 November 2026 added a Go library, agent packages and a hosted person server. No operator running the person-server path was found.",
     implementations: [

@@ -750,8 +750,8 @@ const entries: StandardEntry[] = [
     summary:
       "The OpenID AAuth working group’s continuation of the signed-request protocol for agent identity and authorization.",
     agents:
-      "The current development home of AAuth. The guide’s diagram remains pinned to the last full IETF protocol, revision -11.",
-    url: "https://openid.github.io/aauth-protocol/main.html",
+      "In the calendar example the agent signs its own requests. The person server vouches for the user and consent, and the API enforces its own policy.",
+    url: "https://openid.net/specs/aauth-protocol-1_0.html",
     related: [
       { entry: "aauth-hardt", kind: "replaces" },
       { entry: "signature-keys-openid", kind: "builds-on" },
@@ -863,7 +863,7 @@ const entries: StandardEntry[] = [
     summary:
       "A header for conveying or referencing the public key that verifies an HTTP message signature.",
     agents:
-      "Would give signed-request schemes a common way to find the signer’s key. AAuth is built on it.",
+      "The IETF predecessor of the OpenID Signature Keys specification used by AAuth.",
     url: draft("draft-hardt-httpbis-signature-key"),
     related: [
       {
@@ -876,14 +876,14 @@ const entries: StandardEntry[] = [
   {
     id: "signature-keys-openid",
     name: "OpenID Signature Keys 1.0",
-    ref: "OpenID Signature Keys 1.0 Draft 00",
+    ref: "OpenID Signature Keys 1.0 Draft 01",
     body: "OpenID Foundation",
     topics: ["proof-of-possession"],
     summary:
       "The OpenID AAuth working group’s continuation of HTTP Signature Keys, for conveying or discovering a signer’s key.",
     agents:
-      "The key-discovery specification the OpenID AAuth protocol builds on. The guide’s reviewed AAuth diagram uses IETF revision -09.",
-    url: "https://openid.github.io/signature-keys/main.html",
+      "AAuth uses the jwt scheme. The verifier checks the issuer’s signature on the token, then uses the key in the token to check the agent’s HTTP signature.",
+    url: "https://openid.net/specs/openid-signature-keys-1_0.html",
     related: [{ entry: "signature-key", kind: "replaces" }],
   },
 
