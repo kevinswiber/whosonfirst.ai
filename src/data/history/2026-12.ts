@@ -114,11 +114,15 @@ export const events: HistoryEvent[] = [
   {
     entry: "agentgateway",
     kind: "version",
-    date: "2026-11-30",
+    date: "2026-12-01",
     recorded: "2026-12-01",
-    summary: "Version 1.8.0. Version 1.8.1 followed on December 1.",
+    summary: "The project published versions 1.8.0 and 1.8.1 on the same day.",
+    corrected: {
+      on: "2026-12-17",
+      note: "November 30 was the commit date. GitHub records the release of 1.8.0 at 00:01 UTC on December 1.",
+    },
     standing:
-      "Version 1.8 in November 2026. A Linux Foundation project, which the Agentic AI Foundation lists among its projects.",
+      "Version 1.8 in December 2026. A Linux Foundation project, which the Agentic AI Foundation lists among its projects.",
     source: "https://github.com/agentgateway/agentgateway/releases/tag/v1.8.0",
     version: {
       label: "1.8",
@@ -409,5 +413,79 @@ export const events: HistoryEvent[] = [
       "The server verifies the signature on a certificate signing request before issuing or renewing an agent’s X.509-SVID.",
     ],
     changesSource: "https://github.com/spiffe/spire/releases/tag/v1.16.1",
+  },
+  {
+    entry: "wag",
+    kind: "call",
+    date: "2026-11-30",
+    recorded: "2026-12-17",
+    summary:
+      "The WIMSE chairs opened a call for adoption of the Workload Authorization Grant. They asked whether the draft was a suitable starting point for the working group.",
+    standing:
+      "Individual draft intended as Informational. The WIMSE chairs opened a call for adoption on November 30, 2026, with replies due December 21.",
+    source:
+      "https://mailarchive.ietf.org/arch/msg/wimse/BYeXPuOPvC_va_0l3Ihb412TtI4/",
+  },
+  {
+    entry: "wag",
+    kind: "process",
+    date: "2026-12-04",
+    recorded: "2026-12-17",
+    summary:
+      "MCP added an experimental Workload Identity Federation extension that uses the Workload Authorization Grant for a client acting as itself.",
+    source: "https://github.com/modelcontextprotocol/ext-auth/pull/42",
+  },
+  {
+    entry: "biscuit",
+    kind: "process",
+    date: "2026-12-08",
+    recorded: "2026-12-17",
+    summary:
+      "The project clarified that revocation checks must cover the full list of identifiers, including both forms of each ECDSA block signature.",
+    source: "https://github.com/eclipse-biscuit/biscuit/pull/204",
+  },
+  {
+    entry: "biscuit",
+    kind: "process",
+    date: "2026-12-11",
+    recorded: "2026-12-17",
+    summary:
+      "The stable specification and its Protocol Buffers schema added support for secp384r1 signatures.",
+    standing:
+      "The project marks the specification as stable. At revision b0f8521 the 3.x format supports Datalog 3.0 through 3.3. Library support for 3.3 varies. The project is incubating at the Eclipse Foundation and is seeking an audit of the design, cryptographic primitives and implementations.",
+    source:
+      "https://github.com/eclipse-biscuit/biscuit/commit/b0f852155eb6c3ddc9df4911423dd19dd84c755d",
+  },
+  {
+    entry: "wimse-arch",
+    kind: "call",
+    date: "2026-12-14",
+    recorded: "2026-12-17",
+    summary:
+      "The WIMSE chairs opened a working group last call on the architecture document, asking whether it was ready to advance.",
+    standing:
+      "The working group last call runs from December 14, 2026, through January 11, 2027. No WIMSE document is an RFC yet.",
+    source:
+      "https://mailarchive.ietf.org/arch/msg/wimse/l8v4X7wAu-2he0t0Dnw-ZSxTjwI/",
+  },
+  {
+    entry: "coaz-mcp",
+    kind: "version",
+    date: "2026-12-16",
+    recorded: "2026-12-17",
+    summary:
+      "The AuthZEN working group updated the COAZ binding to target the July 28, 2026 revision of MCP.",
+    standing:
+      "Working group draft. The date in the binding’s name identifies the MCP version it targets. The draft still carries a February 13 dateline.",
+    source: "https://github.com/openid/authzen/pull/735",
+    version: {
+      label: "COAZ-MCP 2026-07-28",
+      url: "https://github.com/openid/authzen/blob/c2cfdebe4f78397bf5d139200cc2916eecd5cc29/profiles/authzen-coaz-mcp-binding-1_0.md",
+    },
+    changes: [
+      "The binding covers the client-to-server methods in MCP 2026-07-28. It treats server/discover as a pass-through operation.",
+      "A server declares a tool’s mapping under net.openid.authzen/coaz-mcp in the tool’s _meta object in tools/list. The input schema describes the arguments.",
+    ],
+    changesSource: "https://github.com/openid/authzen/pull/734",
   },
 ];

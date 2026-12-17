@@ -113,7 +113,9 @@ test("release and report events need the right dated evidence", () => {
 test("re-review preserves earlier evidence-added dates and rejects future events", () => {
   const profile = dpop();
   const original = profile.events.find((e) => e.kind === "evidence-added").date;
-  profile.reviewedOn = "2026-12-01";
+  const nextDay = (day) =>
+    new Date(Date.parse(day) + 86_400_000).toISOString().slice(0, 10);
+  profile.reviewedOn = nextDay(profile.reviewedOn);
   profile.implementations[0].review.checkedOn = profile.reviewedOn;
   validateProfiles([profile]);
   assert.equal(
@@ -121,7 +123,7 @@ test("re-review preserves earlier evidence-added dates and rejects future events
       .date,
     original,
   );
-  profile.events[0].date = "2027-01-01";
+  profile.events[0].date = nextDay(profile.reviewedOn);
   assert.throws(
     () => validateProfiles([profile]),
     /event follows the profile review/,

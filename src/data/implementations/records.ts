@@ -4,7 +4,7 @@ import type { ImplementationProfile } from "./model.ts";
 export const profiles: ImplementationProfile[] = [
   {
     slug: "authorization-code-pkce",
-    reviewedOn: "2026-11-19",
+    reviewedOn: "2026-12-17",
     scope:
       "Authorization code with PKCE, including S256 for the illustrated client. Client libraries and authorization servers supply different parts of this flow.",
     genericParties: ["api"],
@@ -40,7 +40,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation read for this product, role and mechanism. Release wording is limited to what the cited source states.",
         },
@@ -74,7 +74,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation read for this product, role and mechanism. Release wording is limited to what the cited source states.",
         },
@@ -110,7 +110,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation read for this product, role and mechanism. Release wording is limited to what the cited source states.",
         },
@@ -156,7 +156,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The vendor’s dated release announcement read for this product, role and mechanism. The stage rests on “now supports” and the change of default.",
         },
@@ -190,7 +190,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The package’s own documentation, generated from its source, read for this role and mechanism. Release wording is limited to the version marker it shows.",
         },
@@ -232,7 +232,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation read for this product, role and mechanism. The specifications table is a table row, quoted as its two cells.",
         },
@@ -269,7 +269,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator documents the mechanism for its own API. Usage and interoperability were not independently tested.",
         },
@@ -296,7 +296,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator documents the mechanism for its own API. Usage and interoperability were not independently tested.",
         },
@@ -324,7 +324,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator documents the mechanism for its own API. Usage and interoperability were not independently tested.",
         },
@@ -367,7 +367,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "dpop",
-    reviewedOn: "2026-12-01",
+    reviewedOn: "2026-12-17",
     scope:
       "OAuth DPoP at the application layer. Proof generation, token binding and resource-server enforcement are separate roles; mTLS and JWT client authentication are outside this record.",
     searchNote:
@@ -403,7 +403,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation read for this product, role and mechanism. Release wording is limited to what the cited source states.",
         },
@@ -445,7 +445,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation read for this product, role and mechanism. Release wording is limited to what the cited source states.",
         },
@@ -487,7 +487,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-12-01",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation read for this product, role and mechanism. Release wording is limited to what the cited source states.",
         },
@@ -525,7 +525,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary product or project documentation establishes the named role and mechanism. Release wording follows the source.",
         },
@@ -568,7 +568,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary product or project documentation establishes the named role and mechanism. Release wording follows the source.",
         },
@@ -602,7 +602,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The project’s own changelog read for this package, role and mechanism. Read from raw.githubusercontent.com.",
         },
@@ -645,7 +645,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s own documentation read for both roles. No release stage is stated.",
         },
@@ -690,7 +690,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s release post and API documentation read for this role and mechanism. The post’s date is its publication date.",
         },
@@ -724,7 +724,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s plugin documentation read for this role and mechanism. The 3.7+ marker is on the FAPI heading the DPoP row sits under; the stage follows the page’s “supports”.",
         },
@@ -773,7 +773,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s release notes and guide read for both roles. The notes’ dates are expected-in-preview dates, so no release date is recorded.",
         },
@@ -811,7 +811,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s own announcement read for this role and mechanism. It describes a narrower binding than the flow page draws, which the summary states.",
         },
@@ -840,7 +840,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator describes its own deployed service or production arrangement. No independent operational test or prevalence estimate.",
         },
@@ -867,7 +867,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator describes this mechanism in its own service’s documentation. Read in Norwegian. No independent operational test.",
         },
@@ -933,7 +933,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "mcp-authorization",
-    reviewedOn: "2026-12-01",
+    reviewedOn: "2026-12-17",
     scope:
       "Remote HTTP MCP authorization, with the site’s 28 July 2026 revision as context. Each entry covers the named role and features; it is not a claim of complete revision conformance.",
     searchNote:
@@ -968,7 +968,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation read for this product, role and mechanism. Release wording is limited to what the cited source states.",
         },
@@ -1002,7 +1002,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation read for this product, role and mechanism. Release wording is limited to what the cited source states.",
         },
@@ -1033,10 +1033,18 @@ export const profiles: ImplementationProfile[] = [
             quote:
               "Using Keycloak as an authorization server for Model Context Protocol (MCP) servers.",
           },
+          {
+            title: "Integrating with Model Context Protocol",
+            url: "https://www.keycloak.org/securing-apps/mcp-authz-server",
+            publisher: "Keycloak",
+            section: "Token Audience Binding and Validation",
+            quote:
+              "Keycloak supports Resource Indicators for OAuth 2.0 (RFC 8707) as an experimental feature.",
+          },
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation read for this product, role and mechanism. Release wording is limited to what the cited source states.",
         },
@@ -1078,7 +1086,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The project documents both roles for this mechanism. The client quote is the middle of a sentence, cut where inline code would break the match; the page’s Client ID Metadata Documents section names the 2026-07-28 revision.",
         },
@@ -1112,7 +1120,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation read for this product, role and mechanism. developers.openai.com/codex/mcp redirects to this page.",
         },
@@ -1146,7 +1154,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation read for this product, role and mechanism. Release wording is limited to what the cited source states.",
         },
@@ -1190,7 +1198,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-12-01",
+          checkedOn: "2026-12-17",
           rationale:
             "The vendor’s dated GA announcement and its product documentation read for this role and mechanism. The stage comes from “General Availability” in the announcement.",
         },
@@ -1220,7 +1228,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator describes its own deployed service or production arrangement. No independent operational test or prevalence estimate.",
         },
@@ -1256,7 +1264,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator documents the mechanism for its own hosted service, with a dated release. The exchange was not tested.",
         },
@@ -1283,7 +1291,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator documents the mechanism for its own hosted service. The exchange was not tested.",
         },
@@ -1323,7 +1331,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "workload-identity-federation",
-    reviewedOn: "2026-12-01",
+    reviewedOn: "2026-12-17",
     scope:
       "A workload presents a runtime-established identity across a trust boundary to obtain short-lived access. Issuer, receiving token service and broker roles are distinct.",
     searchNote:
@@ -1358,7 +1366,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation read for this product, role and mechanism. Release wording is limited to what the cited source states.",
         },
@@ -1392,7 +1400,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation read for this product, role and mechanism. Release wording is limited to what the cited source states.",
         },
@@ -1434,7 +1442,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker documents its token service receiving tokens from another trust domain. The user guide states that OIDC federation supports machine-to-machine authentication such as CI/CD pipelines.",
         },
@@ -1478,7 +1486,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-12-01",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker documents its platform issuing workload identity credentials for receivers in other trust domains, and its launch post gives the date and availability. The ‘ ,’ spacing in the second quote is the page’s, from link markup. The user guide’s sentence naming GetWebIdentityToken was read in the HTML but the check fetches a Markdown rendering where the name is a link, so a neighbouring sentence is quoted.",
         },
@@ -1513,7 +1521,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The project documents its issuer role for external relying parties, with a feature-state banner for the stage. It is the self-hosted issuer the flow’s worked example uses.",
         },
@@ -1547,7 +1555,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker documents the workload-side exchange across its SDKs and CLI.",
         },
@@ -1581,7 +1589,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s repository documents the workload side between the two products already recorded for this flow. The support disclaimer is recorded as the stage label because it is the source’s own wording.",
         },
@@ -1602,7 +1610,7 @@ export const profiles: ImplementationProfile[] = [
         summary:
           "The npm registry accepts publishes from a workflow a package has configured as a trusted publisher. The npm CLI detects the CI job’s OIDC token and exchanges it for a short-lived publish token.",
         limits:
-          "Limited to the CI/CD providers npm lists, on cloud-hosted runners only, and it requires npm CLI 11.5.1 or later. It covers publishing and dist-tag changes, not installing private packages, which still needs a token.",
+          "Requires a supported CI provider, a cloud-hosted runner, npm CLI 11.5.1 or later and Node.js 22.14.0 or later. Publishing and dist-tag changes have separate permissions. Installing private packages still needs a token.",
         sources: [
           {
             title: "Trusted publishing for npm packages",
@@ -1641,7 +1649,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker documents the receiver, the publish API and its own CLI as the workload client, and its changelog gives the stage and date. Each of the three parties now rests on its own passage: the CLI detecting the OIDC token, the CLI exchanging it for a publish token, and the registry accepting publishes from the configured workflow.",
         },
@@ -1692,7 +1700,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "PyPI’s administrators document the receiving side of the registry they run. The second reader recorded it as an implementation rather than a deployment report: the sources describe a feature PyPI offers package maintainers, as npm’s do, not an account of PyPI’s own workloads federating. It is the second entry for the target API.",
         },
@@ -1722,7 +1730,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator describes its own deployed service or production arrangement. No independent operational test or prevalence estimate.",
         },
@@ -1750,7 +1758,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator describes its own arrangement in its own words. The target API is GitHub’s, reached through a token service Chainguard runs.",
         },
@@ -1795,7 +1803,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "spiffe-workload-identity",
-    reviewedOn: "2026-11-19",
+    reviewedOn: "2026-12-17",
     scope:
       "SPIFFE X.509-SVID issuance, delivery and use for workload mutual TLS. JWT-SVID use alone and generic mTLS do not establish this illustrated path.",
     searchNote:
@@ -1830,7 +1838,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation read for this product, role and mechanism. Release wording is limited to what the cited source states.",
         },
@@ -1864,7 +1872,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation read for this product, role and mechanism. Release wording is limited to what the cited source states.",
         },
@@ -1898,7 +1906,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The project documents its library on both ends of the illustrated mutual TLS call. It is a library in application code, where the existing entry is a mesh proxy.",
         },
@@ -1939,7 +1947,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker documents a SPIFFE issuer and a Workload API agent of its own, independent of SPIRE. It is a commercial product, where the existing issuer entry is the project’s reference.",
         },
@@ -1981,7 +1989,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker documents a hosted issuer of SPIFFE-identified X.509 credentials with attestation and provisioning. It is the only hosted issuer in this record, and it names agentic workloads. The sentence on mutual TLS was read on the page; the site serves the check a Markdown rendering in which “mutual TLS (mTLS)” is a link, so the opening sentence is quoted instead.",
         },
@@ -2012,7 +2020,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator describes its own deployed service or production arrangement. No independent operational test or prevalence estimate.",
         },
@@ -2040,7 +2048,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator describes its own production arrangement in its own words. Present-day operation was not established.",
         },
@@ -2069,7 +2077,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator describes its own production arrangement in its own words, with mutual TLS on SPIRE-issued identities in the data center.",
         },
@@ -2111,7 +2119,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "device-authorization",
-    reviewedOn: "2026-11-19",
+    reviewedOn: "2026-12-17",
     scope:
       "RFC 8628 device authorization for input-constrained clients. The client requests a code and polls while the user approves in a browser. Support for resource indicators and specific phishing mitigations is a separate question.",
     genericParties: ["api"],
@@ -2148,7 +2156,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The publisher documents this role and mechanism. Availability is stated only within the cited release conditions.",
         },
@@ -2189,7 +2197,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The publisher documents this role and mechanism. Availability is stated only within the cited release conditions.",
         },
@@ -2224,7 +2232,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The publisher documents this role and mechanism. Availability is stated only within the cited release conditions.",
         },
@@ -2244,10 +2252,10 @@ export const profiles: ImplementationProfile[] = [
           {
             publisher: "GitHub",
             title: "cli/oauth README",
-            url: "https://github.com/cli/oauth#readme",
+            url: "https://github.com/cli/oauth/blob/main/README.md",
             section: "oauth",
             quote:
-              "To accommodate client apps, this library implements the OAuth Device Authorization Grant which GitHub.com now supports.",
+              "With Device flow, the user is presented with a one-time code that they will have to enter in a web browser while authorizing the app on the server.",
           },
         ],
         release: {
@@ -2258,7 +2266,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The publisher documents this role and mechanism. Availability is stated only within the cited release conditions.",
         },
@@ -2299,7 +2307,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The publisher documents this role and mechanism. The stage follows the reference’s Stable version label, as for the client-credentials entry.",
         },
@@ -2343,7 +2351,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The publisher documents this library’s role and the issuer’s device authorization grant. The second source ties Microsoft’s device code flow to the OAuth device grant.",
         },
@@ -2373,7 +2381,7 @@ export const profiles: ImplementationProfile[] = [
         attribution: "operator-report",
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator documents the mechanism for its own service. Usage and interoperability were not independently tested.",
         },
@@ -2401,7 +2409,7 @@ export const profiles: ImplementationProfile[] = [
         attribution: "operator-report",
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator documents the mechanism for its own service. Usage and interoperability were not independently tested.",
         },
@@ -2445,7 +2453,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator documents the mechanism for its own service. The publication date is the date the release notes give for 27.2.0. The CLI source shows the RFC 8628 grant type. Usage was not independently tested.",
         },
@@ -2500,7 +2508,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "client-credentials",
-    reviewedOn: "2026-12-01",
+    reviewedOn: "2026-12-17",
     scope:
       "OAuth client credentials for access on an application’s own authority. Separate the grant from client authentication. The illustrated flow uses a signed JWT assertion and a resource indicator.",
     searchNote:
@@ -2538,7 +2546,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The publisher documents this role and mechanism. Availability is stated only within the cited release conditions.",
         },
@@ -2572,7 +2580,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-12-01",
+          checkedOn: "2026-12-17",
           rationale:
             "The publisher documents this role and mechanism. Availability is stated only within the cited release conditions.",
         },
@@ -2594,8 +2602,15 @@ export const profiles: ImplementationProfile[] = [
             title: "Overview",
             url: "https://docs.spring.io/spring-authorization-server/reference/overview.html#feature-list",
             section: "Feature List",
+            quote: "Client Credentials Grant",
+          },
+          {
+            publisher: "Spring Authorization Server",
+            title: "Overview",
+            url: "https://docs.spring.io/spring-authorization-server/reference/overview.html#feature-list",
+            section: "Feature List",
             quote:
-              "Spring Authorization Server supports the following features:",
+              "Client Authentication client_secret_basic client_secret_post client_secret_jwt private_key_jwt",
           },
         ],
         release: {
@@ -2606,7 +2621,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The publisher documents this role and mechanism. Availability is stated only within the cited release conditions.",
         },
@@ -2648,7 +2663,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The publisher documents this role and mechanism. Availability is stated only within the cited release conditions.",
         },
@@ -2682,7 +2697,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker documents its own API authorizing app-only callers that use the client credentials grant. The page shows a last update of 29 August 2025, which is not a publication date and is not recorded.",
         },
@@ -2725,7 +2740,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker documents its library in the API role for app-only tokens, and a second page of its own ties daemon apps to the client credentials grant.",
         },
@@ -2767,7 +2782,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-12-01",
+          checkedOn: "2026-12-17",
           rationale:
             "The publisher documents the client role for the grant and for signed client authentication in its current stable reference.",
         },
@@ -2801,7 +2816,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker documents its Python library in the client role with certificate credentials. It adds a Python client to the JavaScript and Java ones.",
         },
@@ -2844,7 +2859,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker documents the token endpoint and the API-side mapping for backend apps. The page carries the whole documentation set in one HTML response; the passages were read in it.",
         },
@@ -2879,7 +2894,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker documents its product as the client in this grant with a signed assertion. It is a product client, where the other agent entries are libraries. “Updated” is not a publication date and is not recorded as one.",
         },
@@ -2917,7 +2932,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator documents its own service. It is the first deployment report in this record with signed client assertions and a resource indicator. Usage was not tested.",
         },
@@ -2958,7 +2973,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "token-exchange",
-    reviewedOn: "2026-12-01",
+    reviewedOn: "2026-12-17",
     scope:
       "RFC 8693 exchanges of an incoming subject token for downstream access. Keep issuer and client roles separate, and distinguish the base grant, actor delegation, and explicitly documented service-specific variants.",
     genericParties: ["agent"],
@@ -3004,7 +3019,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The publisher documents this role and mechanism. Availability is stated only within the cited release conditions.",
         },
@@ -3046,7 +3061,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The publisher documents this role and mechanism. Availability is stated only within the cited release conditions.",
         },
@@ -3080,7 +3095,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-12-01",
+          checkedOn: "2026-12-17",
           rationale:
             "The publisher documents this role and mechanism. Availability is stated only within the cited release conditions.",
         },
@@ -3125,7 +3140,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The publisher documents this role and mechanism. Availability is stated only within the cited release conditions.",
         },
@@ -3164,11 +3179,11 @@ export const profiles: ImplementationProfile[] = [
           stage: "unspecified",
           label: "Stage unspecified",
           detail:
-            "The concept guides, last updated 10 November 2026, do not name a release or stage for token exchange or for reading the act claim.",
+            "The concept guides, updated 15 December 2026, do not name a release or stage for token exchange or for reading the act claim.",
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker documents both roles for this mechanism. The api party rests on the act-claim reading the embedded authorization server guide describes for any validated JWT.",
         },
@@ -3182,7 +3197,7 @@ export const profiles: ImplementationProfile[] = [
         product: "WorkOS Connect",
         role: "Authorization server",
         summary:
-          "Exchanges an access token issued for one registered resource for a token aimed at another. The new token keeps the user as subject, can only narrow scope, and carries an act claim naming the exchanging application, nested when the token was exchanged before.",
+          "Exchanges an access token for a token aimed at another registered resource. The new token keeps the user as subject and can only narrow scope. Its act claim names the application and nests the prior actor unless the same application exchanges the token again.",
         limits:
           "Only first-party Connect apps that authenticate with a client secret can use the grant. No refresh token or ID token is issued. The reference does not mention an actor_token parameter: the actor is the authenticated client.",
         sources: [
@@ -3212,7 +3227,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s API reference and changelog document this role and mechanism, including the act claim.",
         },
@@ -3264,7 +3279,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-12-01",
+          checkedOn: "2026-12-17",
           rationale:
             "The project’s own release announcement and engineering post document this role and mechanism.",
         },
@@ -3294,7 +3309,7 @@ export const profiles: ImplementationProfile[] = [
         attribution: "operator-report",
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator documents the mechanism for its own service. Usage and interoperability were not independently tested.",
         },
@@ -3330,7 +3345,7 @@ export const profiles: ImplementationProfile[] = [
         attribution: "operator-report",
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator documents a service-specific variant for its own service, like the Snowflake entry. Usage was not established.",
         },
@@ -3385,7 +3400,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "ciba",
-    reviewedOn: "2026-11-19",
+    reviewedOn: "2026-12-17",
     scope:
       "OpenID Connect CIBA, including the backchannel request and the token delivery mode the source describes. User notification, Rich Authorization Requests and API enforcement each need their own evidence.",
     searchNote:
@@ -3420,7 +3435,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary product or project documentation establishes the named role and mechanism. Release wording follows the source.",
         },
@@ -3457,7 +3472,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary product or project documentation establishes the named role and mechanism. Release wording follows the source.",
         },
@@ -3493,7 +3508,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary product or project documentation establishes the named role and mechanism. Release wording follows the source.",
         },
@@ -3527,7 +3542,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary product or project documentation establishes the named role and mechanism. Release wording follows the source.",
         },
@@ -3568,7 +3583,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s own package README read for the client role. Read from raw.githubusercontent.com.",
         },
@@ -3603,7 +3618,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s own documentation read for the client role. It adds push delivery, which the recorded client documents only as ping and poll.",
         },
@@ -3617,9 +3632,9 @@ export const profiles: ImplementationProfile[] = [
         parties: ["as"],
         release: {
           stage: "unspecified",
-          label: "Documented in the 26.8.2 guide",
+          label: "Documented in the 26.8.3 guide",
           detail:
-            "The Server Administration Guide for 26.8.2 documents the CIBA policy without a release stage.",
+            "The Server Administration Guide for 26.8.3 documents the CIBA policy without a release stage.",
         },
         summary:
           "Accepts backchannel requests at its CIBA endpoint and hands user authentication to an external authentication entity through a provider interface. Only poll delivery and login_hint are supported.",
@@ -3645,9 +3660,9 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
-            "The project’s own guide read for this role and mechanism. The guide is the latest version, 26.8.2, on the day of the check.",
+            "The project’s own guide read for this role and mechanism. The guide is the latest version, 26.8.3, on the day of the check.",
         },
       },
       {
@@ -3699,7 +3714,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The operator’s own integration guide read for the issuer role, recorded as a hosted implementation as Vipps MobilePay is. It shows a transaction registered before approval, which the other issuers recorded do not.",
         },
@@ -3731,7 +3746,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator describes its own arrangement. The account was not tested independently.",
         },
@@ -3785,7 +3800,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "agent-to-agent",
-    reviewedOn: "2026-11-19",
+    reviewedOn: "2026-12-17",
     scope:
       "Agent2Agent protocol discovery, card signing and verification, request authentication and task authorization. Scope support to the documented role, transport and revision. Label older deployment accounts with their reported revision.",
     searchNote:
@@ -3828,7 +3843,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary product or project documentation establishes the named role and mechanism. Release wording follows the source.",
         },
@@ -3871,7 +3886,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary product or project documentation establishes the named role and mechanism. Release wording follows the source.",
         },
@@ -3914,7 +3929,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary product or project documentation establishes the named role and mechanism. Release wording follows the source.",
         },
@@ -3948,7 +3963,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary product or project documentation establishes the named role and mechanism. Release wording follows the source.",
         },
@@ -4000,7 +4015,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s developer guides document the gateway as an A2A server whose card names Atlassian’s authorization server, and the maker’s community announcement gives the stage. The announcement is posted by an Atlassian staff author in Atlassian’s forum. Second reading: the community post’s author carries the ‘Atlassian Team’ label in the page data.",
         },
@@ -4042,7 +4057,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s SDK guide read for the client, server and token-exchange roles. The stage is the guide’s own word. The token exchange is described in the guide’s export tables and code samples; the zone’s exchange endpoint itself was not read. Second reading: the authorization-server party was removed. The packages request tokens; the zone that issues them is Keycard’s hosted service, which this guide does not document and whose stage it does not give.",
         },
@@ -4073,7 +4088,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator describes its own arrangement. The account was not tested independently.",
         },
@@ -4122,7 +4137,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "step-up-authorization",
-    reviewedOn: "2026-11-19",
+    reviewedOn: "2026-12-17",
     scope:
       "RFC 9470 step-up challenges and the authorization-server response. A stronger or fresher login, transaction-specific consent under RFC 9396, and API enforcement each require their own evidence.",
     searchNote:
@@ -4158,7 +4173,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation identifies the product, role and mechanism. Support is scoped to the behavior and conditions described by the publisher.",
         },
@@ -4193,7 +4208,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation identifies the product, role and mechanism. Support is scoped to the behavior and conditions described by the publisher.",
         },
@@ -4228,7 +4243,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation identifies the product, role and mechanism. Support is scoped to the behavior and conditions described by the publisher.",
         },
@@ -4270,7 +4285,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s specifications page and sample page read. The parties are limited to the issuer, because the API and client exist only as sample code.",
         },
@@ -4304,7 +4319,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s own guide read for this role and mechanism. The page names RFC 9470 and shows the challenge.",
         },
@@ -4333,7 +4348,7 @@ export const profiles: ImplementationProfile[] = [
         attribution: "operator-report",
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator describes this mechanism for its own service. The checked source does not establish traffic or independent interoperability.",
         },
@@ -4373,7 +4388,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "cross-app-access",
-    reviewedOn: "2026-12-01",
+    reviewedOn: "2026-12-17",
     scope:
       "ID-JAG issuance, exchange and redemption for enterprise-managed authorization, including implementations of the MCP extension. General workforce SSO and generic cross-domain JWT support do not establish ID-JAG.",
     genericParties: ["mcp"],
@@ -4421,7 +4436,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation identifies the product, role and mechanism. Support is scoped to the behavior and conditions described by the publisher.",
         },
@@ -4457,7 +4472,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-12-01",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation identifies the product, role and mechanism. Support is scoped to the behavior and conditions described by the publisher.",
         },
@@ -4491,7 +4506,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation identifies the product, role and mechanism. Support is scoped to the behavior and conditions described by the publisher.",
         },
@@ -4526,7 +4541,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation identifies the product, role and mechanism. Support is scoped to the behavior and conditions described by the publisher.",
         },
@@ -4578,7 +4593,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The project’s own SDK documentation covers both roles for this mechanism.",
         },
@@ -4612,7 +4627,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The project’s own SDK guide documents the client role for this mechanism.",
         },
@@ -4662,7 +4677,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s documentation describes both roles for this mechanism. Early Access is recorded as preview.",
         },
@@ -4697,7 +4712,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-12-01",
+          checkedOn: "2026-12-17",
           rationale:
             "Slack's own developer guide read, at its Markdown address, for this product, role and mechanism.",
         },
@@ -4733,7 +4748,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-12-01",
+          checkedOn: "2026-12-17",
           rationale:
             "Zoom's own developer page read, at its Markdown address, for this product, both roles and the mechanism.",
         },
@@ -4771,7 +4786,7 @@ export const profiles: ImplementationProfile[] = [
         attribution: "operator-report",
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator describes this mechanism for its own service. The checked source does not establish traffic or independent interoperability.",
         },
@@ -4812,7 +4827,7 @@ export const profiles: ImplementationProfile[] = [
         attribution: "operator-report",
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator’s engineering blog describes its own service. Private beta is stated as of publication; later status was not established.",
         },
@@ -4848,7 +4863,7 @@ export const profiles: ImplementationProfile[] = [
         attribution: "operator-report",
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator documents the mechanism for its own service. Usage was not established.",
         },
@@ -4903,7 +4918,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "identity-chaining",
-    reviewedOn: "2026-11-19",
+    reviewedOn: "2026-12-17",
     scope:
       "Cross-domain chaining with an RFC 8693 exchange for an assertion targeted at a second authorization server, then RFC 7523 redemption for that server’s access token. Support for the separate ID-JAG profile does not by itself establish this chain.",
     genericParties: ["api"],
@@ -4948,7 +4963,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation identifies the product, role and mechanism. Support is scoped to the behavior and conditions described by the publisher.",
         },
@@ -4972,8 +4987,7 @@ export const profiles: ImplementationProfile[] = [
             url: "https://raw.githubusercontent.com/authgent/authgent/main/STANDARDS.md",
             section:
               "draft-ietf-oauth-identity-chaining (rev -17) — section by section",
-            quote:
-              "The two-step flow is implemented as two distinct code paths:",
+            quote: "Domain A (mint a JWT authorization grant)",
           },
           {
             publisher: "Dhruv Agnihotri",
@@ -4985,6 +4999,14 @@ export const profiles: ImplementationProfile[] = [
             quote:
               "An open-source OAuth 2.1 authorisation server implemented in Python, with both cross-domain identity chaining (per the first reported draft) and transaction-token issuance (per the second reported draft) as first-class flows on the token endpoint.",
           },
+          {
+            publisher: "authgent project",
+            title: "Standards Implementation Report",
+            url: "https://raw.githubusercontent.com/authgent/authgent/main/STANDARDS.md",
+            section:
+              "draft-ietf-oauth-identity-chaining (rev -17) — section by section",
+            quote: "Domain B (consume the grant via `jwt-bearer`)",
+          },
         ],
         release: {
           stage: "experimental",
@@ -4994,7 +5016,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation identifies the product, role and mechanism. Support is scoped to the behavior and conditions described by the publisher.",
         },
@@ -5026,7 +5048,7 @@ export const profiles: ImplementationProfile[] = [
     scope:
       "Implementations of the IETF OAuth Transaction Tokens draft for signed transaction context carried across calls within a trust domain. A generic JWT, RFC 8693 exchange, or the separate agent-context draft does not establish this capability.",
     searchNote:
-      "Selected transaction-token services and verification integrations from their project documentation. The reviewed sources describe examples, demos and release artifacts. They did not establish a named production deployment. A further search on 14 November 2026 added Janssen, whose claim names follow an earlier draft. No gateway beyond kontxt, no agent-side SDK and no deployment were found. On 17 December 2026, only the Janssen entry’s two source passages were re-read for a quotation correction; the remaining entries retain their own review dates.",
+      "Selected transaction-token services and verification integrations from their project documentation. The reviewed sources describe examples, demos and release artifacts. They did not establish a named production deployment. A further search on 14 November 2026 added Janssen, whose claim names follow an earlier draft. No gateway beyond kontxt, no agent-side SDK and no deployment were found.",
     implementations: [
       {
         kind: "implementation",
@@ -5064,7 +5086,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation identifies the product, role and mechanism. Support is scoped to the behavior and conditions described by the publisher.",
         },
@@ -5099,7 +5121,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation identifies the product, role and mechanism. Support is scoped to the behavior and conditions described by the publisher.",
         },
@@ -5144,7 +5166,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation identifies the product, role and mechanism. Support is scoped to the behavior and conditions described by the publisher.",
         },
@@ -5164,14 +5186,14 @@ export const profiles: ImplementationProfile[] = [
         sources: [
           {
             title: "OAuth Transaction Token",
-            url: "https://docs.jans.io/stable/janssen-server/auth-server/tokens/oauth-tx-tokens/",
+            url: "https://docs.jans.io/v2.7.1/janssen-server/auth-server/tokens/oauth-tx-tokens/",
             publisher: "Janssen Project",
             section: "Transaction Token Obtain/Replace",
             quote: "Transaction Tokens can be obtained at Token Endpoint",
           },
           {
             title: "OAuth Transaction Token",
-            url: "https://docs.jans.io/stable/janssen-server/auth-server/tokens/oauth-tx-tokens/",
+            url: "https://docs.jans.io/v2.7.1/janssen-server/auth-server/tokens/oauth-tx-tokens/",
             publisher: "Janssen Project",
             section: "TxToken custom script",
             quote:
@@ -5182,7 +5204,7 @@ export const profiles: ImplementationProfile[] = [
           stage: "unspecified",
           label: "Stage unspecified",
           detail:
-            "The stable documentation, which the page files under v2.6.1, describes the feature without a stage or a first release.",
+            "The v2.7.1 guide documents the feature without a stage or a first release.",
         },
         review: {
           state: "accepted",
@@ -5214,7 +5236,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "oauth-mtls",
-    reviewedOn: "2026-12-01",
+    reviewedOn: "2026-12-17",
     scope:
       "RFC 8705 certificate-bound OAuth access tokens. Issuer binding, presentation of the same client certificate and enforcement by the protected resource are distinct from mTLS client authentication at the token endpoint.",
     searchNote:
@@ -5249,7 +5271,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation identifies the product, role and mechanism. Support is scoped to the behavior and conditions described by the publisher.",
         },
@@ -5293,7 +5315,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation identifies the product, role and mechanism. Support is scoped to the behavior and conditions described by the publisher.",
         },
@@ -5329,7 +5351,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Primary documentation identifies the product, role and mechanism. Support is scoped to the behavior and conditions described by the publisher.",
         },
@@ -5374,7 +5396,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s own guide read for the client role and the issuer’s binding. Stage follows the guide’s “private preview”.",
         },
@@ -5388,9 +5410,9 @@ export const profiles: ImplementationProfile[] = [
         parties: ["as"],
         release: {
           stage: "unspecified",
-          label: "Client setting in the 26.8.2 guide",
+          label: "Client setting in the 26.8.3 guide",
           detail:
-            "The Server Administration Guide for 26.8.2 documents the client setting without a release stage.",
+            "The Server Administration Guide for 26.8.3 documents the client setting without a release stage.",
         },
         summary:
           "A per-client setting binds access and refresh tokens to the client certificate from the TLS handshake. Keycloak checks the certificate on refresh, UserInfo and its own logout endpoint.",
@@ -5408,9 +5430,9 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
-            "The project’s own guide read for this role and mechanism. The guide is the latest version, 26.8.2, on the day of the check.",
+            "The project’s own guide read for this role and mechanism. The guide is the latest version, 26.8.3, on the day of the check.",
         },
       },
       {
@@ -5463,7 +5485,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s guide and changelog read for this role and mechanism. The changelog’s date sits above the entry heading, as the earlier run noted for this page.",
         },
@@ -5497,7 +5519,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-12-01",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s own plan documentation read for this role and mechanism. No release stage is stated.",
         },
@@ -5526,7 +5548,7 @@ export const profiles: ImplementationProfile[] = [
         attribution: "operator-report",
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator describes this mechanism for its own service. The checked source does not establish traffic or independent interoperability.",
         },
@@ -5563,7 +5585,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "url-elicitation",
-    reviewedOn: "2026-11-19",
+    reviewedOn: "2026-12-17",
     scope:
       "MCP URL-mode elicitation for a tool call that needs an out-of-band user interaction. The flow illustrates 2026-07-28 multi-round-trip requests. Earlier server-initiated URL requests are labeled separately.",
     genericParties: ["third"],
@@ -5607,7 +5629,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The project or vendor documents this mechanism in the named role and scope.",
         },
@@ -5641,7 +5663,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The project or vendor documents this mechanism in the named role and scope.",
         },
@@ -5676,7 +5698,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The project or vendor documents this mechanism in the named role and scope.",
         },
@@ -5712,7 +5734,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The project or vendor documents this mechanism in the named role and scope.",
         },
@@ -5761,7 +5783,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The project documents both roles for the 2026-07-28 multi-round-trip path. The client page’s handler branches on mode url; the input-required page names the URL builder.",
         },
@@ -5795,7 +5817,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The publisher documents URL mode for this product in the client role. Release wording and revision are limited to what the guide states.",
         },
@@ -5836,7 +5858,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "aauth",
-    reviewedOn: "2026-11-19",
+    reviewedOn: "2026-12-17",
     scope:
       "These records cover parts of the person server flow reviewed against IETF AAuth draft -11. The diagram now follows the OpenID working group drafts. Support for the earlier exchange alone does not establish compatibility with those drafts.",
     searchNote:
@@ -5880,7 +5902,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The project or vendor documents this mechanism in the named role and scope.",
         },
@@ -5904,8 +5926,8 @@ export const profiles: ImplementationProfile[] = [
           "This is a resource-side component. The verifier source does not establish a deployed Person Server, a complete authorization exchange or full draft conformance.",
         sources: [
           {
-            title: "@aauth/resource token verifier at 9002b28",
-            url: "https://raw.githubusercontent.com/aauth-dev/packages-js/9002b289db6fe9614831fe734d142c119139463b/resource/src/verify-token.ts",
+            title: "@aauth/resource token verifier at 8c352c0",
+            url: "https://raw.githubusercontent.com/aauth-dev/packages-js/8c352c0864359e525728dc4e671c1057e7cf65f3/resource/src/verify-token.ts",
             publisher: "Hellō",
             section: "verifyToken (Main function)",
             quote:
@@ -5923,7 +5945,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The project or vendor documents this mechanism in the named role and scope.",
         },
@@ -5973,7 +5995,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The project’s README and changelog read for each role it claims. The parties are those its coverage table marks implemented for sections 5 to 7 of draft -11. The access server role is left out because this diagram has no such party. Second reading: the summary now gives what the coverage table marks, not only its legend.",
         },
@@ -5982,7 +6004,7 @@ export const profiles: ImplementationProfile[] = [
         kind: "implementation",
         id: "aauth-js-agent",
         organization: "Hellō",
-        product: "@aauth/agent 4.1.1 and @aauth/bootstrap 2.0.0",
+        product: "@aauth/agent 4.1.2 and @aauth/bootstrap 2.1.0",
         role: "Agent library and self-hosted agent provider CLI",
         parties: ["agent", "ap"],
         release: {
@@ -5998,7 +6020,7 @@ export const profiles: ImplementationProfile[] = [
         sources: [
           {
             title: "@aauth/agent README",
-            url: "https://github.com/aauth-dev/packages-js/blob/main/agent/README.md",
+            url: "https://raw.githubusercontent.com/aauth-dev/packages-js/8c352c0864359e525728dc4e671c1057e7cf65f3/agent/README.md",
             publisher: "Hellō",
             section: "@aauth/agent",
             quote:
@@ -6006,7 +6028,7 @@ export const profiles: ImplementationProfile[] = [
           },
           {
             title: "@aauth/bootstrap README",
-            url: "https://github.com/aauth-dev/packages-js/blob/main/bootstrap/README.md",
+            url: "https://raw.githubusercontent.com/aauth-dev/packages-js/8c352c0864359e525728dc4e671c1057e7cf65f3/bootstrap/README.md",
             publisher: "Hellō",
             section: "Quick Start",
             quote:
@@ -6014,7 +6036,7 @@ export const profiles: ImplementationProfile[] = [
           },
           {
             title: "@aauth/protocol README",
-            url: "https://github.com/aauth-dev/packages-js/blob/main/protocol/README.md",
+            url: "https://raw.githubusercontent.com/aauth-dev/packages-js/8c352c0864359e525728dc4e671c1057e7cf65f3/protocol/README.md",
             publisher: "Hellō",
             section: "@aauth/protocol",
             quote: "Tracks `draft-hardt-oauth-aauth-protocol-11`.",
@@ -6028,12 +6050,34 @@ export const profiles: ImplementationProfile[] = [
             quote:
               "Organization: Hellō. Coverage: agent token issuance, HTTP Message Signatures, resource token exchange, PS token endpoint. Level of maturity: exploratory.",
           },
+          {
+            title: "@aauth/agent manifest at 8c352c0",
+            url: "https://raw.githubusercontent.com/aauth-dev/packages-js/8c352c0864359e525728dc4e671c1057e7cf65f3/agent/package.json",
+            publisher: "Hellō",
+            section: "Package version",
+            quote: '"name": "@aauth/agent", "version": "4.1.2"',
+          },
+          {
+            title: "@aauth/bootstrap manifest at 8c352c0",
+            url: "https://raw.githubusercontent.com/aauth-dev/packages-js/8c352c0864359e525728dc4e671c1057e7cf65f3/bootstrap/package.json",
+            publisher: "Hellō",
+            section: "Package version",
+            quote: '"name": "@aauth/bootstrap", "version": "2.1.0"',
+          },
+          {
+            title: "AAuth for MCP at 8c352c0",
+            url: "https://raw.githubusercontent.com/aauth-dev/packages-js/8c352c0864359e525728dc4e671c1057e7cf65f3/README.md",
+            publisher: "Hellō",
+            section: "Protocol Support",
+            quote:
+              "The following spec features are **not yet supported**: - **Call chaining**",
+          },
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
-            "The maker’s package READMEs read for the agent and agent-provider roles. The stage comes from the draft’s implementation section, whose author is Hellō’s. Versions are from each package’s package.json on main.",
+            "The maker’s package READMEs read for the agent and agent-provider roles. The stage comes from the draft’s implementation section, whose author is Hellō’s. Both package versions and the READMEs come from commit 8c352c0.",
         },
       },
       {
@@ -6064,7 +6108,7 @@ export const profiles: ImplementationProfile[] = [
           },
           {
             title: "@aauth/bootstrap README",
-            url: "https://github.com/aauth-dev/packages-js/blob/main/bootstrap/README.md",
+            url: "https://raw.githubusercontent.com/aauth-dev/packages-js/8c352c0864359e525728dc4e671c1057e7cf65f3/bootstrap/README.md",
             publisher: "Hellō",
             section: "Quick Start",
             quote:
@@ -6073,7 +6117,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The operator’s own host page states the role, and the operator’s CLI documentation names it the default. The bootstrap quote spans two comment lines of a code block; the # is the comment marker, which the check drops. Second reading: kept, because the bootstrap README is the maker’s documentation naming the host as its default person server, but the compact card now says that only the role is stated.",
         },
@@ -6107,11 +6151,11 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "wimse-workload-tokens",
-    reviewedOn: "2026-11-19",
+    reviewedOn: "2026-12-17",
     scope:
       "Workload Identity Token (workload credentials draft -03) with a Workload Proof Token (draft -02). Issuance and propagation are recorded as separate components from proof generation and verification.",
     searchNote:
-      "Reviewed an exact-revision Rust reference implementation, experimental SPIRE issuance and an alpha mesh integration. No qualifying operator deployment or cross-product interoperability evidence was found. A further search on 14 November 2026 added two issuers in preview or beta and an experimental client library. No deployment and no second gateway were found.",
+      "Reviewed an exact-revision Rust reference implementation, experimental SPIRE issuance and an alpha mesh integration. No qualifying operator deployment or cross-product interoperability evidence was found. A further search on 14 November 2026 added two issuers in preview or beta and an experimental client library. The December check also found proof creation and verification in go-spiffe. No deployment or second gateway was found.",
     implementations: [
       {
         id: "wimse-wimsey",
@@ -6133,7 +6177,7 @@ export const profiles: ImplementationProfile[] = [
         sources: [
           {
             title: "wimsey README",
-            url: "https://github.com/kanywst/wimsey",
+            url: "https://github.com/dyokto/wimsey",
             publisher: "wimsey project",
             section: "Quick start",
             quote:
@@ -6141,7 +6185,7 @@ export const profiles: ImplementationProfile[] = [
           },
           {
             title: "wimsey spec map",
-            url: "https://github.com/kanywst/wimsey/blob/main/SPEC-MAP.md",
+            url: "https://github.com/dyokto/wimsey/blob/main/SPEC-MAP.md",
             publisher: "wimsey project",
             section: "Pinned revisions",
             quote:
@@ -6150,7 +6194,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The project or vendor documents this mechanism in the named role and scope.",
         },
@@ -6194,7 +6238,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The project or vendor documents this mechanism in the named role and scope.",
         },
@@ -6229,7 +6273,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The project or vendor documents this mechanism in the named role and scope.",
         },
@@ -6254,7 +6298,7 @@ export const profiles: ImplementationProfile[] = [
         sources: [
           {
             title: "WIT-SVID (Workload Identity Token)",
-            url: "https://d.spirl.com/mint/configuration/svid-issuance/wit-svid",
+            url: "https://d.defakto.security/mint/configuration/svid-issuance/wit-svid/",
             publisher: "Defakto Security",
             section: "WIT-SVID (Workload Identity Token)",
             quote:
@@ -6262,7 +6306,7 @@ export const profiles: ImplementationProfile[] = [
           },
           {
             title: "WIT-SVID (Workload Identity Token)",
-            url: "https://d.spirl.com/mint/configuration/svid-issuance/wit-svid",
+            url: "https://d.defakto.security/mint/configuration/svid-issuance/wit-svid/",
             publisher: "Defakto Security",
             section: "How it works",
             quote:
@@ -6271,7 +6315,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker documents its product as a WIT issuer, in preview. The draft’s implementation section listed it as alpha, which is the project’s self-report and was used only as a lead. It is a commercial issuer beside the project reference (SPIRE) and the pre-alpha one (wimsey).",
         },
@@ -6321,7 +6365,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s repository documents all three roles for WIT and WPT. It is the first entry from an organization other than the draft’s own community that documents WPT verification at the tool service, with extensions recorded as limits.",
         },
@@ -6331,35 +6375,70 @@ export const profiles: ImplementationProfile[] = [
         id: "wimse-go-spiffe",
         organization: "SPIFFE project",
         product: "go-spiffe",
-        role: "Workload library",
-        parties: ["agent"],
-        qualification: "Proof generation and verification unverified.",
+        role: "Workload and verifier library",
+        parties: ["agent", "tool"],
+        qualification:
+          "Experimental proof support. Replay protection is opt-in.",
         release: {
           stage: "experimental",
-          label: "Experimental since 2.7.0",
+          label: "Experimental proof verification in 2.11.0",
           detail:
-            "The changelog lists experimental support for WIT-SVIDs under 2.7.0, dated 3 June 2026.",
+            "WIT-SVID support began in 2.7.0. The experimental witwpt package added proof creation in 2.10.0 and verification in 2.11.0.",
         },
         summary:
-          "Go library that can fetch and watch WIT-SVIDs and WIT bundles from the Workload API, with experimental packages for WIT-SVIDs and their bundles.",
+          "The Go library fetches WIT-SVIDs and trust bundles from the Workload API. A workload can sign a proof bound to the credential and request target. A service can verify the WIT-SVID against the bundle and check the proof with the key in the credential.",
         limits:
-          "The changelog does not establish that the library creates or verifies a WPT, or which draft revision it follows. It depends on an issuer that serves WIT-SVIDs over the Workload API, such as SPIRE 1.16.0.",
+          "The package names WPT draft -02. Applications supply the expected audience and can configure a replay cache. They handle HTTP transport. The library depends on a WIT-SVID issuer.",
         sources: [
           {
             title: "go-spiffe CHANGELOG",
-            url: "https://github.com/spiffe/go-spiffe/blob/main/CHANGELOG.md",
+            url: "https://raw.githubusercontent.com/spiffe/go-spiffe/v2.11.0/CHANGELOG.md",
             publisher: "SPIFFE project",
             publishedOn: "2026-06-03",
             section: "[2.7.0] - 2026-06-03, Added",
             quote:
               "Workload API client support for fetching and watching WIT-SVIDs and WIT bundles",
           },
+          {
+            title: "go-spiffe changelog",
+            url: "https://raw.githubusercontent.com/spiffe/go-spiffe/v2.11.0/CHANGELOG.md",
+            publisher: "SPIFFE project",
+            publishedOn: "2026-11-27",
+            section: "2.10.0, Added",
+            quote:
+              "Experimental `exp/witwpt` package, which mints Workload Proof Tokens (WPTs) bound to a WIT-SVID and a request target",
+          },
+          {
+            title: "go-spiffe changelog",
+            url: "https://raw.githubusercontent.com/spiffe/go-spiffe/v2.11.0/CHANGELOG.md",
+            publisher: "SPIFFE project",
+            publishedOn: "2026-12-15",
+            section: "2.11.0, Added",
+            quote:
+              "WPT verification in the experimental `exp/witwpt` package through `Verifier`, which validates the WIT-SVID and the WPT bound to it, with optional replay protection",
+          },
+          {
+            title: "go-spiffe 2.11.0 proof creation",
+            url: "https://raw.githubusercontent.com/spiffe/go-spiffe/v2.11.0/exp/witwpt/mint.go",
+            publisher: "SPIFFE project",
+            section: "Package witwpt",
+            quote:
+              "protocol for WIT-SVIDs, as specified by draft-ietf-wimse-wpt-02.",
+          },
+          {
+            title: "go-spiffe 2.11.0 proof verification",
+            url: "https://raw.githubusercontent.com/spiffe/go-spiffe/v2.11.0/exp/witwpt/verify.go",
+            publisher: "SPIFFE project",
+            section: "Verifier.Verify",
+            quote:
+              "WIT against the bundle before checking the proof against its cnf key.",
+          },
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
-            "The project’s changelog documents the workload side of WIT-SVID delivery, the counterpart to SPIRE’s experimental issuance already recorded.",
+            "The changelog and tagged source document the workload and verifier roles separately. Replay protection needs a cache.",
         },
       },
     ],
@@ -6393,6 +6472,22 @@ export const profiles: ImplementationProfile[] = [
           "wimse-go-spiffe",
         ],
       },
+      {
+        id: "wimse-go-spiffe-2-10",
+        kind: "release",
+        date: "2026-11-27",
+        summary:
+          "go-spiffe 2.10.0 added experimental creation of Workload Proof Tokens bound to a WIT-SVID and a request target.",
+        evidenceIds: ["wimse-go-spiffe"],
+      },
+      {
+        id: "wimse-go-spiffe-2-11",
+        kind: "release",
+        date: "2026-12-15",
+        summary:
+          "go-spiffe 2.11.0 added a verifier for the WIT-SVID and its proof, with optional replay protection.",
+        evidenceIds: ["wimse-go-spiffe"],
+      },
     ],
   },
   {
@@ -6401,7 +6496,7 @@ export const profiles: ImplementationProfile[] = [
     scope:
       "Web Bot Auth signing, key discovery and verification. The site illustrates IETF working-group draft -01, which uses a labeled Signature-Agent member with a direct key-set URL. Older profiles are identified by their documented wire form.",
     searchNote:
-      "Reviewed primary signer and verifier documentation. The selected products document earlier or differing wire forms. No selected source established full support for the illustrated -01 profile. A further search on 14 November 2026 added two signers, a gateway policy and a demonstration module for a website. No site operator’s own account was found. On 17 December 2026, only OpenAI’s deployment account was re-read for its current signing scope and quotation; the remaining entries retain their own review dates.",
+      "Reviewed primary signer and verifier documentation. The selected products document earlier or differing wire forms. No selected source established full support for the illustrated -01 profile. A further search on 14 November 2026 added two signers, a gateway policy and a demonstration module for a website. No site operator’s own account was found.",
     implementations: [
       {
         id: "web-bot-auth-cloudflare",
@@ -6433,7 +6528,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The project or vendor documents this mechanism in the named role and scope.",
         },
@@ -6469,7 +6564,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The project or vendor documents this mechanism in the named role and scope.",
         },
@@ -6507,7 +6602,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The project or vendor documents this mechanism in the named role and scope.",
         },
@@ -6561,7 +6656,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s developer guide and dated announcement read for signing and key registration. The operator party is filled because AWS, not the customer, holds and registers the keys, per the announcement. Stage is the announcement’s and the guide’s word. Second reading: the summary’s claim about the key directory was narrowed to what the announcement says.",
         },
@@ -6614,7 +6709,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The project’s feature guide and changelog read for signing and the key directory. The site serves Markdown to the check’s Accept header and HTML to browsers; the quotes avoid links so both match. It adds a self-hosted signer, a kind the hosted and first-party signers in the record do not cover. The page describes the project as a free, non-commercial community ecosystem.",
         },
@@ -6656,7 +6751,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s policy reference read for verification and allowlisting. A gateway the API owner configures is a different kind of verifier from the two CDN and WAF entries. Second reading: the page’s key source is a directory the gateway owner configures, not the URL the request names, so the summary, limits and qualification now say so.",
         },
@@ -6700,7 +6795,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The project README read, and the source checked for the Ed25519 verification call and how it reads Signature-Agent. Lead from draft -01 Appendix F. It fills the website party because the site verifies for itself; it fills the verifier party because that is what it does.",
         },
@@ -6767,7 +6862,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "agent-payments",
-    reviewedOn: "2026-11-19",
+    reviewedOn: "2026-12-17",
     scope:
       "AP2 v0.2 autonomous payments using linked open and closed Checkout and Payment Mandates and signed receipts. Generic agent checkout, AP2 v0.1 and implementation intent are separate.",
     searchNote:
@@ -6821,7 +6916,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The project or vendor documents this mechanism in the named role and scope.",
         },
@@ -6877,7 +6972,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s own dated announcement read for the v0.2 mandate types, the autonomous binding check and availability. It is the first entry from outside the AP2 project. The parties follow the announcement’s issuance and verification roles; it names merchant platforms, payment providers, wallets and agents as users. Stage left unspecified because ‘available now’ is not a stage word. Second reading: ‘available now’ is the only availability statement, beside a call to contact the team; the stage stays unspecified and the limits now say how the post says to start.",
         },
@@ -6913,7 +7008,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "tool-call-authorization",
-    reviewedOn: "2026-12-01",
+    reviewedOn: "2026-12-17",
     scope:
       "AuthZEN evaluations for individual requests. A policy enforcement point maps the request and enforces the response. A policy decision point evaluates it. The draft COAZ mapping for MCP is a separate part of the flow.",
     genericParties: ["agent"],
@@ -6967,7 +7062,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The MCP reference maps a transfer destination to the resource identifier. The HTTP reference maps a refund request. The release notes group both middleware surfaces under AuthZEN authorization.",
         },
@@ -7001,7 +7096,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The project’s documentation links the final AuthZEN specification and explains how to enable its decision endpoints.",
         },
@@ -7037,7 +7132,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The shipped release confirms the experimental policy decision role described in the earlier announcement.",
         },
@@ -7079,7 +7174,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The project documents released artifacts, individual tool-call mappings and the limits of its demo setup.",
         },
@@ -7122,7 +7217,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s API reference and release notes, read for the decision-point role. The mapping table shows action.properties marked “Reserved for future use”.",
         },
@@ -7173,7 +7268,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-12-01",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s guide and release notes. The HTML pages build their text by script, so the Markdown versions Gravitee publishes at the same paths with .md are cited and were read.",
         },
@@ -7207,7 +7302,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s product documentation, read for the hosted decision-point role. It is the first hosted PDP in this record. No endpoint was called.",
         },
@@ -7241,7 +7336,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s policy reference, read for the enforcement role. The same page says “This policy is only available as part of our enterprise plans.” and documents throwOnError.",
         },
@@ -7283,7 +7378,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The project’s own README, read for the enforcement role. Its examples enforce on tools/call and map tool arguments through the COAZ-MCP CEL syntax.",
         },
@@ -7339,7 +7434,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "access-revocation",
-    reviewedOn: "2026-11-19",
+    reviewedOn: "2026-12-17",
     scope:
       "Session Revoked events sent over Shared Signals Framework (SSF) using the Continuous Access Evaluation Profile (CAEP). Signal transmission, reception and enforcement are separate roles. OAuth token revocation at the issuer is covered separately in the guide.",
     genericParties: ["agent"],
@@ -7370,12 +7465,12 @@ export const profiles: ImplementationProfile[] = [
             publisher: "Okta",
             section: "SSF Transmitter",
             quote:
-              "Okta's SSF Transmitter currently supports two types of CAEP events: Session Revoked and Credential Change.",
+              "The following Okta events are mapped to the CAEP Session Revoked event: user.session.end",
           },
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The API reference names the Session Revoked event and the originating Okta event.",
         },
@@ -7401,7 +7496,7 @@ export const profiles: ImplementationProfile[] = [
           {
             title:
               "Google Workspace Shared Signals Framework Integration Guide",
-            url: "https://developers.google.com/workspace/shared-signals/api/ssf-api",
+            url: "https://developers.google.com/workspace/shared-signals/api/ssf-api?hl=en",
             publisher: "Google",
             section:
               "Google Workspace Shared Signals Framework (SSF) Integration Guide",
@@ -7411,7 +7506,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The integration guide specifies the receiver’s initial event, sample payload and enrollment stage.",
         },
@@ -7440,12 +7535,20 @@ export const profiles: ImplementationProfile[] = [
             publisher: "SailPoint",
             section: "Transmitter Streams Supported Events",
             quote:
-              "SailPoint Shared Signals Framework Transmitters Streams support the following event types.",
+              "SailPoint Shared Signals Framework Transmitters Streams support the following event types. CAEP Events Session Revoked",
+          },
+          {
+            title: "Shared Signals Framework",
+            url: "https://documentation.sailpoint.com/saas/help/shared_signals/index.html",
+            publisher: "SailPoint",
+            section: "Receiver Streams Supported Events",
+            quote:
+              "CAEP Events Device compliance change Risk level change Token claims change Credential change Session Revoked",
           },
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The supported-event lists include Session Revoked in both roles and the workflow section explains how receivers handle events.",
         },
@@ -7481,7 +7584,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The operator setup guide names the source events and their CAEP mapping and identifies Apple as the receiver.",
         },
@@ -7526,7 +7629,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The project’s release notes and its announcement, read for the transmitter role. The announcement names session-revoked among the events sent to Apple Business and says it was first available in the nightly release. It is the first self-hosted, open-source transmitter in this record.",
         },
@@ -7540,9 +7643,9 @@ export const profiles: ImplementationProfile[] = [
         parties: ["calendar"],
         release: {
           stage: "unspecified",
-          label: "0.7, pre-1.0",
+          label: "0.8, pre-1.0",
           detail:
-            "The site lists version 0.7 on every platform and says the API may still change. It names no support stage.",
+            "The site lists version 0.8 on every platform and says the API may still change. It names no support stage.",
         },
         summary:
           "A receiver library for Java, .NET, Go, Rust and Python. It verifies incoming events, rejects the access tokens of a revoked session at the resource server and ends the matching local sessions.",
@@ -7566,10 +7669,18 @@ export const profiles: ImplementationProfile[] = [
             section: "Test your receiver",
             quote: "easyssf is pre-1.0 and its API may still change.",
           },
+          {
+            title:
+              "easyssf: Shared Signals Framework support for Java, .NET, Go, Rust and Python",
+            url: "https://easyssf.org/",
+            publisher: "easyssf project",
+            section: "Shared Signals Framework",
+            quote: "0.8 on every platform",
+          },
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The project’s own site, read for the receiving API role. It is the first library in this record for the calendar party, and the passage matches the diagram’s rejection of the old token.",
         },
@@ -7602,7 +7713,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The event organizer’s table reports role-specific test outcomes. The count uses implementation rows and the underlying exercise spans three days.",
         },
@@ -7639,7 +7750,7 @@ export const profiles: ImplementationProfile[] = [
     scope:
       "Biscuit authorization tokens that holders can narrow offline by appending checks, with the receiving service verifying the token and applying those checks.",
     searchNote:
-      "The review read the project’s library, an agent mesh implementation and reports from two operators. The reports cover separate uses in messaging and data access. Format versions and deployed policy details are limited to what the operators describe. A further search on 14 November 2026 added three more of the project’s libraries and a gateway that uses one. No new operator account was found. On 17 December 2026, only the biscuit-wasm guide and README were re-read for their differing versions, module formats and attenuation API; the remaining entries retain their own review dates.",
+      "The review read the project’s library, an agent mesh implementation and reports from two operators. The reports cover separate uses in messaging and data access. Format versions and deployed policy details are limited to what the operators describe. A further search on 14 November 2026 added three more of the project’s libraries and a gateway that uses one. No new operator account was found.",
     implementations: [
       {
         kind: "implementation",
@@ -7672,13 +7783,12 @@ export const profiles: ImplementationProfile[] = [
             url: "https://github.com/eclipse-biscuit/biscuit-rust/releases/tag/biscuit-auth-6.0.0",
             publisher: "Eclipse Biscuit project",
             section: "biscuit-auth-6.0.0",
-            quote:
-              "For clarity, beta releases items from the changelogs have been merged into a single entry",
+            quote: "biscuit-auth 6.0.0",
           },
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The Rust project’s example shows both the appended block and request-time authorization.",
         },
@@ -7728,7 +7838,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The project documents offline attenuation for sub-agents, verification at the node and a Biscuit Go dependency.",
         },
@@ -7777,7 +7887,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The project’s own READMEs. The library README’s example appends a TTL check with addBlock and says the secret key is not needed. Its version line reads “supports v3.0 to v3.3 biscuits (both open and sealed)”; it is not quoted because link markup splits it. It is the first implementation here that does not wrap the Rust library.",
         },
@@ -7818,7 +7928,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The project’s own README, read for each listed use case. The documentation site at python.biscuitsec.org has a section on appending a block.",
         },
@@ -7881,9 +7991,9 @@ export const profiles: ImplementationProfile[] = [
         parties: ["issuer", "api"],
         release: {
           stage: "unspecified",
-          label: "2.0.0 release documented",
+          label: "2.2.0 release documented",
           detail:
-            "The README links the 2.0.0 release of the extension. It names no release stage.",
+            "The README links the 2.2.0 release of the extension. It names no release stage.",
         },
         summary:
           "An extension to the Otoroshi gateway that forges Biscuit tokens, verifies incoming ones on routes against configured rules and policies, and can attenuate tokens at the gateway.",
@@ -7918,14 +8028,14 @@ export const profiles: ImplementationProfile[] = [
             title: "Cloud APIM - Otoroshi Biscuit Studio README",
             url: "https://github.com/cloud-apim/otoroshi-biscuit-studio/blob/main/README.md",
             publisher: "Cloud APIM",
-            section: "Cloud APIM - Otoroshi Biscuit Studio",
+            section: "Download the Biscuit Studio extension",
             quote:
-              "The Otoroshi Biscuit Studio is set of Otoroshi plugins to use Biscuit Tokens into your Gateway.",
+              "https://github.com/cloud-apim/otoroshi-biscuit-studio/releases/download/2.2.0/otoroshi-biscuit-studio-2.2.0.jar",
           },
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s documentation and build file. It is the first gateway product in this record and fills the verifying API side; the agent-side attenuation is not what it documents.",
         },
@@ -7956,7 +8066,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The operator describes actual internal use, including how it attenuated a token and how the Pulsar plugin checks the request.",
         },
@@ -7992,7 +8102,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The operator states that it uses Biscuit for resource authorization. Its guide describes signature verification and attenuation separately from that report.",
         },
@@ -8046,7 +8156,7 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "gnap",
-    reviewedOn: "2026-11-19",
+    reviewedOn: "2026-12-17",
     scope:
       "GNAP grant requests and continuation, plus the resource server’s token checks. Implementations may cover a particular profile or part of RFC 9635. RFC 9767 resource-server capabilities need separate evidence.",
     searchNote:
@@ -8065,12 +8175,11 @@ export const profiles: ImplementationProfile[] = [
         },
         id: "gnap-sunet",
         parties: ["as"],
-        qualification:
-          "No HTTP Message Signatures, key-bound access tokens or RFC 9767 introspection.",
+        qualification: "No RFC 9767 token introspection.",
         summary:
-          "Targets RFC 9635 and documents grant requests, transaction continuation and browser interaction for consent.",
+          "Targets RFC 9635 and documents grant requests, continuation and browser consent. The server accepts HTTP Message Signatures and issues a key-bound access token when the client omits the bearer flag.",
         limits:
-          "The project lists HTTP Message Signatures, key-bound access tokens and RFC 9767 token introspection as unsupported.",
+          "The resource server must verify possession of the bound key. SUNET lists HTTP signature key rotation, HMAC and RFC 9767 introspection as unsupported.",
         sources: [
           {
             title: "SUNET Auth Server README",
@@ -8080,10 +8189,33 @@ export const profiles: ImplementationProfile[] = [
             quote:
               "SUNET Auth Server is an authentication server that implements the GNAP protocol (RFC 9635), allowing users to request JWT access tokens using various authentication methods including mutual TLS, JWKs, and SAML2.",
           },
+          {
+            title: "SUNET Auth Server README",
+            url: "https://raw.githubusercontent.com/SUNET/sunet-auth-server/main/README.md",
+            publisher: "SUNET",
+            section: "Key Proofs, httpsig",
+            quote:
+              "`httpsig` (RFC 9635 7.3.1, RFC 9421 and RFC 9530) is supported for keys sent by value",
+          },
+          {
+            title: "SUNET Auth Server README",
+            url: "https://raw.githubusercontent.com/SUNET/sunet-auth-server/main/README.md",
+            publisher: "SUNET",
+            section: "Key-bound access tokens",
+            quote:
+              "A grant request without the `bearer` access token flag gets a key-bound access token",
+          },
+          {
+            title: "SUNET Auth Server README",
+            url: "https://raw.githubusercontent.com/SUNET/sunet-auth-server/main/README.md",
+            publisher: "SUNET",
+            section: "Known Limitations",
+            quote: "Access token **introspection** (RFC 9767)",
+          },
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The project documents the endpoints and known limitations of the server. Repository readiness wording alone does not establish a live deployment.",
         },
@@ -8133,7 +8265,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The auth service guide names grants, continuation and the library used by the resource-server side. Release tags provide the beta wording.",
         },
@@ -8175,7 +8307,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The Open Payments grant documentation names GNAP. The SDK guide shows the actual JavaScript continuation call and its arguments.",
         },
@@ -8225,7 +8357,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s README read for the version, the specification version and the interactive grant continuation; the Open Payments SDK page lists it as an official SDK. It adds a second language and a stated version beside the JavaScript client.",
         },
@@ -8274,7 +8406,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The project’s README and documentation read for the authorization server and resource-server roles. It is the first record that names RFC 9767 for the API’s token check, which the scope asks to keep as separate evidence; the claim is the project’s and was not tested.",
         },
@@ -8320,7 +8452,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The Foundation relays the operator’s public launch statement and tracks current service availability. The profile documentation establishes Open Payments’ GNAP basis.",
         },
@@ -8366,7 +8498,7 @@ export const profiles: ImplementationProfile[] = [
       "An intermediary holds the upstream secret outside the agent’s execution environment and attaches it only to selected outbound requests. The intermediary can be a sandbox egress proxy or a service that brokers a specific API.",
     genericParties: ["agent", "api"],
     searchNote:
-      "The review read sandbox and proxy documentation and two accounts of operated systems. The examples differ in where the intermediary runs and which requests it lets through. A further search on 14 November 2026 added two hosted vault-and-proxy services and Fly.io’s account of its own token proxy, a variant in which an application server is the caller. The agent and the API need nothing particular to the pattern. On 23 November 2026 two hosted coding agents’ own environment settings were added, from Anthropic’s and OpenAI’s pages. Neither page names a release stage, and OpenAI’s does not say where in a request a placeholder is replaced. The same day agentgateway’s documentation was read for an open-source proxy an operator runs. It documents the egress proxy and backend keys separately, and no release stage for either. On 17 December 2026, only Docker’s credential-injection guide and Claude Code’s network-secret paragraph were re-read for the corrected entries; the remaining entries retain their own review dates.",
+      "The review read sandbox and proxy documentation and two accounts of operated systems. The examples differ in where the intermediary runs and which requests it lets through. A further search on 14 November 2026 added two hosted vault-and-proxy services and Fly.io’s account of its own token proxy, a variant in which an application server is the caller. The agent and the API need nothing particular to the pattern. On 23 November 2026 two hosted coding agents’ own environment settings were added, from Anthropic’s and OpenAI’s pages. Neither page names a release stage, and OpenAI’s does not say where in a request a placeholder is replaced. The same day agentgateway’s documentation was read for an open-source proxy an operator runs. It documents the egress proxy and backend keys separately, and no release stage for either.",
     implementations: [
       {
         kind: "implementation",
@@ -8397,7 +8529,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The beta reference documents placeholders, outbound host restrictions, injection locations and unsupported cases.",
         },
@@ -8465,7 +8597,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The firewall reference documents header transformation, request matchers and traffic that bypasses credential injection.",
         },
@@ -8499,7 +8631,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The current integration guide gives separate Container and Dynamic Worker paths, both with the credential held by the host Worker.",
         },
@@ -8557,7 +8689,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s documentation, read for both the vault and proxy roles. Its GitHub API example walks through TLS interception, host matching, method and path rules and header injection. The open-source repository’s README now points new setups to this product.",
         },
@@ -8605,7 +8737,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The maker’s documentation and product page, read for the vault and gateway roles. The documentation’s Custom API setup lists header, query string or URL path as places the token can go. It is the first hosted store in this record that refreshes OAuth tokens itself, as the diagram’s vault does.",
         },
@@ -8681,7 +8813,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-23",
+          checkedOn: "2026-12-17",
           rationale:
             "OpenAI’s documentation on learn.chatgpt.com read for this product and mechanism. The proxy already has more than three entries. This one is a second hosted coding agent, from another maker, and it substitutes a placeholder where the first names a header.",
         },
@@ -8749,7 +8881,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-12-01",
+          checkedOn: "2026-12-17",
           rationale:
             "The project’s own documentation, read for the egress proxy, its TLS termination and static backend keys. Its documentation index names it open source and lists 1.8.x as the latest version. It listed 1.7.x when the entry was first read, and each passage was found again on the pages for 1.8.x. The entry claims no more than each page states, and says that the pages do not combine them.",
         },
@@ -8773,12 +8905,12 @@ export const profiles: ImplementationProfile[] = [
             publisher: "Listen Labs",
             section: "Step 2: The API Key Illusion",
             quote:
-              "We solve this by offloading the API key storage to a proxy.",
+              "We give the SDK a dummy key and reroute its ANTHROPIC_BASE_URL to our proxy.",
           },
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The engineering account describes its deployed architecture, the restricted network path and the upstream key swap.",
         },
@@ -8816,7 +8948,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "Postman’s account describes its own rollout, including actual daemon deployment and call-time credentials kept on the proxy side.",
         },
@@ -8853,7 +8985,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The operator’s own engineering post about its own system, published 12 July 2023. It is a variant: the secret is sealed to the proxy rather than held in a separate vault, and the caller is an application server.",
         },

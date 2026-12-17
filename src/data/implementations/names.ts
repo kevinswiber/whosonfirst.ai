@@ -33,7 +33,7 @@ export const SAME_PRODUCT: SameNames[] = [
   },
   {
     names: ["go-spiffe", "go-spiffe (v2)"],
-    why: "The WIMSE record covers go-spiffe 2.7.0, which is version 2.",
+    why: "The WIMSE record covers go-spiffe v2, including the experimental proof verifier added in 2.11.0.",
   },
   {
     names: ["MCP TypeScript SDK client", "MCP TypeScript SDK v2"],

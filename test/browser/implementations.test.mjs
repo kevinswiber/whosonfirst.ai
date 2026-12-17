@@ -827,9 +827,28 @@ test("material qualifications accompany product and report names without JavaScr
     );
   }
   await open(page, site.url("/flows/gnap/"));
+  const sunet = page
+    .locator(".evidence-summary li")
+    .filter({ has: page.getByRole("link", { name: /^SUNET Auth Server\b/ }) });
   assert.match(
-    await page.locator(".evidence-summary").textContent(),
-    /No HTTP Message Signatures, key-bound access tokens or RFC 9767 introspection/,
+    await sunet.locator(".evidence-example-summary").textContent(),
+    /accepts HTTP Message Signatures and issues a key-bound access token/,
+  );
+  const sunetLimit = sunet.locator(".evidence-example-qualification");
+  assert.ok(await sunetLimit.isVisible());
+  assert.equal(
+    await sunetLimit.textContent(),
+    "No RFC 9767 token introspection.",
+  );
+  await open(page, site.url("/flows/wimse-workload-tokens/"));
+  const goSpiffe = page
+    .locator(".evidence-summary li")
+    .filter({ has: page.getByRole("link", { name: /^go-spiffe\b/ }) });
+  const proofLimit = goSpiffe.locator(".evidence-example-qualification");
+  assert.ok(await proofLimit.isVisible());
+  assert.match(
+    await proofLimit.textContent(),
+    /Experimental proof verification .*Replay protection is opt-in/,
   );
   await open(page, site.url("/flows/agent-to-agent/"));
   const eon = page

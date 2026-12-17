@@ -183,7 +183,7 @@ The better case has no key at all. Model services run by the cloud providers acc
 
 With one shared credential and nothing else sent, the provider sees one account. Which team, which agent and which person made a call is recorded at the gateway and nowhere else. For model calls that is usually fine: one key for one owner is what an API key is for.
 
-A gateway can pass that on. When agentgateway assumes an AWS role, for example, it can name and tag the session from the caller's token, and those values appear in AWS CloudTrail and in the cost report. That changes who can see the caller. It does not change whose permissions apply. The provider still enforces what the gateway's credential may do, and the label is the gateway's word for who asked.
+A gateway can pass that information on. When [agentgateway assumes an AWS role](https://agentgateway.dev/docs/standalone/latest/documentation/configuration/security/backend-authn/providers/aws/), it can name and tag the session from the caller’s token. The session name appears in CloudTrail and the Cost and Usage Report. A session tag reaches that report only after you activate its key as a cost allocation tag in AWS Billing. Those labels identify who asked. The provider still enforces the permissions of the assumed role.
 
 Two things follow.
 
@@ -209,20 +209,22 @@ Keep the permissions apart as well. Being allowed to use a model says nothing ab
 
 No standard defines either gateway. The MCP specification sets rules that an MCP gateway has to follow, because to a client it is an MCP server. Nothing standardizes virtual keys.
 
-These are implementations, described as their own documentation describes them in November 2026. Nothing here was tested.
+This comparison follows the projects’ own documentation, reviewed in December 2026. We did not test the products.
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="Table: Where it is implemented">
 
 | Implementation | From the agent to the gateway | From the gateway to what is behind it |
 | --- | --- | --- |
-| agentgateway (open source) | For MCP, acts as the resource server: it validates tokens and serves the protected resource metadata. For models, virtual keys or JWTs | Removes the caller's credential by default. For each backend: a stored key, RFC 8693 token exchange, ID-JAG, a cloud provider's credentials, or the caller's token passed through |
-| Agent Router (open source, formerly Envoy AI Gateway) | MCP routes validate OAuth tokens and their audience. Callers of model routes are authenticated by Envoy Gateway | For MCP servers, a stored key for each backend, and named caller headers forwarded where configured. For Amazon Bedrock, Azure OpenAI and Vertex AI, short-lived credentials from the provider's identity system; stored keys for other providers |
-| LiteLLM (open source, with an enterprise edition) | Virtual keys with budgets and model lists, which can also grant access to MCP servers. Accepting an identity provider's JWT in place of a key is an enterprise feature | Provider keys stored by the gateway |
-| Cloudflare MCP server portals | Users sign in through your identity provider at one address in front of many servers | For each server, either each user's own OAuth grant, which is the default, or one administrator's credential shared by everyone who can reach the portal |
+| [agentgateway](https://agentgateway.dev/docs/standalone/latest/documentation/configuration/security/authentication/mcp-authn/) (open source) | Acts as the MCP resource server, validating tokens and serving protected resource metadata. For models, [virtual keys](https://agentgateway.dev/docs/standalone/latest/documentation/llm/cost-controls/virtual-keys/) or JWTs | A stored key, [RFC 8693 exchange](https://agentgateway.dev/docs/standalone/latest/documentation/configuration/security/backend-authn/token-exchange/), [ID-JAG](https://agentgateway.dev/docs/standalone/latest/documentation/configuration/security/backend-authn/token-exchange/cross-app-access/), cloud credentials or a validated JWT passed through to a backend |
+| [Agent Router](https://theagentrouter.ai/docs/capabilities/mcp/) (open source, formerly Envoy AI Gateway) | MCP routes with OAuth check the token’s `aud` against configured audiences. Envoy Gateway can authenticate model calls | Per-server keys or explicitly forwarded headers for MCP. [Short-lived credentials](https://theagentrouter.ai/docs/capabilities/security/upstream-auth/) for Amazon Bedrock, Azure OpenAI and Vertex AI, or stored keys for other providers |
+| [LiteLLM](https://docs.litellm.ai/docs/proxy/virtual_keys) (open source, with an enterprise edition) | Virtual keys can limit budgets, models and [MCP servers](https://docs.litellm.ai/docs/proxy/access_management/mcp). Accepting an identity provider’s [JWT](https://docs.litellm.ai/docs/proxy/access_management/jwt_permissions) in place of a key is an enterprise feature | Provider keys stored by the gateway |
+| [Cloudflare MCP server portals](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/) | Users sign in through your identity provider. Machines can use service tokens | For OAuth servers, `Require user auth` defaults to on and is mandatory with manually registered OAuth credentials. Turning it off shares the administrator’s credential. Service token sessions exclude servers that require a user grant |
 
 </div>
 
-The last row shows the choice from [what the server behind it can tell](#what-the-server-behind-it-can-tell) as one setting. Find the equivalent in any product, and know which way it is set for each server.
+Check what reaches each server. For example, [agentgateway strips a validated credential](https://agentgateway.dev/docs/standalone/latest/documentation/configuration/security/backend-authn/) read from a header, query parameter or cookie. It leaves one read by a CEL expression in place. Its passthrough option restores a validated JWT only. With an exchange, check that the gateway can still read the subject token after validation.
+
+The last row shows how a single setting can change [what the server behind the gateway can tell](#what-the-server-behind-it-can-tell). Check it for each server.
 
 On Kubernetes, [gateways and policy](/deployments/kubernetes/#gateways-and-policy) covers the projects that are defining these controls as cluster APIs.
 
