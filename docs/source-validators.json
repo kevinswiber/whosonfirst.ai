@@ -149,6 +149,7 @@
   "https://datatracker.ietf.org/doc/draft-ietf-oauth-status-list/doc.json": {
     "etag": "W/\"16d366977204539cdfe07c8deaf404ee\""
   },
+  "https://datatracker.ietf.org/doc/draft-ietf-oauth-status-list/history/": {},
   "https://datatracker.ietf.org/doc/draft-ietf-oauth-transaction-tokens/doc.json": {
     "etag": "W/\"3fcf30b1843c5af96b1d53c828919df7\""
   },
@@ -212,6 +213,7 @@
   "https://datatracker.ietf.org/doc/draft-wzdk-scim-agent-resource/doc.json": {
     "etag": "W/\"9eb9d93985fbb20a9d845f560dbfa336\""
   },
+  "https://datatracker.ietf.org/doc/draft-wzdk-scim-agent-resource/history/": {},
   "https://datatracker.ietf.org/doc/html/draft-agnihotri-oauth-agent-impl-status-02": {},
   "https://datatracker.ietf.org/doc/minutes-127-httpbis/doc.json": {
     "etag": "W/\"32cb176a644bfd00c7934cc63c024f16\""
@@ -688,6 +690,10 @@
   "https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation": {},
   "https://modelcontextprotocol.io/specification/2026-07-28/deprecated": {},
   "https://openfga.dev/docs/interacting/authzen": {},
+  "https://openid.github.io/aauth-protocol/main.html": {
+    "etag": "W/\"6b19b51b-b4a13\"",
+    "lastModified": "Wed, 09 Dec 2026 20:07:55 GMT"
+  },
   "https://openid.github.io/authzen/authzen-access-request-approval-profile-1_0.html": {
     "etag": "W/\"6b0474e5-5be82\"",
     "lastModified": "Mon, 23 Nov 2026 17:16:21 GMT"
@@ -707,6 +713,10 @@
   "https://openid.github.io/authzen/authzen-obligations-standard-types-profile-1_0.html": {
     "etag": "W/\"6b0474e5-130b5\"",
     "lastModified": "Mon, 23 Nov 2026 17:16:21 GMT"
+  },
+  "https://openid.github.io/signature-keys/main.html": {
+    "etag": "W/\"6b201bc2-4ead5\"",
+    "lastModified": "Mon, 14 Dec 2026 16:39:30 GMT"
   },
   "https://openid.net/announcing-the-agent-auth-aauth-working-group/": {},
   "https://openid.net/specs/authorization-api-1_0-final.html": {
@@ -898,8 +908,24 @@
     "lastModified": "Mon, 30 Nov 2026 13:46:10 GMT"
   },
   "https://www.icabanken.se/open-banking/latest-news-open-banking/": {},
+  "https://www.ietf.org/archive/id/draft-hardt-httpbis-signature-key-10.txt": {
+    "etag": "W/\"6b15b83e-ecb\"",
+    "lastModified": "Sun, 06 Dec 2026 19:32:14 GMT"
+  },
   "https://www.ietf.org/archive/id/draft-hardt-oauth-aauth-protocol-11.html": {
     "lastModified": "Fri, 25 Sep 2026 16:53:10 GMT"
+  },
+  "https://www.ietf.org/archive/id/draft-hardt-oauth-aauth-protocol-12.txt": {
+    "etag": "W/\"6b15b2c0-dec\"",
+    "lastModified": "Sun, 06 Dec 2026 19:08:48 GMT"
+  },
+  "https://www.ietf.org/archive/id/draft-ietf-oauth-status-list-22.txt": {
+    "etag": "W/\"6b20f522-2711f\"",
+    "lastModified": "Tue, 15 Dec 2026 08:06:58 GMT"
+  },
+  "https://www.ietf.org/archive/id/draft-ietf-oauth-v2-1-18.txt": {
+    "etag": "W/\"6b1c6fe5-406f5\"",
+    "lastModified": "Fri, 11 Dec 2026 21:49:25 GMT"
   },
   "https://www.ietf.org/archive/id/draft-ietf-wimse-arch-09.txt": {
     "etag": "W/\"6afbba79-176f6\"",

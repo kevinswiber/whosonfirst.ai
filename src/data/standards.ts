@@ -716,6 +716,11 @@ const entries: StandardEntry[] = [
     url: draft("draft-hardt-oauth-aauth-protocol"),
     related: [
       {
+        entry: "aauth-openid",
+        kind: "version",
+        note: "Continues at the OpenID Foundation; IETF revision -12 is a move notice, and -11 is the last full IETF protocol.",
+      },
+      {
         kind: "source",
         name: "Author’s repository",
         url: "https://github.com/dickhardt/AAuth/blob/e287b1e5d4616b61e5fcda1ac56b1be14f9d8d06/README.md",
@@ -733,6 +738,23 @@ const entries: StandardEntry[] = [
         url: "https://openid.net/wg/aauth/",
         note: "The group’s page, with the notice of decisions for its first meeting on November 30, 2026; checked 1 December 2026.",
       },
+    ],
+  },
+
+  {
+    id: "aauth-openid",
+    name: "AAuth Protocol 1.0",
+    ref: "AAuth Protocol 1.0 Draft 00",
+    body: "OpenID Foundation",
+    topics: ["proof-of-possession", "delegation", "agent-protocol"],
+    summary:
+      "The OpenID AAuth working group’s continuation of the signed-request protocol for agent identity and authorization.",
+    agents:
+      "The current development home of AAuth. The guide’s diagram remains pinned to the last full IETF protocol, revision -11.",
+    url: "https://openid.github.io/aauth-protocol/main.html",
+    related: [
+      { entry: "aauth-hardt", kind: "replaces" },
+      { entry: "signature-keys-openid", kind: "builds-on" },
     ],
   },
 
@@ -843,6 +865,26 @@ const entries: StandardEntry[] = [
     agents:
       "Would give signed-request schemes a common way to find the signer’s key. AAuth is built on it.",
     url: draft("draft-hardt-httpbis-signature-key"),
+    related: [
+      {
+        entry: "signature-keys-openid",
+        kind: "version",
+        note: "IETF revision -10 is a move notice; -09 is the last full IETF specification.",
+      },
+    ],
+  },
+  {
+    id: "signature-keys-openid",
+    name: "OpenID Signature Keys 1.0",
+    ref: "OpenID Signature Keys 1.0 Draft 00",
+    body: "OpenID Foundation",
+    topics: ["proof-of-possession"],
+    summary:
+      "The OpenID AAuth working group’s continuation of HTTP Signature Keys, for conveying or discovering a signer’s key.",
+    agents:
+      "The key-discovery specification the OpenID AAuth protocol builds on. The guide’s reviewed AAuth diagram uses IETF revision -09.",
+    url: "https://openid.github.io/signature-keys/main.html",
+    related: [{ entry: "signature-key", kind: "replaces" }],
   },
 
   /* ───────────── Workload identity ───────────── */

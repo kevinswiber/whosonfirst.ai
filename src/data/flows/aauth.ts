@@ -14,7 +14,9 @@ export const aauth: Flow = {
     "An agent proves which person it acts for, obtains their consent, and signs its request. The API still decides what to allow.",
   summary: `Alice asks an assistant to read her calendar. An **agent provider** names the agent, a **person server (PS)** represents Alice, and the **calendar API** enforces access to her data.
 
-AAuth is a separate protocol from OAuth. An unrelated individual draft, [draft-rosenberg-oauth-aauth](/standards/#aauth-rosenberg), also uses the name: it extends OAuth, and this page does not use it. This page follows **PS authorization**, one of its five resource access modes. The API has no separate access server: it accepts identity and consent from Alice’s person server, then applies its own policy.`,
+AAuth is a separate protocol from OAuth. An unrelated individual draft, [draft-rosenberg-oauth-aauth](/standards/#aauth-rosenberg), also uses the name: it extends OAuth, and this page does not use it. This page follows **PS authorization**, one of its five resource access modes. The API has no separate access server: it accepts identity and consent from Alice’s person server, then applies its own policy.
+
+The diagram follows the last full IETF protocol, draft-hardt-oauth-aauth-protocol-11, with HTTP Signature Keys -09. Development has moved to the [OpenID AAuth working group’s drafts](/standards/aauth-openid/); this diagram has not been re-reviewed against them.`,
   fits: [
     "Exploring agents that encounter APIs without being registered as clients at each one.",
     "Understanding what a user-chosen person server asserts, and what an API must still enforce.",
@@ -483,7 +485,15 @@ Signature: sig=:SIGNATURE_BYTES:`,
 Later reads can reuse the unexpired auth token with a new HTTP signature on each request. The PS does not approve or observe every calendar read. The API enforces the allowed scope on every call.`,
     },
   ],
-  standards: ["aauth-hardt", "signature-key", "rfc9421", "rfc7638", "rfc9449"],
+  standards: [
+    "aauth-hardt",
+    "signature-key",
+    "rfc9421",
+    "rfc7638",
+    "rfc9449",
+    "aauth-openid",
+    "signature-keys-openid",
+  ],
   basis: ["aauth-hardt"],
   roles: {
     "aauth-hardt": "required",
@@ -491,6 +501,8 @@ Later reads can reuse the unexpired auth token with a new HTTP signature on each
     rfc9421: "required",
     rfc7638: "required",
     rfc9449: "background",
+    "aauth-openid": "background",
+    "signature-keys-openid": "background",
   },
   illustrated: {
     steps: `**One scenario: a returning user grants read access to their calendar.** The PS requires fresh consent for this scope.`,
@@ -718,7 +730,7 @@ The protocol also defines revocation and cascading notices. Stopping new issuanc
       parts: [
         {
           title: "The protocol draft",
-          body: "The protocol Markdown at e287b1e matches the -11 tag and Datatracker revision. The author’s README reports adoption of an OpenID Foundation working group and a planned move of specification work there. The OpenID Foundation announced the group on 24 November 2026: the draft is to be put forward as an initial contribution, and the group is to decide whether to adopt it. Its first meeting was on 30 November, and no outcome had been published on 1 December. None of this changes the IETF draft’s status. The flow remains experimental.",
+          body: "The protocol Markdown at e287b1e matches the last full IETF revision, -11. On 6 December 2026, IETF protocol -12 and HTTP Signature Keys -10 replaced their text with move notices. Development continues as AAuth Protocol 1.0 Draft 00 and OpenID Signature Keys 1.0 Draft 00 in the OpenID Foundation’s AAuth working group. This diagram still follows IETF protocol -11 and Signature Keys -09, both individual drafts. Its rating remains experimental; the OpenID successors are background references until the arrangement has been re-reviewed against them.",
           sources: [
             {
               label: "Author’s README at e287b1e",
