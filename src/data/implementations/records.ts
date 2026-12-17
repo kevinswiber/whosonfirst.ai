@@ -2252,10 +2252,10 @@ export const profiles: ImplementationProfile[] = [
           {
             publisher: "GitHub",
             title: "cli/oauth README",
-            url: "https://github.com/cli/oauth#readme",
+            url: "https://github.com/cli/oauth/blob/main/README.md",
             section: "oauth",
             quote:
-              "To accommodate client apps, this library implements the OAuth Device Authorization Grant which GitHub.com now supports.",
+              "With Device flow, the user is presented with a one-time code that they will have to enter in a web browser while authorizing the app on the server.",
           },
         ],
         release: {
