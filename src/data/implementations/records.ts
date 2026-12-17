@@ -5022,11 +5022,11 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "transaction-tokens",
-    reviewedOn: "2026-11-19",
+    reviewedOn: "2026-12-17",
     scope:
       "Implementations of the IETF OAuth Transaction Tokens draft for signed transaction context carried across calls within a trust domain. A generic JWT, RFC 8693 exchange, or the separate agent-context draft does not establish this capability.",
     searchNote:
-      "Selected transaction-token services and verification integrations from their project documentation. The reviewed sources describe examples, demos and release artifacts. They did not establish a named production deployment. A further search on 14 November 2026 added Janssen, whose claim names follow an earlier draft. No gateway beyond kontxt, no agent-side SDK and no deployment were found.",
+      "Selected transaction-token services and verification integrations from their project documentation. The reviewed sources describe examples, demos and release artifacts. They did not establish a named production deployment. A further search on 14 November 2026 added Janssen, whose claim names follow an earlier draft. No gateway beyond kontxt, no agent-side SDK and no deployment were found. On 17 December 2026, only the Janssen entry’s two source passages were re-read for a quotation correction; the remaining entries retain their own review dates.",
     implementations: [
       {
         kind: "implementation",
@@ -5175,7 +5175,7 @@ export const profiles: ImplementationProfile[] = [
             publisher: "Janssen Project",
             section: "TxToken custom script",
             quote:
-              "Custom script allows to modify TxToken JWT payload claim, response or lifetime.",
+              "Custom script allows modifying TxToken JWT payload claim, response or lifetime.",
           },
         ],
         release: {
@@ -5186,7 +5186,7 @@ export const profiles: ImplementationProfile[] = [
         },
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The project’s own documentation describes this role and mechanism, with a sample request using the txn_token token type. Revision conformance was not established.",
         },
@@ -6397,11 +6397,11 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "web-bot-auth",
-    reviewedOn: "2026-11-19",
+    reviewedOn: "2026-12-17",
     scope:
       "Web Bot Auth signing, key discovery and verification. The site illustrates IETF working-group draft -01, which uses a labeled Signature-Agent member with a direct key-set URL. Older profiles are identified by their documented wire form.",
     searchNote:
-      "Reviewed primary signer and verifier documentation. The selected products document earlier or differing wire forms. No selected source established full support for the illustrated -01 profile. A further search on 14 November 2026 added two signers, a gateway policy and a demonstration module for a website. No site operator’s own account was found.",
+      "Reviewed primary signer and verifier documentation. The selected products document earlier or differing wire forms. No selected source established full support for the illustrated -01 profile. A further search on 14 November 2026 added two signers, a gateway policy and a demonstration module for a website. No site operator’s own account was found. On 17 December 2026, only OpenAI’s deployment account was re-read for its current signing scope and quotation; the remaining entries retain their own review dates.",
     implementations: [
       {
         id: "web-bot-auth-cloudflare",
@@ -6714,23 +6714,24 @@ export const profiles: ImplementationProfile[] = [
         organization: "OpenAI",
         setting: "ChatGPT Work Cloud browser outbound HTTP",
         summary:
-          "OpenAI says its Cloud browser signs outbound HTTP requests using Web Bot Auth and documents how sites can verify them.",
+          "OpenAI documents how sites can verify certain Cloud browser requests signed using Web Bot Auth.",
         limits:
-          "The operator shows a quoted origin in Signature-Agent and a separate well-known key directory. The account does not establish current working-group -01 behavior, request volume or how many sites allow the traffic.",
+          "The operator shows a quoted origin in Signature-Agent and a separate well-known key directory, and says sites can request consistent signatures for their traffic. It does not claim every browser request is signed. The account does not establish current working-group -01 behavior, request volume or how many sites allow the traffic.",
         sources: [
           {
-            title: "ChatGPT Work’s Cloud browser allowlisting",
+            title: "Help ensure cloud browser access to your site",
             url: "https://help.openai.com/en/articles/11845367-chatgpt-works-cloud-browser-allowlisting",
             publisher: "OpenAI",
-            section: "Overview",
+            section:
+              "Identify and recognize ChatGPT’s agent profile as an approved visitor",
             quote:
-              "ChatGPT Work's Cloud browser uses Web Bot Auth to sign outbound HTTP requests, allowing website operators to verify that requests genuinely originate from ChatGPT.",
+              "Web Bot Auth uses the HTTP Message Signatures standard, RFC 9421.",
           },
         ],
         attribution: "operator-report",
         review: {
           state: "accepted",
-          checkedOn: "2026-11-19",
+          checkedOn: "2026-12-17",
           rationale:
             "The named operator describes how its own service signs requests.",
         },
@@ -7635,11 +7636,11 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "biscuit-delegation",
-    reviewedOn: "2026-11-19",
+    reviewedOn: "2026-12-17",
     scope:
       "Biscuit authorization tokens that holders can narrow offline by appending checks, with the receiving service verifying the token and applying those checks.",
     searchNote:
-      "The review read the project’s library, an agent mesh implementation and reports from two operators. The reports cover separate uses in messaging and data access. Format versions and deployed policy details are limited to what the operators describe. A further search on 14 November 2026 added three more of the project’s libraries and a gateway that uses one. No new operator account was found.",
+      "The review read the project’s library, an agent mesh implementation and reports from two operators. The reports cover separate uses in messaging and data access. Format versions and deployed policy details are limited to what the operators describe. A further search on 14 November 2026 added three more of the project’s libraries and a gateway that uses one. No new operator account was found. On 17 December 2026, only the biscuit-wasm guide and README were re-read for their differing versions, module formats and attenuation API; the remaining entries retain their own review dates.",
     implementations: [
       {
         kind: "implementation",
@@ -7832,13 +7833,14 @@ export const profiles: ImplementationProfile[] = [
         parties: ["issuer", "parent", "worker", "api"],
         release: {
           stage: "unspecified",
-          label: "0.6.0 documented",
-          detail: "The README pins version 0.6.0. It names no release stage.",
+          label: "Guide: 0.7.0; README: 0.6.0",
+          detail:
+            "The guide installs 0.7.0; the README still installs 0.6.0. Neither names a release stage.",
         },
         summary:
           "Wraps the Rust library in WebAssembly for Node.js and browsers. The usage guide shows creating, attenuating, sealing and authorizing a token, and an Express middleware.",
         limits:
-          "Built on the Rust library. Neither source names the format versions it reads. The guide says Node.js needs a flag to enable WebAssembly modules, and its install example still shows an older version than the README.",
+          "Built on the Rust library. Neither source names the token format versions it reads. The guide installs 0.7.0 as an ECMAScript module and uses appendBlock for attenuation. The README still installs 0.6.0 and describes CommonJS as well as ECMAScript modules. The sources differ; both say Node.js needs a flag to enable WebAssembly modules.",
         sources: [
           {
             title: "NodeJS",
@@ -7846,15 +7848,14 @@ export const profiles: ImplementationProfile[] = [
             publisher: "Eclipse Biscuit project",
             section: "Attenuate a token",
             quote:
-              'const attenuatedToken = token.append(block`check if operation("read")`);',
+              'const attenuatedToken = token.appendBlock(block`check if operation("read")`);',
           },
           {
             title: "NodeJS",
             url: "https://doc.biscuitsec.org/usage/nodejs",
             publisher: "Eclipse Biscuit project",
             section: "NodeJS",
-            quote:
-              "It wraps the Biscuit Rust library in WebAssembly, and it provides both CommonJS and EcmaScript module interfaces.",
+            quote: "is distributed as an EcmaScript module.",
           },
           {
             title: "Biscuit-wasm README",
@@ -7867,7 +7868,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-14",
+          checkedOn: "2026-12-17",
           rationale:
             "The project’s own usage guide and README. The attenuation passage is a code line under the guide’s “Attenuate a token” heading.",
         },
@@ -8361,12 +8362,12 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "credential-broker",
-    reviewedOn: "2026-12-01",
+    reviewedOn: "2026-12-17",
     scope:
       "An intermediary holds the upstream secret outside the agent’s execution environment and attaches it only to selected outbound requests. The intermediary can be a sandbox egress proxy or a service that brokers a specific API.",
     genericParties: ["agent", "api"],
     searchNote:
-      "The review read sandbox and proxy documentation and two accounts of operated systems. The examples differ in where the intermediary runs and which requests it lets through. A further search on 14 November 2026 added two hosted vault-and-proxy services and Fly.io’s account of its own token proxy, a variant in which an application server is the caller. The agent and the API need nothing particular to the pattern. On 23 November 2026 two hosted coding agents’ own environment settings were added, from Anthropic’s and OpenAI’s pages. Neither page names a release stage, and OpenAI’s does not say where in a request a placeholder is replaced. The same day agentgateway’s documentation was read for an open-source proxy an operator runs. It documents the egress proxy and backend keys separately, and no release stage for either.",
+      "The review read sandbox and proxy documentation and two accounts of operated systems. The examples differ in where the intermediary runs and which requests it lets through. A further search on 14 November 2026 added two hosted vault-and-proxy services and Fly.io’s account of its own token proxy, a variant in which an application server is the caller. The agent and the API need nothing particular to the pattern. On 23 November 2026 two hosted coding agents’ own environment settings were added, from Anthropic’s and OpenAI’s pages. Neither page names a release stage, and OpenAI’s does not say where in a request a placeholder is replaced. The same day agentgateway’s documentation was read for an open-source proxy an operator runs. It documents the egress proxy and backend keys separately, and no release stage for either. On 17 December 2026, only Docker’s credential-injection guide and Claude Code’s network-secret paragraph were re-read for the corrected entries; the remaining entries retain their own review dates.",
     implementations: [
       {
         kind: "implementation",
@@ -8416,9 +8417,9 @@ export const profiles: ImplementationProfile[] = [
         id: "credential-broker-docker",
         parties: ["proxy"],
         summary:
-          "The host-side proxy finds the credential for a matching service and overwrites the outbound authentication header. The agent sees a sentinel or placeholder.",
+          "For requests eligible for credential injection, the host-side proxy finds the matching credential and overwrites the outbound authentication header. The agent sees a sentinel or placeholder.",
         limits:
-          "This entry covers proxy-managed local credentials. A kit can opt into OAuth token passthrough. Custom placeholder replacement applies to headers, and Docker marks custom secrets experimental.",
+          "This entry covers proxy-managed local credentials. External credential injection requires HTTPS by default; eligible API keys, OAuth access tokens and custom secrets can opt into plaintext HTTP injection. Registry credentials, Docker sign-in tokens and managed OAuth exchanges still require HTTPS. A kit can opt into OAuth token passthrough. Custom placeholder replacement applies to headers, and Docker marks custom secrets experimental.",
         sources: [
           {
             title: "Manage credentials in local Docker Sandboxes",
@@ -8426,12 +8427,12 @@ export const profiles: ImplementationProfile[] = [
             publisher: "Docker",
             section: "Manage credentials",
             quote:
-              "An HTTP/HTTPS proxy on your host intercepts outbound requests from the sandbox, looks up the matching credential on the host, and overwrites the auth header on HTTPS requests before forwarding.",
+              "the host proxy looks up the matching credential and overwrites the auth header before forwarding the request.",
           },
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-12-01",
+          checkedOn: "2026-12-17",
           rationale:
             "The local credential guide specifies host-side interception and which modes can pass a real credential through.",
         },
@@ -8634,12 +8635,12 @@ export const profiles: ImplementationProfile[] = [
             publisher: "Anthropic",
             section: "Add network secrets",
             quote:
-              "Anthropic's agent proxy adds the key to requests for the hosts you list, after each request leaves the session's VM, so the key itself stays outside the VM.",
+              "The key is stored outside the session’s VM, and Anthropic’s agent proxy adds it to requests for the hosts you list",
           },
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-11-23",
+          checkedOn: "2026-12-17",
           rationale:
             "Anthropic’s documentation read for this product and mechanism. The proxy already has more than three entries. This one is a kind the others are not: a hosted coding agent’s own environment setting. The page describes no placeholder for a network secret: it says the key does not appear in the session’s environment variables or in any file.",
         },

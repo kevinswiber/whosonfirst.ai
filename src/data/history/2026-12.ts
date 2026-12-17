@@ -228,4 +228,126 @@ export const events: HistoryEvent[] = [
       url: "https://www.rfc-editor.org/rfc/rfc10092",
     },
   },
+  /* ───────────── Confirmed findings from the 17 December source check ───────────── */
+  {
+    entry: "oauth-2-1",
+    kind: "version",
+    date: "2026-12-11",
+    recorded: "2026-12-17",
+    summary: "draft-ietf-oauth-v2-1-18.",
+    source: history("draft-ietf-oauth-v2-1"),
+    version: {
+      label: "-18",
+      name: "draft-ietf-oauth-v2-1-18",
+      url: archive("draft-ietf-oauth-v2-1-18"),
+    },
+    changes: [
+      "Access-token values use token68 syntax, and invalid_client is an authorization-endpoint error.",
+      "Protocol URLs use HTTPS, with an exception for loopback redirect URIs.",
+      "The token request’s code_verifier handling is clarified for PKCE downgrade protection.",
+      "Authorization servers must determine whether to issue refresh tokens, matching RFC 9700.",
+      "The token-request example and authorization-code diagram omit redirect_uri, as the draft’s protocol already requires.",
+      "References include RFC 10027 for consent phishing and RFC 10070 in place of the JWT assertion update draft.",
+    ],
+    changesSource: archive("draft-ietf-oauth-v2-1-18"),
+  },
+  {
+    entry: "status-list",
+    kind: "version",
+    date: "2026-12-15",
+    recorded: "2026-12-17",
+    summary: "draft-ietf-oauth-status-list-22.",
+    source: history("draft-ietf-oauth-status-list"),
+    version: {
+      label: "-22",
+      name: "draft-ietf-oauth-status-list-22",
+      url: archive("draft-ietf-oauth-status-list-22"),
+    },
+    changes: [
+      "The StatusListInfo CBOR structure may contain additional fields.",
+    ],
+    changesSource: archive("draft-ietf-oauth-status-list-22"),
+  },
+  {
+    entry: "aauth-hardt",
+    kind: "succession",
+    date: "2026-12-06",
+    recorded: "2026-12-17",
+    summary:
+      "draft-hardt-oauth-aauth-protocol-12 replaces the protocol text with a move notice to AAuth Protocol 1.0 at the OpenID Foundation. The last full IETF protocol is draft-hardt-oauth-aauth-protocol-11.",
+    standing:
+      "The IETF draft now only points to AAuth Protocol 1.0 in the OpenID Foundation’s AAuth working group. No further IETF revisions are planned. The guide’s diagram remains reviewed against draft-hardt-oauth-aauth-protocol-11.",
+    source: archive("draft-hardt-oauth-aauth-protocol-12"),
+    version: {
+      label: "-12",
+      name: "draft-hardt-oauth-aauth-protocol-12",
+      url: archive("draft-hardt-oauth-aauth-protocol-12"),
+    },
+  },
+  {
+    entry: "signature-key",
+    kind: "succession",
+    date: "2026-12-06",
+    recorded: "2026-12-17",
+    summary:
+      "draft-hardt-httpbis-signature-key-10 replaces the specification text with a move notice to OpenID Signature Keys 1.0. The last full IETF specification is draft-hardt-httpbis-signature-key-09.",
+    standing:
+      "The IETF draft now only points to OpenID Signature Keys 1.0 in the OpenID Foundation’s AAuth working group. No further IETF revisions are planned. The guide’s AAuth diagram remains reviewed against draft-hardt-httpbis-signature-key-09.",
+    source: archive("draft-hardt-httpbis-signature-key-10"),
+    version: {
+      label: "-10",
+      name: "draft-hardt-httpbis-signature-key-10",
+      url: archive("draft-hardt-httpbis-signature-key-10"),
+    },
+  },
+  {
+    entry: "aauth-openid",
+    kind: "baseline",
+    date: "2026-12-17",
+    recorded: "2026-12-17",
+    status: "wg-draft",
+    standing:
+      "AAuth Protocol 1.0 Draft 00, published on December 6, 2026 by the OpenID Foundation’s AAuth working group. Continues the former individual IETF draft.",
+    version: {
+      label: "1.0 Draft 00",
+      name: "AAuth Protocol 1.0 Draft 00",
+      url: "https://openid.github.io/aauth-protocol/main.html",
+      date: "2026-12-06",
+    },
+  },
+  {
+    entry: "signature-keys-openid",
+    kind: "baseline",
+    date: "2026-12-17",
+    recorded: "2026-12-17",
+    status: "wg-draft",
+    standing:
+      "OpenID Signature Keys 1.0 Draft 00, published on December 6, 2026 by the OpenID Foundation’s AAuth working group. Continues the former individual IETF draft.",
+    version: {
+      label: "1.0 Draft 00",
+      name: "OpenID Signature Keys 1.0 Draft 00",
+      url: "https://openid.github.io/signature-keys/main.html",
+      date: "2026-12-06",
+    },
+  },
+  {
+    entry: "scim-agents",
+    kind: "succession",
+    date: "2026-12-07",
+    recorded: "2026-12-17",
+    summary: "draft-wzdk-scim-agent-resource-00 expired.",
+    standing:
+      "Individual draft, not adopted. draft-wzdk-scim-agent-resource-00 expired on December 7, 2026.",
+    source: history("draft-wzdk-scim-agent-resource"),
+  },
+  {
+    entry: "wimse-practices",
+    kind: "process",
+    date: "2026-12-03",
+    recorded: "2026-12-17",
+    summary: "Entered IESG Evaluation, after Waiting for AD Go-Ahead.",
+    standing:
+      "Informational. In IESG Evaluation since December 3, 2026, after its IETF Last Call. Not yet an RFC.",
+    source: history("draft-ietf-wimse-workload-identity-practices"),
+  },
 ];
