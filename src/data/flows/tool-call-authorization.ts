@@ -1,3 +1,4 @@
+import { current } from "../history/says.ts";
 import type { Flow } from "../types";
 
 export const toolCallAuthorization: Flow = {
@@ -242,7 +243,7 @@ Content-Type: application/json
           title: "How COAZ relates to AuthZEN",
           body: `The AuthZEN Authorization API defines the request an enforcement point sends and the decision it receives. The COAZ Framework (Compatible with OpenID AuthZEN) defines how to build that request from an operation’s inputs, using fixed values or expressions. It leaves the inputs and protocol-specific rules to a binding.
 
-The COAZ-MCP binding applies those rules to MCP messages. Both COAZ specifications are working group drafts. The numbered steps above use the application’s own mapping; neither COAZ specification is required for that example.`,
+The ${current("coaz-mcp")} binding applies those rules to MCP messages. Both COAZ specifications are working group drafts. The numbered steps above use the application’s own mapping; neither COAZ specification is required for that example.`,
           sources: [
             {
               label: "COAZ Framework",
@@ -256,11 +257,15 @@ The COAZ-MCP binding applies those rules to MCP messages. Both COAZ specificatio
 
 With Alice’s identity selected, the COAZ mapping puts her in \`subject.id\` and the agent’s client ID, if present, in \`context.agent\`. Step 3 uses the reverse arrangement. The agent is the subject, and Alice is in \`subject.properties.represented_user_id\`. The policy has to read the fields its enforcement point sends.
 
-For a tool call, the default names the tool and leaves out its arguments. To include an event’s duration in the evaluation, the server can declare a mapping for that tool in its input schema.`,
+For \`tools/call\`, the default names the tool and leaves out its arguments. To include an event’s duration in the evaluation, the server declares a mapping under \`net.openid.authzen/coaz-mcp\` in the tool’s \`_meta\` object in the \`tools/list\` response. The tool’s \`inputSchema\` describes the arguments.`,
           sources: [
             {
-              label: "COAZ Binding for MCP",
-              href: "https://openid.github.io/authzen/authzen-coaz-mcp-binding-1_0",
+              label: "COAZ Binding for MCP, declaring a mapping",
+              href: "https://openid.github.io/authzen/authzen-coaz-mcp-binding-1_0#section-6",
+            },
+            {
+              label: "Default mappings for tools",
+              href: "https://openid.github.io/authzen/authzen-coaz-mcp-binding-1_0#section-7.1",
             },
           ],
         },

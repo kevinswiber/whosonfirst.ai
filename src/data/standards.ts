@@ -812,6 +812,14 @@ const entries: StandardEntry[] = [
     name: "JSON Web Algorithms",
     ref: "RFC 7518",
     body: "IETF",
+    related: [
+      {
+        name: "RFC 9864, Fully-Specified Algorithms for JOSE and COSE",
+        url: rfc(9864),
+        kind: "updated-by",
+        note: "Defines identifiers that specify the algorithm and curve together, including Ed25519 and Ed448.",
+      },
+    ],
     topics: ["proof-of-possession"],
     summary:
       "Defines algorithms and identifiers used by JSON Web Signatures, Encryption and Keys.",
@@ -1079,6 +1087,12 @@ const entries: StandardEntry[] = [
         url: "https://datatracker.ietf.org/doc/minutes-127-wimse-202611182200/",
         kind: "source",
         note: "Presented on 18 November 2026, as proposed work rather than a working group document. The discussion included how it relates to ID-JAG.",
+      },
+      {
+        name: "MCP Workload Identity Federation",
+        url: "https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/experimental/workload-identity-federation.mdx",
+        kind: "companion",
+        note: "An experimental MCP extension for a client acting as itself. It uses the Workload Authorization Grant and links to the editor’s copy.",
       },
     ],
     topics: ["workload"],
@@ -1430,7 +1444,7 @@ const entries: StandardEntry[] = [
     summary:
       "Machine-to-machine access to MCP servers with pre-registered clients. A signed JWT assertion is the recommended way to authenticate.",
     agents: "The sanctioned path for agents with no human present.",
-    url: "https://github.com/modelcontextprotocol/ext-auth",
+    url: "https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/stable/oauth-client-credentials/2026-07-28/oauth-client-credentials.mdx",
   },
   {
     id: "mcp-elicitation",
@@ -1563,7 +1577,7 @@ const entries: StandardEntry[] = [
     name: "Biscuit",
     ref: "Biscuit 3.x · Datalog 3.3",
     body: "Eclipse Foundation",
-    // Evidence for the level: the README at b3d3fe2 says
+    // Evidence for the level: the README at b0f8521 says
     // "The stable version of the specification is at SPECIFICATIONS.md".
     // Eclipse lists the project as Incubating; that process stage is distinct
     // from the stability of this pinned specification.
@@ -1571,18 +1585,18 @@ const entries: StandardEntry[] = [
     related: [
       {
         name: "Biscuit project status and implementation support",
-        url: "https://github.com/eclipse-biscuit/biscuit/blob/b3d3fe2d744ea8ee964ab0eba96dbc8c9bde1639/README.md",
+        url: "https://github.com/eclipse-biscuit/biscuit/blob/b0f852155eb6c3ddc9df4911423dd19dd84c755d/README.md",
         kind: "source",
         note: "Names the stable specification and lists feature support by implementation.",
       },
       {
         name: "Biscuit’s Datalog dialect",
-        url: "https://github.com/eclipse-biscuit/biscuit/blob/b3d3fe2d744ea8ee964ab0eba96dbc8c9bde1639/SPECIFICATIONS.md#logic-language",
+        url: "https://github.com/eclipse-biscuit/biscuit/blob/b0f852155eb6c3ddc9df4911423dd19dd84c755d/SPECIFICATIONS.md#logic-language",
         kind: "source",
       },
       {
         name: "Biscuit’s Protocol Buffers schema",
-        url: "https://github.com/eclipse-biscuit/biscuit/blob/b3d3fe2d744ea8ee964ab0eba96dbc8c9bde1639/schema.proto",
+        url: "https://github.com/eclipse-biscuit/biscuit/blob/b0f852155eb6c3ddc9df4911423dd19dd84c755d/schema.proto",
         kind: "source",
       },
       {
@@ -1602,7 +1616,7 @@ const entries: StandardEntry[] = [
       "A bearer token whose holder can append restrictions without contacting its issuer. The receiving service verifies the token, evaluates every check, and applies its own authorization policy.",
     agents:
       "Lets an orchestrator give a worker a narrower credential. The original token keeps its authority, and the restricted token does not by itself identify the worker.",
-    url: "https://github.com/eclipse-biscuit/biscuit/blob/b3d3fe2d744ea8ee964ab0eba96dbc8c9bde1639/SPECIFICATIONS.md",
+    url: "https://github.com/eclipse-biscuit/biscuit/blob/b0f852155eb6c3ddc9df4911423dd19dd84c755d/SPECIFICATIONS.md",
   },
   {
     id: "authzen",
@@ -1644,7 +1658,7 @@ const entries: StandardEntry[] = [
     body: "OpenID Foundation",
     topics: ["authorization", "agent-protocol"],
     summary:
-      "Maps MCP messages to AuthZEN authorization requests. Defines default mappings and lets servers declare per-tool mappings that include arguments.",
+      "Maps MCP requests to AuthZEN authorization requests. A tool’s _meta object can declare a mapping that includes selected arguments in the authorization request.",
     agents:
       "Addresses the gap MCP itself leaves open: there is no per-tool permission model in the core specification.",
     url: "https://openid.github.io/authzen/authzen-coaz-mcp-binding-1_0",
@@ -1831,13 +1845,13 @@ const entries: StandardEntry[] = [
         name: "Verifiable Credentials Data Model 2.1",
         url: "https://www.w3.org/TR/vc-data-model-2.1/",
         kind: "version",
-        note: "W3C Working Draft, 29 November 2026.",
+        note: "W3C Working Draft, 13 December 2026.",
       },
       {
         name: "Decentralized Identifiers (DIDs) 1.1",
         url: "https://www.w3.org/TR/did-1.1/",
         kind: "companion",
-        note: "W3C Candidate Recommendation Snapshot, 5 March 2026.",
+        note: "W3C Candidate Recommendation Draft, 16 December 2026.",
       },
     ],
     topics: ["credentials"],

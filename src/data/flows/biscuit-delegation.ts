@@ -24,7 +24,7 @@ The original token still works. The worker’s copy cannot shed its restrictions
     "Biscuit is a bearer token. It does not prove which worker sent a request, or that a person approved it. Add separate authentication where caller identity matters.",
     "The API supplies the facts about the request: the resource, operation, service and time. Model output is not an authority for those facts.",
     "Verification needs the expected issuer’s public key. Accepting a key supplied by the caller would let the caller mint its own permissions.",
-    "Offline verification does not discover revocation. Each API needs an explicit way to obtain and enforce current revocation information, or must accept the remaining lifetime of a token.",
+    "Offline verification does not discover revocation. An API that enforces revocation needs a current list and must check every revocation identifier the library derives, including both forms of each ECDSA block signature.",
   ],
   lesson: "chains",
   phases: [
@@ -176,7 +176,7 @@ allow if resource($event), operation($op), right($event, $op);`,
           sources: [
             {
               label: "Biscuit’s logic language",
-              href: "https://github.com/eclipse-biscuit/biscuit/blob/b3d3fe2d744ea8ee964ab0eba96dbc8c9bde1639/SPECIFICATIONS.md#logic-language",
+              href: "https://github.com/eclipse-biscuit/biscuit/blob/b0f852155eb6c3ddc9df4911423dd19dd84c755d/SPECIFICATIONS.md#logic-language",
             },
           ],
         },
@@ -186,11 +186,15 @@ allow if resource($event), operation($op), right($event, $op);`,
           sources: [
             {
               label: "Biscuit’s token format",
-              href: "https://github.com/eclipse-biscuit/biscuit/blob/b3d3fe2d744ea8ee964ab0eba96dbc8c9bde1639/SPECIFICATIONS.md#format",
+              href: "https://github.com/eclipse-biscuit/biscuit/blob/b0f852155eb6c3ddc9df4911423dd19dd84c755d/SPECIFICATIONS.md#format",
+            },
+            {
+              label: "Biscuit revocation identifiers",
+              href: "https://github.com/eclipse-biscuit/biscuit/blob/b0f852155eb6c3ddc9df4911423dd19dd84c755d/SPECIFICATIONS.md#revocation-identifiers",
             },
             {
               label: "Biscuit’s Protocol Buffers schema",
-              href: "https://github.com/eclipse-biscuit/biscuit/blob/b3d3fe2d744ea8ee964ab0eba96dbc8c9bde1639/schema.proto",
+              href: "https://github.com/eclipse-biscuit/biscuit/blob/b0f852155eb6c3ddc9df4911423dd19dd84c755d/schema.proto",
             },
             {
               label: "Protocol Buffers encoding",
@@ -240,7 +244,9 @@ allow if resource($event), operation($op), right($event, $op);`,
       title: "Expiry and revocation are checks the API enforces",
       body: `Each deadline here is a Datalog check, evaluated against the API’s current time. The worker’s earlier deadline narrows the issuer’s original one. Biscuit does not add an expiry merely because a token was issued. Set one deliberately when the task should end.
 
-The specification also defines a revocation identifier for each block: its signature serialized as a byte array. An API can compare those identifiers with a revocation list. Rejecting the authority block’s identifier can reject that token and all its restricted descendants; rejecting a later block’s identifier targets the branch containing it. Distributing and refreshing that list is a deployment responsibility. A disconnected API cannot learn a new revocation from signature verification alone.
+Each block’s signature, serialized as bytes, is a revocation identifier. An ECDSA signature has two valid forms, so a library includes both identifiers for each ECDSA block. The API must check the whole list against the revoked identifiers. Otherwise the second form can get past a check of the first.
+
+Revoking the authority block covers the token and all its restricted descendants. Revoking a later block targets the branch containing it. A disconnected API needs a way to refresh its list to learn of new revocations.
 
 The [access revocation flow](/flows/access-revocation/) shows a session-based case of the same freshness problem: the API must learn and enforce changed state to stop accepting an existing token. That example uses session events; this one uses Biscuit block identifiers.`,
     },

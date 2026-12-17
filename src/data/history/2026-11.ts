@@ -764,7 +764,7 @@ export const events: HistoryEvent[] = [
     recorded: BASELINE,
     status: "wg-draft",
     standing:
-      "OAuth working group document, reported as waiting on a WIMSE dependency.",
+      "OAuth working group document. Its WIT-SVID method depends on the WIMSE Workload Credentials draft and the OAuth draft on attestation-based client authentication.",
     version: {
       label: "-03",
       name: "draft-ietf-oauth-spiffe-client-auth-03",
@@ -1440,6 +1440,11 @@ export const events: HistoryEvent[] = [
     recorded: BASELINE,
     status: "final",
     standing: "Official extension, stable at revision 2026-07-28.",
+    version: {
+      label: "2026-07-28",
+      url: "https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/stable/oauth-client-credentials/2026-07-28/oauth-client-credentials.mdx",
+      date: "2026-10-23",
+    },
   },
   {
     entry: "mcp-elicitation",
