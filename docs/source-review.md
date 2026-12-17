@@ -148,16 +148,17 @@ Statements about the future, or about a process that was unfinished at the last 
 | Transaction tokens: third working group last call complete, awaiting write-up                                                            | `standards.ts` (`txn-tokens`); `flows/transaction-tokens.ts` (notes)                  |
 | Attestation-based client authentication: working group consensus, waiting for its write-up                                               | `standards.ts` (`attestation-client-auth`)                                            |
 | First-party applications: working group consensus, waiting for its write-up                                                              | `standards.ts` (`first-party-apps`)                                                   |
-| SPIFFE client authentication: waiting on a WIMSE dependency                                                                              | `standards.ts` (`spiffe-client-auth`)                                                 |
+| SPIFFE client authentication depends on WIMSE Workload Credentials for WIT-SVIDs. Check for revisions and last calls.                    | `standards.ts` (`spiffe-client-auth`, `wimse-creds`)                                  |
 | WIMSE HTTP signatures: submitted to the IESG; in AD evaluation since November 2026                                                       | `standards.ts` (`wimse-httpsig`)                                                      |
 | WIMSE practices: in IESG Evaluation since December 3, 2026; not yet an RFC                                                               | `standards.ts` (`wimse-practices`)                                                    |
 | No WIMSE document is an RFC yet                                                                                                          | `standards.ts` (`wimse-arch`)                                                         |
-| WIMSE architecture: at IETF 127 the chairs were to start a working group last call in the next few weeks                                 | `standards.ts` (`wimse-arch`)                                                         |
+| WIMSE architecture entered working group last call on December 14, 2026, with replies due January 11, 2027                               | `standards.ts` (`wimse-arch`)                                                         |
 | ID-JAG and OAuth 2.1: interim meetings were asked for at IETF 127, on gateways and key binding and on the open issues                    | `standards.ts` (`id-jag`, `oauth-2-1`)                                                |
 | AAuth: check the explorer and SDK independently against the published OpenID drafts                                                      | `flows/aauth.ts` (cautions and source review); `docs/reviews/aauth-2026-12-17.md`     |
 | Mission-bound and actor drafts: individual, not adopted; SCIM agent resource -00 expired on December 7, 2026                             | `standards.ts` (`mission-bound`, `actor-profile`, `txn-tokens-agents`, `scim-agents`) |
 | Client Attester Endorsement: individual, not adopted                                                                                     | `standards.ts` (`client-attesters`)                                                   |
-| Workload Authorization Grant: individual, not adopted; a poll at IETF 127 supported a call for adoption, and none has been issued        | `standards.ts` (`wag`); `flows/workload-identity-federation.ts` (notes)               |
+| Workload Authorization Grant is an individual draft. WIMSE’s adoption call opened November 30, 2026, with replies due December 21.       | `standards.ts` (`wag`) and `flows/workload-identity-federation.ts` (notes)            |
+| MCP Workload Identity Federation is experimental and points to the editor’s copy of the Workload Authorization Grant                     | `standards.ts` (`wag`) and `flows/workload-identity-federation.ts` (notes)            |
 | Actor Profile: the OAuth adoption call opened December 3, 2026, with replies due December 17. The call covers Actor Profile only.        | `history/2026-12.ts` (`actor-profile`)                                                |
 | SD-JWT VC: approved by the IESG on December 1, 2026, in the RFC Editor queue; no RFC number yet                                          | `standards.ts` (`rfc9901`)                                                            |
 | AuthZEN obligations: split into a core and a standard types profile; the working group’s specifications page still links the old address | `standards.ts` (`authzen-obligations`)                                                |
@@ -192,11 +193,11 @@ These pages describe products, and products change stage and name without notice
 - Microsoft: Entra Agent ID (blueprint, agent identity, agent's user account)
 - Google Cloud: Agent Identity (SPIFFE ID, X.509 certificate, IAM principal)
 - Okta: Cross App Access
-- Auth0: Auth0 for AI Agents
+- Auth0’s AI Identity offerings, including Token Vault and the agent as a principal
 - Keycloak: what the page says is supported, experimental and in preview, by version. The release notes are the source
-- HashiCorp Vault: the agent registry and resource-server mode, and which edition has them
+- HashiCorp Vault Enterprise, including the Agentic IAM release stage and the agent registry check for direct and delegated calls
 - Cloudflare: MCP server portals, and its handling of Web Bot Auth
-- Anthropic: Claude Managed Agents and vaults
+- Claude Managed Agents, including the stage and scope of vaults in managed and self-hosted sandboxes
 - OpenAI: who obtains the OAuth token for remote MCP servers and connectors
 
 **`src/data/flows/workload-identity-federation.ts`.** The comparison of providers, the worked example and the documented implementations. Each part lists its `sources`; open each and check the part still follows it, the link still resolves, and the release stage in the part's `tags` is still the stage the vendor states.
@@ -207,7 +208,9 @@ These pages describe products, and products change stage and name without notice
 
 **`src/data/flows/client-attestation.ts`.** Two things in the note “On a desktop” that the draft does not say: Apple's statement that App Attest is not supported in an app running on a Mac, and what the proposal that brought metadata documents into MCP (SEP-991) says of platform checks and of a backend that signs short-lived JWTs after sign-in, for a client to present as `private_key_jwt`. The same two are in `pages/deployments/local.mdx`, below. What the note “Client attestation in MCP” says of MCP belongs to the revision named in `mcp-authorization`: that an authorization server may require “additional attestation mechanisms”, and that a client sends its token as `Authorization: Bearer` (authorization, token requirements). What it says of DPoP in MCP belongs to `mcp-dpop`, and is stated in full in `flows/dpop.ts`.
 
-**`src/pages/deployments/kubernetes.mdx`.** The table of features and stages, including the two rows marked Beta.
+**`src/pages/deployments/kubernetes.mdx`.** The table of features and stages, including the two rows marked Beta. Check Agent Sandbox token mounting and networking against a tagged release.
+
+**`src/pages/deployments/sandboxes.mdx`.** Check the five rows under “Where it is implemented” against the linked product documentation, including where the proxy inserts a secret and which settings can override the defaults.
 
 **`src/pages/deployments/local.mdx`.** GitHub's default subject claim format for new repositories. Apple's statement that App Attest is not supported in an app running on a Mac: the page for `isSupported` on `DCAppAttestService`. What the page says of MCP belongs to the revision named in `mcp-authorization`: when the revision changes, reread that an authorization server may require “additional attestation mechanisms” and that the specification names none (authorization, security considerations).
 
@@ -275,11 +278,11 @@ For the person, or the session, that makes the changes. One fact is often stated
 8. **The review date**, once every section of a run has been applied or deliberately left:
    - `REVIEWED` and `REVIEWED_ISO` in `src/data/site.ts`
    - the comment at the top of `src/data/standards.ts`
-   - "verified in November 2026" in `src/pages/about.mdx`
-   - "reviewed in November 2026" in the callout of `src/pages/deployments/agent-platforms.mdx`
-   - "read in November 2026" in `src/data/flows/workload-identity-federation.ts`
+   - the verification month in `src/pages/about.mdx`
+   - the survey months in `src/pages/deployments/agent-platforms.mdx` and `src/pages/deployments/gateways.mdx`
+   - the provider review month in `src/data/flows/workload-identity-federation.ts`
 
-   The last two are dates for those pages alone. Change them only if those pages were re-read.
+   Change each survey or provider date only when that page has been read again.
 9. **How facts were checked.** `src/pages/about.mdx`, the Accuracy section of `README.md`, the comment at the top of `src/data/standards.ts`, and the page facts and "Reading status correctly" on the standards page say which facts came from primary sources and which were reported. They say IETF process states were read from the datatracker. If a run could not read them there, that description changes.
 10. Run `npm run check`, `npm test` and `npm run build`.
 
@@ -344,6 +347,7 @@ docs.cloud.google.com
 learn.microsoft.com
 developer.okta.com
 help.okta.com
+www.okta.com
 auth0.com
 www.keycloak.org
 developer.hashicorp.com
@@ -357,6 +361,7 @@ docs.spring.io
 docs.stripe.com
 engineering.indeedblog.com
 github.blog
+blog.github.com
 istio.io
 utviklerportal.nhn.no
 www.pulumi.com
@@ -445,16 +450,26 @@ developer.squareup.com
 goteleport.com
 www.uber.com
 agentgateway.dev
+theagentrouter.ai
+docs.litellm.ai
 developers.zoom.us
 docs.slack.dev
 d.defakto.security
+docs.stoe.no
+www.chainguard.dev
+www.authdog.com
+docs.fly.io
 ```
 
-Through `aws.amazon.com`, these are the hosts the tracker's `url` fields and the flows' `sources` link to, plus what the checks above read: `author-tools.ietf.org` for diffs between draft revisions, `api.github.com` and `raw.githubusercontent.com` for releases and files of projects hosted on GitHub, and `www.agenticcommerce.dev`, where `agenticcommerce.dev` redirects. From `developer.okta.com` on, they are the documentation sites of the vendors on the agent platforms page, which links to them only beside a few facts; they are where that review starts, and a vendor may keep the relevant page elsewhere.
+Include the destinations of redirects as well as the addresses the site links to. The list includes documentation for the vendor guides and services the checks use to verify releases, source files and draft revisions.
 
 When a link is added to the tracker, to a flow's `sources`, to a deployment guide or to implementation evidence, add its host here.
 
 Being on the list does not mean a host answers. If one refuses the run, list the items that depend on it as not checked, with what was tried.
+
+### Full review, 17 December 2026
+
+[The review record](reviews/sources-2026-12-17.md) lists the changes, outstanding calls, source coverage and limits.
 
 ### AAuth deep dive, 17 December 2026
 
