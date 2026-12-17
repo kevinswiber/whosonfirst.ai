@@ -927,6 +927,20 @@ const entries: StandardEntry[] = [
       "The reference implementation of SPIFFE: a server and per-node agents that attest workloads and issue identities.",
     agents: "The usual way to run SPIFFE yourself, on Kubernetes or elsewhere.",
     url: "https://github.com/spiffe/spire",
+    related: [
+      {
+        name: "SPIRE agent configuration",
+        kind: "source",
+        url: "https://github.com/spiffe/spire/blob/v1.16.1/doc/spire_agent.md",
+        note: "The experimental enable_wit_svids option defaults to false.",
+      },
+      {
+        name: "SPIRE server configuration",
+        kind: "source",
+        url: "https://github.com/spiffe/spire/blob/v1.16.1/doc/spire_server.md",
+        note: "The server also has to enable WIT-SVIDs.",
+      },
+    ],
   },
   {
     id: "wimse-arch",

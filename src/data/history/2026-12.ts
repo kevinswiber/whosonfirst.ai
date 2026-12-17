@@ -350,4 +350,25 @@ export const events: HistoryEvent[] = [
       "Informational. In IESG Evaluation since December 3, 2026, after its IETF Last Call. Not yet an RFC.",
     source: history("draft-ietf-wimse-workload-identity-practices"),
   },
+  {
+    entry: "spire",
+    kind: "version",
+    date: "2026-12-14",
+    recorded: "2026-12-17",
+    summary:
+      "SPIRE 1.16.1 adds a Kubernetes ClusterTrustBundle publisher and periodic checks of workload references in the Broker API.",
+    standing:
+      "Version 1.16.1, December 2026. WIT-SVID support remains experimental and off by default.",
+    source: "https://github.com/spiffe/spire/releases/tag/v1.16.1",
+    version: {
+      label: "v1.16.1",
+      url: "https://github.com/spiffe/spire/releases/tag/v1.16.1",
+    },
+    changes: [
+      "The k8s_clustertrustbundle plugin can publish the server’s X.509 trust anchors to a Kubernetes ClusterTrustBundle.",
+      "The Broker API periodically rechecks the workload reference while an X.509-SVID subscription is open. It also honors the requested SPIFFE ID when fetching a JWT-SVID.",
+      "The server verifies the signature on a certificate signing request before issuing or renewing an agent’s X.509-SVID.",
+    ],
+    changesSource: "https://github.com/spiffe/spire/releases/tag/v1.16.1",
+  },
 ];
