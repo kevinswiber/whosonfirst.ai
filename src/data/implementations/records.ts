@@ -6722,10 +6722,9 @@ export const profiles: ImplementationProfile[] = [
             title: "Help ensure cloud browser access to your site",
             url: "https://help.openai.com/en/articles/11845367-chatgpt-works-cloud-browser-allowlisting",
             publisher: "OpenAI",
-            section:
-              "Identify and recognize ChatGPT’s agent profile as an approved visitor",
+            section: "How message signatures work",
             quote:
-              "Web Bot Auth uses the HTTP Message Signatures standard, RFC 9421.",
+              "ChatGPT can use Web Bot Auth to identify certain automated browser requests. This guidance applies to signed cloud browser requests, not web crawlers.",
           },
         ],
         attribution: "operator-report",
