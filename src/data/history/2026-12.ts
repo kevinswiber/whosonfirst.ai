@@ -488,4 +488,22 @@ export const events: HistoryEvent[] = [
     ],
     changesSource: "https://github.com/openid/authzen/pull/734",
   },
+  {
+    entry: "actor-profile",
+    kind: "adoption",
+    date: "2026-12-18",
+    recorded: "2026-12-19",
+    summary:
+      "The OAuth working group took up Actor Profile for Delegation as draft-ietf-oauth-actor-profile-00, replacing the individual draft. This does not cover Actor Chain.",
+    standing:
+      "Actor Profile is a working group draft, not an RFC. draft-mw-oauth-actor-chain-03 remains a separate individual draft.",
+    status: "wg-draft",
+    source:
+      "https://datatracker.ietf.org/doc/draft-ietf-oauth-actor-profile/00/",
+    version: {
+      label: "-00",
+      name: "draft-ietf-oauth-actor-profile-00",
+      url: "https://datatracker.ietf.org/doc/draft-ietf-oauth-actor-profile/00/",
+    },
+  },
 ];
