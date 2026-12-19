@@ -116,6 +116,10 @@
   "https://datatracker.ietf.org/doc/draft-hardt-oauth-aauth-protocol/doc.json": {
     "etag": "W/\"920e527adbdd39d375c11486b1670849\""
   },
+  "https://datatracker.ietf.org/doc/draft-ietf-oauth-actor-profile/00/": {},
+  "https://datatracker.ietf.org/doc/draft-ietf-oauth-actor-profile/doc.json": {
+    "etag": "W/\"f2ada60798d02c841bebb3f2f94f0843\""
+  },
   "https://datatracker.ietf.org/doc/draft-ietf-oauth-attestation-based-client-auth/doc.json": {
     "etag": "W/\"58410017ef0967e515f7184c1a8ad741\""
   },
@@ -199,9 +203,6 @@
   "https://datatracker.ietf.org/doc/draft-klrc-aiagent-auth/doc.json": {
     "etag": "W/\"9eb98cf2d6ab3a98415a521e01863496\""
   },
-  "https://datatracker.ietf.org/doc/draft-mcguinness-oauth-actor-profile/doc.json": {
-    "etag": "W/\"aad12784204254868d2432f1e5e84d41\""
-  },
   "https://datatracker.ietf.org/doc/draft-mcguinness-oauth-ai-agent-instance/doc.json": {
     "etag": "W/\"84bab68a1dfaa869b0628ebaa630a1ed\""
   },
@@ -213,6 +214,9 @@
   },
   "https://datatracker.ietf.org/doc/draft-mcguinness-oauth-mission/doc.json": {
     "etag": "W/\"aa114ea964712a2b346b6cec3b226c55\""
+  },
+  "https://datatracker.ietf.org/doc/draft-mw-oauth-actor-chain/doc.json": {
+    "etag": "W/\"cc84bbf37fbee1e7bf31e45330f2f61e\""
   },
   "https://datatracker.ietf.org/doc/draft-rosenberg-oauth-aauth/doc.json": {
     "etag": "W/\"55b40881396834e3991eab93db107086\""

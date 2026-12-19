@@ -574,14 +574,22 @@ const entries: StandardEntry[] = [
   {
     id: "actor-profile",
     name: "OAuth Actor Profile and Actor Chain",
-    ref: "draft-mcguinness-oauth-actor-profile · draft-mw-oauth-actor-chain",
+    ref: "draft-ietf-oauth-actor-profile",
     body: "IETF",
     topics: ["delegation"],
     summary:
       "Two proposals to make the `act` claim interoperable: one classifies actor types, the other defines a cryptographically verifiable ordered chain.",
     agents:
       "RFC 8693 treats nested actors as history only. These try to make a multi-agent chain something a resource can rely on.",
-    url: draft("draft-mcguinness-oauth-actor-profile"),
+    url: draft("draft-ietf-oauth-actor-profile"),
+    related: [
+      {
+        kind: "source",
+        name: "OAuth Actor Chain: Protocol and Interoperability",
+        url: draft("draft-mw-oauth-actor-chain"),
+        note: "Separate individual draft.",
+      },
+    ],
   },
   {
     id: "delegate-sd-jwt",
