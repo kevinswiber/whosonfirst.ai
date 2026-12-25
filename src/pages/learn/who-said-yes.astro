@@ -1,0 +1,346 @@
+---
+import Lesson from "../../layouts/Lesson.astro";
+import Mixup from "../../components/Mixup.astro";
+import Scenario from "../../components/Scenario.astro";
+import type {
+  CheckQuestion,
+  Scenario as ScenarioData,
+} from "../../data/learn/types";
+
+/*
+ * Who approved an action, and what the API can tell about it. It rests on
+ * data/flows/step-up-authorization.ts (the token that carries the approved
+ * details and the time of sign-in) and data/flows/ciba.ts (approval on a phone,
+ * the prompt built from `authorization_details`, and its notes on approval inside
+ * the agent and on approvers that are not a person). Nothing here may
+ * contradict those pages.
+ */
+const everyday = `{
+  "sub": "user:alice",
+  "client_id": "calendar-agent",
+  "aud": "https://calendar.example",
+  "scope": "calendar.read calendar.write"
+}`;
+const everydayExhibit = {
+  caption: "What the API receives, decoded",
+  lang: "json",
+  text: everyday,
+};
+const agentCast: ScenarioData["cast"] = [
+  { label: "Agent", sub: "holds its everyday token", role: "agent" },
+  { label: "Calendar API", role: "resource" },
+];
+
+const approvals: ScenarioData = {
+  id: "approvals",
+  legend: "The yes came from",
+  cast: agentCast,
+  asks: "What is that yes worth?",
+  questions: [
+    "Did a person look at this action?",
+    "Can the API tell?",
+    "Does it hold if the agent is fooled?",
+  ],
+  initial: "chat",
+  options: [
+    {
+      id: "chat",
+      name: "Alice, in the agent’s chat",
+      hops: ["cancel three meetings, with the everyday token"],
+      exhibits: [everydayExhibit],
+      findings: [
+        {
+          verdict: "yes",
+          note: "She read the agent’s question and answered it.",
+        },
+        {
+          verdict: "no",
+          note: "Her answer stayed in the chat. The token is the one the agent uses for everything.",
+        },
+        {
+          verdict: "no",
+          note: "A fooled agent can skip the question, or describe something milder than what it does.",
+        },
+      ],
+      so: "Alice did say yes. **Only the agent knows it**, and the agent is the party the question was meant to check.",
+    },
+    {
+      id: "rule",
+      name: "A rule she set earlier",
+      hops: ["cancel three meetings, with the everyday token"],
+      exhibits: [everydayExhibit],
+      findings: [
+        {
+          verdict: "no",
+          note: "Last month she chose “always allow” for calendar changes. She has not seen this one.",
+        },
+        {
+          verdict: "no",
+          note: "The rule lives in the agent’s settings. The token is the same.",
+        },
+        {
+          verdict: "no",
+          note: "Anything that fits the rule goes through, whatever made the agent want to do it.",
+        },
+      ],
+      so: "Alice approved **a kind of action**, not this action. That can be the right choice. It is a different yes, and a record should not confuse the two.",
+    },
+    {
+      id: "model",
+      name: "A second model",
+      hops: ["cancel three meetings, with the everyday token"],
+      exhibits: [everydayExhibit],
+      findings: [
+        {
+          verdict: "no",
+          note: "A model read the action and judged that Alice would want it.",
+        },
+        {
+          verdict: "no",
+          note: "The review happened beside the agent. The token is the same.",
+        },
+        {
+          verdict: "partly",
+          note: "It may catch what the first model was talked into. It can also miss it.",
+        },
+      ],
+      so: "A reviewer that never tires is worth having. **It is a filter, not Alice’s consent**, and its yes should be recorded as its own.",
+    },
+    {
+      id: "account",
+      name: "The agent, signed in as Alice",
+      avoid:
+        "The agent approves its own request, and the record says that Alice did.",
+      cast: [
+        { label: "Agent", sub: "in Alice’s signed-in session", role: "agent" },
+        { label: "Calendar API", role: "resource" },
+      ],
+      hops: ["presses Approve, as Alice"],
+      exhibits: [
+        {
+          caption: "What the API writes down",
+          lang: "json",
+          text: `{
+  "action": "events.cancel",
+  "count": 3,
+  "approved_by": "user:alice"
+}`,
+        },
+      ],
+      findings: [
+        { verdict: "no", note: "Nobody did. The agent pressed the button." },
+        {
+          verdict: "no",
+          note: "Worse than not knowing: it has a record, and the record is wrong.",
+        },
+        {
+          verdict: "no",
+          note: "The agent is asking itself.",
+        },
+      ],
+      so: "The approval step is there, and it checks nothing. **An account is not a person.** Whatever can use Alice’s session can say yes as Alice.",
+    },
+    {
+      id: "server",
+      name: "Alice, at the authorization server",
+      cast: [
+        { label: "Agent", sub: "holds a token for this action", role: "agent" },
+        { label: "Calendar API", role: "resource" },
+      ],
+      hops: ["cancel three meetings, with a token for that alone"],
+      exhibits: [
+        {
+          caption: "What the API receives, decoded",
+          lang: "json",
+          text: `{
+  "sub": "user:alice",
+  "client_id": "calendar-agent",
+  "aud": "https://calendar.example",
+  "auth_time": 1794268790,
+  "authorization_details": [{
+    "type": "calendar_change",
+    "action": "cancel",
+    "events": ["fri-0900", "fri-1100", "fri-1500"]
+  }]
+}`,
+        },
+      ],
+      findings: [
+        {
+          verdict: "yes",
+          note: "The authorization server showed her the three meetings, and she approved them there.",
+        },
+        {
+          verdict: "yes",
+          note: "The token lists what was approved and when she signed in. The API relies on the authorization server for both.",
+        },
+        {
+          verdict: "yes",
+          note: "Without this token the API refuses. With it, the agent can cancel these three and nothing else.",
+        },
+      ],
+      so: "The yes **travels with the request**. The API can check it, and can write down what it was for.",
+      link: {
+        href: "/flows/step-up-authorization/",
+        text: "See this approval step by step",
+      },
+    },
+  ],
+};
+
+const checks: CheckQuestion[] = [
+  {
+    id: "always",
+    question:
+      "In March, Alice chose “always allow” for calendar changes. In June the agent cancels a meeting. What did Alice approve?",
+    options: [
+      {
+        text: "This cancellation, in March.",
+        why: "The meeting may not have existed in March. She approved a kind of action, and never saw this one.",
+      },
+      {
+        text: "Calendar changes in general. Nobody approved this one in particular.",
+        correct: true,
+        why: "A rule is a real decision, and it is Alice’s. It is a decision about a kind of action, so a record should say that a rule allowed this, and whose rule it was.",
+      },
+      {
+        text: "Nothing. Only an answer given at the time counts.",
+        why: "Setting a rule is a decision too, and often a sensible one. What matters is not taking it for a look at this action.",
+      },
+    ],
+  },
+  {
+    id: "summary",
+    question:
+      "The agent asks for approval with the words “Tidy up Friday”. The request it has prepared cancels three meetings. What should Alice’s phone show?",
+    options: [
+      {
+        text: "The agent’s words. It knows best what it is trying to do.",
+        why: "A fooled agent can send honest-looking words beside a request that does something else. Its words can be shown, but never on their own.",
+      },
+      {
+        text: "The three cancellations, taken from the request itself.",
+        correct: true,
+        why: "What she approves has to be what the token will allow, so both should come from the same place.",
+      },
+      {
+        text: "Only that the calendar agent wants access.",
+        why: "That is true of every request it makes. She could not tell this one from a harmless one.",
+      },
+    ],
+  },
+  {
+    id: "record",
+    question:
+      "An audit log says `approved_by: alice`. An agent can use Alice’s signed-in session. What does the entry prove?",
+    options: [
+      {
+        text: "That Alice approved the action.",
+        why: "The log records the account. The agent could use it too.",
+      },
+      {
+        text: "That Alice’s account was used to approve it.",
+        correct: true,
+        why: "That is all the service saw. To know more, approval has to need something the agent cannot use, such as Alice’s own phone.",
+      },
+      {
+        text: "That the agent approved it.",
+        why: "It might have been Alice. The trouble is that the entry reads the same either way.",
+      },
+    ],
+  },
+];
+---
+
+<Lesson
+  slug="who-said-yes"
+  lede="Alice’s agent wants to cancel her three Friday meetings. Something says yes, and they are cancelled. On Monday she asks who approved that. It is a harder question than it sounds."
+  checks={checks}
+  keep={[
+    "A yes can come from **a person, a rule or a model**. Each can be the right choice. They are not the same yes.",
+    "**An approval counts where it can be checked.** If it stays inside the agent, the API is taking the agent’s word for it.",
+    "Show the person **the action itself**, taken from the request, not the agent’s description of it.",
+    "Attention runs out. Ask a person about the few things that matter, and let limits handle the rest.",
+    "Write down what said yes, not only whose account it was.",
+    { rule: "Never let an agent approve its own request through a person’s account." },
+  ]}
+  names={[
+    ["The exact action, written out in the request and the token", "Authorization details"],
+    ["Asking Alice on her own phone", "CIBA"],
+    ["The API sending the agent back for a fresh approval", "Step-up"],
+  ]}
+>
+  <h2>Five ways to get a yes</h2>
+  <p>
+    The last lesson ended with a person approving anything that cannot be undone. That leaves a question open: when
+    something was approved, <em>what</em> approved it? Today it may not have been a person. An agent can work under
+    a rule its user set weeks ago. Some agents have a second model review each action and answer in the user’s place.
+  </p>
+  <p>
+    Here is one request, approved in five ways. Look at what the calendar API receives each time.
+  </p>
+
+  <Scenario scenario={approvals} glance="All five at a glance" />
+
+  <p>
+    In the first three, the API receives exactly the same thing. A person read the question, or a rule matched, or a
+    model made a guess, and nothing in the request says which. Only the last yes reaches the API in a form it can
+    check.
+  </p>
+
+  <h2>Make the yes travel</h2>
+  <p>
+    The difference is where the approval happens. In the last case the API refuses the everyday token, and Alice is
+    asked by the authorization server, not by the agent. The request spells out the one action, in a structured
+    form called <strong>authorization details</strong>. The token that comes back carries the same details, so the API
+    can compare what was approved with what is being asked.
+  </p>
+  <p>
+    She does not have to be at the keyboard. With <strong>CIBA</strong>, the authorization server reaches her on a phone
+    it already knows. That has a second benefit: the agent does not hold the phone, so it cannot answer for her.
+  </p>
+
+  <Mixup belief="It was approved from Alice’s account, so Alice approved it.">
+    <p>
+      The service saw an account, not a person. If an agent works in Alice’s browser session, or holds her password,
+      its yes and hers look alike in every record. Give the agent an identity of its own, and ask for approval
+      somewhere it cannot reach.
+    </p>
+  </Mixup>
+
+  <h2>Make the yes mean something</h2>
+  <p>
+    A person can say yes to something they did not understand. Two things help, and both are decided by whoever builds
+    the approval, not by the person answering.
+  </p>
+  <ul>
+    <li>
+      <strong>Show the action, not a description of it.</strong> “Cancel Budget review, Design review and 1:1 with
+      Bob” is something Alice can judge. “Tidy up Friday” is the agent’s opinion of it. Build the prompt from the
+      same details that go into the token.
+    </li>
+    <li>
+      <strong>Ask rarely.</strong> Someone asked forty times a day stops reading, and the one that mattered looks like
+      the rest. Every prompt that did not need asking makes the next one weaker.
+    </li>
+  </ul>
+
+  <h2>When it need not be a person</h2>
+  <p>
+    So most actions should not wait for Alice. Moving a reminder is easy to undo, and a rule can allow it. A model can
+    review what falls between the harmless and the serious. Neither replaces the limits from the last lesson: a
+    narrow token still holds when the rule was too generous or the model was wrong.
+  </p>
+  <p>
+    What they do need is an honest record. For anything Alice might ask about on Monday, write down four things:
+  </p>
+  <ul>
+    <li><strong>What was done</strong>, in the detail she would have been shown.</li>
+    <li><strong>Which agent did it</strong>, and for whom.</li>
+    <li><strong>What said yes</strong>: a person, a rule or a model. For a rule, say whose it was.</li>
+    <li><strong>When</strong>, and how to undo it if it can be undone.</li>
+  </ul>
+  <p>
+    That list is this guide’s advice, not a standard. An API can fill in the third line only if the answer reaches it.
+  </p>
+</Lesson>

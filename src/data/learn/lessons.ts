@@ -239,7 +239,39 @@ export const lessons: Lesson[] = [
       {
         href: "/concepts/#rules",
         label: "Rules of thumb",
-        note: "Seven habits that follow from all six lessons.",
+        note: "Seven habits that follow from the first six lessons.",
+      },
+    ],
+  },
+  {
+    slug: "who-said-yes",
+    title: "Who said yes?",
+    searchTitle: "Who approved what an agent did?",
+    short: "Who approved it",
+    promise:
+      "Tell a person’s approval from a rule’s or a model’s, and say which of them an API can check.",
+    minutes: 7,
+    teaches: ["Authorization details", "CIBA"],
+    deeper: [
+      {
+        href: "/flows/step-up-authorization/",
+        label: "Step-up authorization",
+        note: "Approval of one action while the person is there, with the token that carries it.",
+      },
+      {
+        href: "/flows/ciba/",
+        label: "Backchannel approval (CIBA)",
+        note: "The same approval on the person’s phone, when they are somewhere else.",
+      },
+      {
+        href: "/compare/ciba-vs-device-authorization/",
+        label: "CIBA or device authorization?",
+        note: "Two ways to involve a person on another device, and which one fits an approval.",
+      },
+      {
+        href: "/flows/agent-payments/",
+        label: "Agent payments",
+        note: "The person signs limits in advance, and the agent proves a purchase falls inside them.",
       },
     ],
   },
