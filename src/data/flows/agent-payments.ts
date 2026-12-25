@@ -24,6 +24,7 @@ The diagram shows the second case: the human approves the boundaries, leaves, an
     "This is pre-1.0 and changing. The mandate model was redesigned between the first and second versions, and stewardship has moved to a standards body where work is only starting.",
     "There are several competing and overlapping efforts from card networks, payment processors and AI vendors. None has settled as the standard.",
     "An open mandate is a signed blank check with limits. The limits are the security: amount, merchant, items, expiry.",
+    "One open mandate could otherwise approve several purchases. The protocol says the agent must not present another open mandate until it has a rejection receipt for the one before. A mandate meant to be used again says so in its constraints: a recurrence sets how often and how many times, and a budget sets the total. Whoever checks those has to keep track of earlier uses.",
     "The user’s consent must be captured on a surface the agent does not control. If the agent draws the approval screen, the signature proves nothing.",
   ],
   lesson: "limits",
