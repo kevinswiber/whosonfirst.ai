@@ -185,7 +185,7 @@ for (const javaScriptEnabled of [false, true]) {
       [
         'main p a.spec[href="/standards/#wag"]',
         "Workload Authorization Grant",
-        "Individual draft",
+        "WG draft",
         "draft-carleton-workload-authz-grant",
         "wag",
       ],
