@@ -573,6 +573,38 @@ describe("header by width", () => {
     });
   });
 
+  // The page's own scripts are held back, as on a slow phone. What the reader
+  // sees first must already have the menu folded away, or the page moves up
+  // under them when the scripts arrive.
+  test("a narrow header is its final height before the page's scripts arrive", async (t) => {
+    const ctx = await site.context({ viewport: { width: 390, height: 844 } });
+    t.after(() => ctx.close());
+    for (const path of ["/", "/flows/dpop/"]) {
+      const page = await ctx.newPage();
+      let release;
+      const held = new Promise((r) => {
+        release = r;
+      });
+      await page.route("**/*.js", async (route) => {
+        await held;
+        await route.continue();
+      });
+      const top = () =>
+        page.evaluate(
+          () => document.querySelector("#main").getBoundingClientRect().top,
+        );
+      await page.goto(site.url(path), { waitUntil: "commit" });
+      await page.waitForFunction(
+        () => performance.getEntriesByName("first-contentful-paint").length,
+      );
+      const first = await top();
+      release();
+      await page.waitForLoadState("load");
+      await page.evaluate(() => document.fonts.ready);
+      assert.equal(await top(), first, `${path} moved as its scripts ran`);
+    }
+  });
+
   test("without scripts a narrow header lists the bar's sections and has no menu button", async (t) => {
     const got = await seen(await at(t, 390, "/", { javaScriptEnabled: false }));
     assert.deepEqual(got.bar, BAR);
