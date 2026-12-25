@@ -172,7 +172,7 @@ const approvals: ScenarioData = {
         },
         {
           verdict: "yes",
-          note: "The token lists what was approved and when she signed in. The API relies on the authorization server for both.",
+          note: "It knows this server issues such a token only after Alice has confirmed these exact changes, somewhere the agent cannot answer for her. The claims alone do not say so.",
         },
         {
           verdict: "yes",
@@ -285,7 +285,7 @@ const checks: CheckQuestion[] = [
   <p>
     In the first three, the API receives exactly the same thing. A person read the question, or a rule matched, or a
     model made a guess, and nothing in the request says which. Only the last yes reaches the API in a form it can
-    check.
+    check, and only because it knows how that authorization server gets one.
   </p>
 
   <h2>Make the yes travel</h2>
@@ -294,6 +294,12 @@ const checks: CheckQuestion[] = [
     asked by the authorization server, not by the agent. The request spells out the one action, in a structured
     form called <strong>authorization details</strong>. The token that comes back carries the same details, so the API
     can compare what was approved with what is being asked.
+  </p>
+  <p>
+    The token does not say by itself that Alice looked. It says what is permitted, and <code>auth_time</code> says when
+    she signed in. A server that applied a standing rule soon after her sign-in could issue the same claims. So the
+    API has to know the server’s policy: that it issues a token like this only after she has confirmed the action
+    itself.
   </p>
   <p>
     She does not have to be at the keyboard. With <strong>CIBA</strong>, the authorization server reaches her on a phone
