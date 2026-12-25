@@ -449,6 +449,41 @@ const preloadFonts = [plexSans400, plexSans600, plexMono500, plexMono600];
           </div>
         )
       }
+      <script is:inline>
+        // The phone menu. Without this script the navigation is simply shown in
+        // full. It runs here, before the first paint: run later, it would fold
+        // the menu away under the reader and move the page up.
+        (() => {
+          const header = document.querySelector('.site-header');
+          const toggle = header.querySelector('.menu-toggle');
+          const setOpen = (open) => {
+            header.toggleAttribute('data-open', open);
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.textContent = open ? 'Close' : 'Menu';
+          };
+          toggle.hidden = false;
+          header.dataset.js = '';
+          toggle.addEventListener('click', () => setOpen(!header.hasAttribute('data-open')));
+          header.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && header.hasAttribute('data-open')) {
+              setOpen(false);
+              toggle.focus();
+            }
+          });
+          header.querySelector('nav').addEventListener('click', (e) => {
+            if (e.target.closest('a')) setOpen(false);
+          });
+          document.addEventListener('click', (e) => {
+            if (!header.contains(e.target)) setOpen(false);
+          });
+          // The open menu can cover the page. Focus that has moved on into the page
+          // would be behind it, so the menu closes as focus leaves the header.
+          document.addEventListener('focusin', (e) => {
+            if (header.hasAttribute('data-open') && !header.contains(e.target)) setOpen(false);
+          });
+          matchMedia('(width > 63rem)').addEventListener('change', () => setOpen(false));
+        })();
+      </script>
     </header>
 
     <main id="main">
@@ -672,36 +707,6 @@ const preloadFonts = [plexSans400, plexSans600, plexMono500, plexMono600];
           });
         }
       }
-
-      // The phone menu. Without this script the navigation is simply shown in full.
-      const header = document.querySelector<HTMLElement>('.site-header')!;
-      const toggle = header.querySelector<HTMLButtonElement>('.menu-toggle')!;
-      const setOpen = (open: boolean) => {
-        header.toggleAttribute('data-open', open);
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.textContent = open ? 'Close' : 'Menu';
-      };
-      toggle.hidden = false;
-      header.dataset.js = '';
-      toggle.addEventListener('click', () => setOpen(!header.hasAttribute('data-open')));
-      header.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && header.hasAttribute('data-open')) {
-          setOpen(false);
-          toggle.focus();
-        }
-      });
-      header.querySelector('nav')!.addEventListener('click', (e) => {
-        if ((e.target as Element).closest('a')) setOpen(false);
-      });
-      document.addEventListener('click', (e) => {
-        if (!header.contains(e.target as Node)) setOpen(false);
-      });
-      // The open menu can cover the page. Focus that has moved on into the page
-      // would be behind it, so the menu closes as focus leaves the header.
-      document.addEventListener('focusin', (e) => {
-        if (header.hasAttribute('data-open') && !header.contains(e.target as Node)) setOpen(false);
-      });
-      window.matchMedia('(width > 63rem)').addEventListener('change', () => setOpen(false));
 
       // Color theme. With no choice made, CSS follows the system setting, and
       // keeps following it when it changes. The button picks the other theme;
