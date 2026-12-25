@@ -239,7 +239,7 @@ grant_type=authorization_code
       kind: "resp",
       label: "Access token for this server",
       title: "A token for one MCP server",
-      body: `The client stores it against this issuer and this server. A refresh token may or may not be issued; clients must not assume one.`,
+      body: `The client stores it against this issuer and this server. A refresh token may or may not be issued; clients must not assume one. Where the client is public, the specification requires the authorization server to rotate refresh tokens: each use returns a new one in place of the old. That is stricter than the security best current practice (RFC 9700), which also accepts a refresh token bound to the client’s key.`,
       gain: [["client", "access token (aud: MCP server)"]],
     },
     {
