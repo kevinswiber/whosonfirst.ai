@@ -506,4 +506,29 @@ export const events: HistoryEvent[] = [
       url: "https://datatracker.ietf.org/doc/draft-ietf-oauth-actor-profile/00/",
     },
   },
+  {
+    entry: "wimse-id",
+    kind: "process",
+    date: "2026-12-21",
+    recorded: "2026-12-25",
+    summary:
+      "The WIMSE working group reached consensus on the workload identifier document, which now waits for its write-up. It is intended as a Proposed Standard.",
+    standing:
+      "A working group last call opened in August 2026; since December the draft has working group consensus and is waiting for its write-up. It is intended as a Proposed Standard.",
+    source:
+      "https://datatracker.ietf.org/doc/draft-ietf-wimse-identifier/history/",
+  },
+  {
+    entry: "wag",
+    kind: "adoption",
+    date: "2026-12-22",
+    recorded: "2026-12-25",
+    summary:
+      "The WIMSE working group adopted the Workload Authorization Grant. No version under a working group name has been published yet.",
+    standing:
+      "Adopted by the WIMSE working group on December 22, 2026. The current text is still the version published under its author’s name.",
+    status: "wg-draft",
+    source:
+      "https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/history/",
+  },
 ];

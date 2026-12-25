@@ -187,6 +187,7 @@
   "https://datatracker.ietf.org/doc/draft-ietf-wimse-identifier/doc.json": {
     "etag": "W/\"5a3fee4a423e0980d6be2eac0cf89d9a\""
   },
+  "https://datatracker.ietf.org/doc/draft-ietf-wimse-identifier/history/": {},
   "https://datatracker.ietf.org/doc/draft-ietf-wimse-mutual-tls/doc.json": {
     "etag": "W/\"01cb9d14f1ab83e5966228723aa4cb47\""
   },
