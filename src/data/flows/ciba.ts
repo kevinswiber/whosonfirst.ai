@@ -200,5 +200,9 @@ grant_type=urn:openid:params:grant-type:ciba
       title: "Approval is not the same as an agent pausing to ask",
       body: `Many agent frameworks have a “human in the loop” feature where the agent stops and asks the user to confirm in the chat window. That is a useful control, but the agent enforces it, so a compromised or confused agent can skip it. CIBA moves enforcement to the authorization server and the API: without the user’s approval there is no token, and without the token the call fails.`,
     },
+    {
+      title: "An approval inside the agent may not come from a person",
+      body: `Some coding agents can have a model review an action instead of asking the user. [Claude Code’s auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode) and [Codex’s Auto-review](https://openai.com/safety-alignment/auto-review/) both work this way. Such a review can stop a mistake. It is not the user’s approval, and an API that receives only the agent’s usual token cannot tell that it happened.`,
+    },
   ],
 };

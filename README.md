@@ -25,7 +25,7 @@ It is an independent reference, not a specification. Every page says which month
 
 | If you…                                         | Go to                                                                                                                                                                                                                |
 | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| are new to this                                 | **[The lessons](https://whosonfirst.ai/learn/)**: 6 short lessons, about 40 minutes, starting from an API key. No OAuth knowledge needed.                                                                            |
+| are new to this                                 | **[The lessons](https://whosonfirst.ai/learn/)**: 7 short lessons, about 45 minutes, starting from an API key. No OAuth knowledge needed.                                                                            |
 | can describe the problem in your own words      | **[Search the guide](https://whosonfirst.ai/search/)** to find passages about your situation. You can also look up a term or RFC number.                                                                             |
 | are designing an agent                          | **[The decision guide](https://whosonfirst.ai/guide/)**: six questions that turn your agent’s situation into a short list of flows, with reasons. The first two put it in one of four named cases, each with a page. |
 | know which flow you need                        | **[The flows](https://whosonfirst.ai/flows/)**: 26 flows, each a sequence diagram you can step through, with the messages on the wire and what each party has to do.                                                 |
@@ -46,6 +46,7 @@ Each answers one question and builds on the one before, with one example through
 4. [What if nobody is there to sign in?](https://whosonfirst.ai/learn/whose-authority/)
 5. [What happens when the agent calls a tool that calls an API?](https://whosonfirst.ai/learn/chains/)
 6. [What limits the damage when something goes wrong?](https://whosonfirst.ai/learn/limits/)
+7. [Who said yes?](https://whosonfirst.ai/learn/who-said-yes/)
 
 ### Flows
 
