@@ -194,20 +194,20 @@ const review: ReviewQuestion[] = [
     id: "accept-our-aud",
     from: ["tokens", "chains"],
     question:
-      "A booking tool calls an airline’s API with the token it was handed, and gets `401`. The token’s `aud` names the tool. The tool’s team asks the airline to accept that audience too. What should the airline say?",
+      "An airline’s booking tool calls the airline’s own seat API with the token it was handed, and gets `401`. The token’s `aud` names the tool. The tool’s team asks the seat API to accept that audience too. What should the seat API’s team say?",
     options: [
       {
-        text: "No. The tool should exchange it for a token addressed to the airline.",
+        text: "No. The tool should exchange it for a token addressed to the seat API.",
         correct: true,
         why: "The refusal was the check working. An API that accepts tokens addressed elsewhere can be used by any service that was ever handed one.",
       },
       {
-        text: "Yes, if the airline still checks the signature and the expiry.",
-        why: "Those show that the token is genuine and in date. Neither says that it was meant for the airline.",
+        text: "Yes, if the seat API still checks the signature and the expiry.",
+        why: "Those show that the token is genuine and in date. Neither says that it was meant for the seat API.",
       },
       {
-        text: "Yes, but only for requests that look up flights and change nothing.",
-        why: "Looking up a passenger’s flights is already access the token was never issued for. The address matters for every request.",
+        text: "Yes, but only for requests that look up seats and change nothing.",
+        why: "Looking up a passenger’s seat is already access the token was never issued for. The address matters for every request.",
       },
     ],
   },
@@ -303,7 +303,7 @@ const review: ReviewQuestion[] = [
     options: [
       {
         text: "A second key from her settings, used by nothing but the agent.",
-        why: "It would still be a key to her account. Nothing in a key she made tells the tracker that software is holding it.",
+        why: "It would still be a key to her account. A log may show which key was used, but not who, or what, was holding it.",
       },
       {
         text: "A token that names Priya and the app it was issued to.",
