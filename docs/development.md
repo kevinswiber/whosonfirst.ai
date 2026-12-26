@@ -100,6 +100,7 @@ The workflow names each action by commit, not by tag. `.github/dependabot.yml` o
 | -------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | `src/data/learn/lessons.ts`            | The lessons, in order: the question each answers, the terms it teaches, where to go deeper         |
 | `src/pages/learn/*.astro`              | One file per lesson: its text, its figure and its questions                                        |
+| `src/pages/learn/review.astro`         | Questions from every lesson, out of order, each naming the lessons it draws on once answered       |
 | `src/layouts/Lesson.astro`             | The shape every lesson shares                                                                      |
 | `src/components/Scenario.astro`        | A lesson's figure: a small cast, one thing that varies, the same questions asked of each variation |
 | `src/components/Check.astro`           | Questions with feedback that says why                                                              |
@@ -237,7 +238,8 @@ They restate the flow's own page. Do not put a fact in an overview that the page
 - A lesson simplifies; it must not contradict. Each lesson names, in a comment, the flow or data file that holds the full account.
 - A figure compares approaches, and a reader can take a comparison for a menu. Give an option that must not be built an `avoid` sentence: the figure then puts a warning sign on its button, says "do not build this" with the reason in its panel, and marks its row in the table. Keep it for what is dangerous, not for what is merely weaker: a comparison where every option is something people really build teaches more than one with a hazard sign on it.
 - A lesson's one hard rule, a "never", goes in `keep` as `{ rule: "…" }`. It is shown beneath the ideas under its own label, "One rule", with a red edge. At most one a lesson: the build refuses a second.
-- A question's right answer must not stand out by where it sits or how long it is. Write each wrong answer as a belief a reader could really hold, at about the length of the right one, and vary which comes first. `npm run check:rendered` counts both across all the lessons.
+- A question's right answer must not stand out by where it sits or how long it is. Write each wrong answer as a belief a reader could really hold, at about the length of the right one, and vary which comes first. `npm run check:rendered` counts both across all the lessons and the review.
+- The review, `src/pages/learn/review.astro`, asks about every lesson out of order, and is not a lesson itself: it is not in the list and teaches nothing new. Each question's `from` names the lessons it draws on. A new lesson needs a question there, and the build stops until it has one. When a lesson changes what it says, read the questions that name it.
 
 **A line break before an inline element loses its space.** In an `.astro` template, text that ends a line followed by `<strong>`, `<a>`, `<em>` or `<code>` on the next runs into it on the page. Write `{' '}` at the end of the first line. `npm run check:rendered` finds any that slip through.
 

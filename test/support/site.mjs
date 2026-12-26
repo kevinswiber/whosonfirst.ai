@@ -28,6 +28,7 @@ export const PAGES = [
   { path: "/search/", name: "search" },
   { path: "/learn/", name: "lessons index" },
   { path: LESSON, name: "lesson" },
+  { path: "/learn/review/", name: "review" },
   { path: FLOW, name: "flow" },
   { path: "/compare/dpop-vs-oauth-mtls/", name: "comparison" },
   { path: "/compare/", name: "comparisons index" },
@@ -62,7 +63,9 @@ export const under = (dir) =>
     .sort();
 
 export const FLOWS = under("flows");
-export const LESSONS = under("learn");
+/** The questions from every lesson. It is under the lessons and is not one. */
+export const REVIEW = "/learn/review/";
+export const LESSONS = under("learn").filter((path) => path !== REVIEW);
 
 /** The lessons in reading order, as the lessons index lists them. */
 export const LESSON_ORDER = [

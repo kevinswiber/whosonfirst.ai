@@ -13,6 +13,7 @@ import {
   main,
   pageAt,
   plain,
+  REVIEW,
   some,
 } from "../support/site.mjs";
 
@@ -30,8 +31,9 @@ test("no word runs into the inline element after it", () => {
 
 // A reader who has learned nothing should not be able to pass the lessons'
 // questions by habit: "pick the middle one" or "pick the longest one". Across
-// every question with three or more options, the right answer sits in no one
-// place, and is neither the longest nor the shortest, more than half the time.
+// every question with three or more options, the review's included, the right
+// answer sits in no one place, and is neither the longest nor the shortest,
+// more than half the time.
 const words = (h) =>
   h
     .replace(/<[^>]+>/g, "")
@@ -41,7 +43,7 @@ const place = [];
 let total = 0;
 let longest = 0;
 let shortest = 0;
-for (const p of built.filter((b) => LESSONS.includes(b.path))) {
+for (const p of built.filter((b) => [...LESSONS, REVIEW].includes(b.path))) {
   for (const q of p.html.split(/<fieldset[^>]*class="[^"]*\bck-q\b/).slice(1)) {
     const options = [
       ...q

@@ -112,6 +112,8 @@ const MADE_FROM: [
     ],
   ],
   [/^\/learn\/$/, () => ["src/pages/learn/index.astro", LESSONS]],
+  // The review is under the lessons and is not one: it holds its own questions.
+  [/^\/learn\/review\/$/, () => ["src/pages/learn/review.astro"]],
   // A lesson: its page, its entry in the list of lessons, which holds its
   // title and what it promises, and the glossary's words for what it teaches.
   [
@@ -247,6 +249,10 @@ export const NOT_FOLLOWED: Record<string, Record<string, string>> = {
   },
   "src/pages/learn/index.astro": {
     "src/data/flows/index.ts": "a count of the flows",
+  },
+  "src/pages/learn/review.astro": {
+    "src/data/learn/lessons.ts":
+      "the numbers and names of the lessons it links to",
   },
   "src/pages/standards/index.astro": {
     "src/data/flows/index.ts": "the names of the flows that list a standard",

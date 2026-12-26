@@ -81,15 +81,16 @@ test("README.md lists every lesson, flow and deployment guide, counts them right
   for (const dir of ["learn", "flows", "deployments"])
     for (const p of under(dir))
       if (!given.includes(p.path)) wrong.push(`${p.path} is not listed`);
-  for (const [word, dir] of [
-    ["lessons", "learn"],
-    ["flows", "flows"],
+  // the review is listed with the lessons and is not counted as one
+  for (const [word, count] of [
+    ["lessons", LESSONS.length],
+    ["flows", under("flows").length],
   ])
     for (const m of readme.matchAll(
       new RegExp(`\\b(\\d+) (?:short )?${word}\\b`, "g"),
     ))
-      if (Number(m[1]) !== under(dir).length)
-        wrong.push(`it says “${m[0]}”, and there are ${under(dir).length}`);
+      if (Number(m[1]) !== count)
+        wrong.push(`it says “${m[0]}”, and there are ${count}`);
   assert.deepEqual(some(wrong), []);
 });
 

@@ -71,6 +71,7 @@ const MARK_URI = `data:image/svg+xml;base64,${Buffer.from(MARK).toString("base64
 
 /** What kind of page this is, where its address says: the small label at the top right. */
 const KINDS = [
+  [/^\/learn\/review\/$/, "Review"],
   [/^\/learn\/[^/]+\/$/, "Lesson"],
   [/^\/flows\/[^/]+\/$/, "Flow"],
   [/^\/compare\/[^/]+\/$/, "Comparison"],

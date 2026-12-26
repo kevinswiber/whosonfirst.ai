@@ -1,0 +1,387 @@
+---
+/**
+ * Questions from every lesson, out of order and in situations no lesson uses.
+ *
+ * Each lesson's own questions sit under the text that answers them. Here a
+ * reader has to work out which idea applies before using it, which is what an
+ * agent of their own will ask of them. So a question does not say which lesson
+ * it is from until it is answered, and then every answer does, right or wrong.
+ *
+ * Nothing here is new: every reason restates the lessons named in its `from`,
+ * and must not contradict them. A fact no lesson has goes in a lesson first.
+ */
+import Base from "../../layouts/Base.astro";
+import Check from "../../components/Check.astro";
+import Pager from "../../components/Pager.astro";
+import { lesson, lessons } from "../../data/learn/lessons";
+import type { CheckQuestion } from "../../data/learn/types";
+
+/** A question, and the lessons it draws on, by slug, in reading order. */
+interface ReviewQuestion extends CheckQuestion {
+  from: string[];
+}
+
+const review: ReviewQuestion[] = [
+  {
+    id: "two-senders",
+    from: ["tokens", "limits"],
+    question:
+      "A refund API sees the same token used by your agent and, a minute later, by a server nobody recognizes. All five checks passed both times. What is the likeliest explanation?",
+    options: [
+      {
+        text: "The token was copied, and nothing in it says who may send it.",
+        correct: true,
+        why: "A plain token works for whoever holds it. The checks show that the token is genuine, not that its sender is the app it was given to.",
+      },
+      {
+        text: "Someone read the claims and built a token of their own from them.",
+        why: "Anyone can read the claims, but only the issuer can sign them. A token built from copied claims fails the signature check.",
+      },
+      {
+        text: "The API trusted the second caller because the first had passed.",
+        why: "An API checks the token on every request. The second one passed because the token was still good, whoever sent it.",
+      },
+    ],
+  },
+  {
+    id: "close-ticket",
+    from: ["tokens", "getting-a-token"],
+    question:
+      "An agent reads support tickets without trouble. When it tries to close one, the API answers `403`. What should happen next?",
+    options: [
+      {
+        text: "The agent renews its access token, since the old one has run out.",
+        why: "An expired token gets `401`. This one was accepted, and a renewed token would carry the same limits.",
+      },
+      {
+        text: "The agent waits a moment and sends the same request again.",
+        why: "Nothing about the request will have changed. The token does not cover closing a ticket now, and will not in a minute.",
+      },
+      {
+        text: "The agent asks for wider access from whoever can grant it.",
+        correct: true,
+        why: "`403` means the token is good and does not cover this request. Only a wider grant changes that, and the agent cannot give itself one.",
+      },
+    ],
+  },
+  {
+    id: "payslip",
+    from: ["what-the-api-sees", "whose-authority", "limits"],
+    question:
+      "A benefits assistant uses one service account for every employee. One employee has just been shown another’s payslip. Which change fixes the cause?",
+    options: [
+      {
+        text: "Tell it in the prompt to show only the current employee’s payslips.",
+        why: "A limit in a prompt is a suggestion. The payroll API would still answer whatever the assistant asked for.",
+      },
+      {
+        text: "Have each request carry the employee’s own authority to the payroll API.",
+        correct: true,
+        why: "With one identity for everyone, the payroll API cannot tell employees apart. When each request is made for one employee, the API can refuse the rest.",
+      },
+      {
+        text: "Give the service account a token that lasts minutes instead of days.",
+        why: "A short life limits what a stolen copy is worth. Nothing was stolen here: the assistant used access that it really has.",
+      },
+    ],
+  },
+  {
+    id: "inbox-out",
+    from: ["limits"],
+    question:
+      "An agent can read a shared inbox and post to outside websites. Its token is read-only. An email in the inbox tells it to post the messages elsewhere. What would stop that?",
+    options: [
+      {
+        text: "The read-only scope, because the agent cannot change anything.",
+        why: "Reading is all this takes. The scope lets the agent read the messages, and says nothing about where they go afterward.",
+      },
+      {
+        text: "Binding the token to a key, because the website does not hold it.",
+        why: "That stops the website using the token. The agent is not sending the token. It is sending what the token let it read.",
+      },
+      {
+        text: "A limit on where the agent can send things, set outside the model.",
+        correct: true,
+        why: "No token setting stops an agent passing on what it was allowed to read. The limit has to be on where it can send, in a place it cannot be talked out of.",
+      },
+    ],
+  },
+  {
+    id: "who-signed-in",
+    from: ["tokens", "getting-a-token"],
+    question:
+      "After sign-in, an app opens the access token and uses the name inside to decide who is logged in. What is wrong with that?",
+    options: [
+      {
+        text: "Nothing, as long as the app checks the signature before reading it.",
+        why: "A good signature shows that the token is genuine. It is still a token for the API, and says what may be done there.",
+      },
+      {
+        text: "The access token is for the API. Sign-in has a token of its own.",
+        correct: true,
+        why: "Who signed in is the ID token’s job. An access token’s format is between the authorization server and the API, and they can change it at any time.",
+      },
+      {
+        text: "The app should ask the API to decrypt the token before reading it.",
+        why: "The app has just read it, so it was not encrypted. The trouble is what the token is for, not whether the app can open it.",
+      },
+    ],
+  },
+  {
+    id: "two-names",
+    from: ["chains"],
+    question:
+      "A file API’s log for a deleted report reads `sub=dana act=report-tool`. What does it tell you?",
+    options: [
+      {
+        text: "The report tool deleted it, acting with Dana’s authority.",
+        correct: true,
+        why: "Two names mean delegation: whose authority was used, and which software used it.",
+      },
+      {
+        text: "Dana deleted it in person, from the report tool’s own page.",
+        why: "The `act` line names the software that made the call. It is there because Dana was not the one calling.",
+      },
+      {
+        text: "The report tool had signed in with Dana’s password.",
+        why: "Software signed in as Dana looks like Dana. The log would have one name in it, and no sign of the tool.",
+      },
+    ],
+  },
+  {
+    id: "debug-log",
+    from: ["getting-a-token", "limits"],
+    question:
+      "While debugging a sign-in, a teammate logged two things: the address the browser came back to, with its code, and the reply that carried the tokens. Which is the bigger problem?",
+    options: [
+      {
+        text: "The address, because the code in it can be traded for a token.",
+        why: "Only once, and only with the value the agent kept. The code was built to be worth nothing if it leaks from a browser.",
+      },
+      {
+        text: "The reply, because the refresh token in it goes on working.",
+        correct: true,
+        why: "A refresh token gets new access tokens until it is replaced or revoked, with nobody asked again. Treat it as leaked, and have it revoked.",
+      },
+      {
+        text: "Neither, because codes and tokens all expire within minutes.",
+        why: "Codes and access tokens usually do. A refresh token is kept so that the agent can carry on long after they have.",
+      },
+    ],
+  },
+  {
+    id: "taxi-rule",
+    from: ["who-said-yes"],
+    question:
+      "Lena set a rule: her expense agent may file anything under $50. It files a $30 taxi ride. What should the record say approved it?",
+    options: [
+      {
+        text: "Lena, because she is the person the agent works for.",
+        why: "She approved a kind of expense, and never saw this one. A record that names only her claims more than happened.",
+      },
+      {
+        text: "The agent, because it judged that the ride fit the rule.",
+        why: "The agent did the filing. What allowed it is the rule, and an agent’s own yes to its own request is worth nothing.",
+      },
+      {
+        text: "Lena’s rule for small expenses. She did not see this one.",
+        correct: true,
+        why: "A rule is a real decision, and it can be the right one. The record should say that a rule said yes, and whose rule it was.",
+      },
+    ],
+  },
+  {
+    id: "accept-our-aud",
+    from: ["tokens", "chains"],
+    question:
+      "An airline’s booking tool calls the airline’s own seat API with the token it was handed, and gets `401`. The token’s `aud` names the tool. The tool’s team asks the seat API to accept that audience too. What should the seat API’s team say?",
+    options: [
+      {
+        text: "No. The tool should exchange it for a token addressed to the seat API.",
+        correct: true,
+        why: "The refusal was the check working. An API that accepts tokens addressed elsewhere can be used by any service that was ever handed one.",
+      },
+      {
+        text: "Yes, if the seat API still checks the signature and the expiry.",
+        why: "Those show that the token is genuine and in date. Neither says that it was meant for the seat API.",
+      },
+      {
+        text: "Yes, but only for requests that look up seats and change nothing.",
+        why: "Looking up a passenger’s seat is already access the token was never issued for. The address matters for every request.",
+      },
+    ],
+  },
+  {
+    id: "on-leave",
+    from: ["whose-authority", "limits"],
+    question:
+      "Omar lets an agent tidy his cloud drive while he is on leave for two weeks. What matters most to settle before he goes?",
+    options: [
+      {
+        text: "That its refresh token will last until the day he comes back.",
+        why: "If it stops early, the drive stays untidy. The larger risk is what the agent can do while it keeps working.",
+      },
+      {
+        text: "That its prompt says to be careful while nobody is watching.",
+        why: "Something the agent reads in a file can talk it out of a prompt. Nobody would be there to notice.",
+      },
+      {
+        text: "How it reaches him before deleting, and who can switch it off.",
+        correct: true,
+        why: "The agent has a person’s access and no person watching. What cannot be undone needs a way to reach him, and the access needs a way to end.",
+      },
+    ],
+  },
+  {
+    id: "key-and-trick",
+    from: ["limits"],
+    question:
+      "A team binds its agent’s tokens to a key, hoping to stop the agent being tricked into deleting records. Will that work?",
+    options: [
+      {
+        text: "Yes. A request the agent was tricked into carries no valid proof.",
+        why: "It does carry one. The agent’s code makes the proof for every request it sends, and cannot tell that this one was a trick.",
+      },
+      {
+        text: "No. The agent’s own requests carry proof, tricked or not.",
+        correct: true,
+        why: "Binding stops someone else using a copy. Here the rightful holder was fooled, so what helps is a narrow scope, and an approval the API insists on.",
+      },
+      {
+        text: "Yes, as long as the key is kept where the model cannot read it.",
+        why: "That keeps the key from being leaked, and is worth doing. The model does not need to see the key to ask for a deletion.",
+      },
+    ],
+  },
+  {
+    id: "shipped-secret",
+    from: ["getting-a-token"],
+    question:
+      "A desktop agent ships with a client secret inside it, the same in every copy. What does that secret prove to the authorization server?",
+    options: [
+      {
+        text: "Very little, because anyone who has the app can extract it.",
+        correct: true,
+        why: "An app on the user’s machine cannot keep a secret. It is a public client and relies on PKCE, whose value is made up fresh for each sign-in.",
+      },
+      {
+        text: "That the request comes from the real app and not a copy.",
+        why: "It would, if only the real app had it. Every copy holds the same secret, and so does anyone who has looked inside one.",
+      },
+      {
+        text: "That the person using the app has already signed in.",
+        why: "A client secret is about the app, never the person. The client is always the software.",
+      },
+    ],
+  },
+  {
+    id: "own-button",
+    from: ["limits", "who-said-yes"],
+    question:
+      "A shopping agent shows its own Approve button before it pays. The payment API accepts the agent’s everyday token. If the agent is tricked by a web page, which payments does the button protect?",
+    options: [
+      {
+        text: "All of them, since nothing is paid until the user presses it.",
+        why: "That is how the agent is meant to behave. The API will take a payment without it, and a tricked agent may not ask.",
+      },
+      {
+        text: "All of them, provided that the agent logs each press.",
+        why: "The log is the agent’s word too. A tricked agent can report an approval that was never given.",
+      },
+      {
+        text: "Only the ones that the agent still chooses to ask about.",
+        correct: true,
+        why: "The API never learns whether anyone pressed the button. An approval counts where the API demands it and can check it.",
+      },
+    ],
+  },
+  {
+    id: "forty-tickets",
+    from: ["what-the-api-sees", "tokens"],
+    question:
+      "Priya made an API key in her project tracker’s settings and gave it to an agent. Now the log says that she closed forty tickets overnight. What would let the log show the agent as well?",
+    options: [
+      {
+        text: "A second key from her settings, used by nothing but the agent.",
+        why: "It would still be a key to her account. A log may show which key was used, but not who, or what, was holding it.",
+      },
+      {
+        text: "A token that names Priya and the app it was issued to.",
+        correct: true,
+        why: "The tracker can then record both, and it is relying on the service that signed the token, not on the agent.",
+      },
+      {
+        text: "A line the agent adds to each request, saying that it sent it.",
+        why: "The agent can write anything there, and so can anyone else who has the key. That is a claim, not evidence.",
+      },
+    ],
+  },
+];
+
+/** “From lesson 2 and lesson 6.”, each a link, numbered as the list of lessons has them now. */
+const source = (from: string[]) => {
+  const links = from.map(
+    (slug) => `[lesson ${lessons.indexOf(lesson(slug)) + 1}](/learn/${slug}/)`,
+  );
+  const last = links.pop();
+  return `From ${links.length ? `${links.join(", ")} and ` : ""}${last}.`;
+};
+const questions: CheckQuestion[] = review.map(({ from, ...q }) => ({
+  ...q,
+  options: q.options.map((o) => ({ ...o, why: `${o.why} ${source(from)}` })),
+}));
+
+// a review that skips a lesson is not a review of all of them
+for (const l of lessons)
+  if (!review.some((q) => q.from.includes(l.slug)))
+    throw new Error(`the review asks nothing from lesson "${l.slug}"`);
+
+const last = lessons[lessons.length - 1];
+---
+
+<Base
+  title="Review the lessons on agent access"
+  description={`${review.length} questions from all ${lessons.length} lessons on agent authentication and authorization, out of order and in new situations. Every answer says why, and which lesson it comes from.`}
+>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Review</p>
+      <h1>What do you still remember?</h1>
+      <p class="lede">
+        {review.length} questions from all {lessons.length} lessons, out of order. Alice and her calendar are gone, so
+        you have to work out which idea applies.
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap rv">
+    <p>
+      This works best a few days after the lessons, when you have to remember and not only recognize. If you have not
+      read them yet, <a href={`/learn/${lessons[0].slug}/`}>start with lesson 1</a>.
+    </p>
+
+    <Check
+      id="questions"
+      title="The questions"
+      intro="Choose an answer to see whether it is right, why, and which lesson it comes from. Nothing is recorded."
+      questions={questions}
+    />
+
+    <Pager
+      label="Before and after the review"
+      prev={{ href: `/learn/${last.slug}/`, kicker: 'Last lesson', title: last.title }}
+      next={{ href: '/learn/#next', kicker: 'Finished', title: 'Where to go from here' }}
+    />
+  </div>
+</Base>
+
+<style>
+  .rv {
+    padding-top: clamp(1.6rem, 4vw, 2.6rem);
+  }
+  .rv > p {
+    margin-top: 0;
+    max-width: var(--prose);
+    font-size: 1.04rem;
+  }
+</style>
