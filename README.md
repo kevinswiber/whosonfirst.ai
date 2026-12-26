@@ -48,6 +48,8 @@ Each answers one question and builds on the one before, with one example through
 6. [What limits the damage when something goes wrong?](https://whosonfirst.ai/learn/limits/)
 7. [Who said yes?](https://whosonfirst.ai/learn/who-said-yes/)
 
+[The review](https://whosonfirst.ai/learn/review/) asks questions from all of them, out of order and in new situations, for a few days later.
+
 ### Flows
 
 Grouped by what the flows help you do. Each flow is rated by how settled the standards it requires are.

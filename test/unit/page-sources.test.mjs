@@ -50,6 +50,12 @@ test("a lesson is made from its page, its entry in the list of lessons and the t
   ]);
 });
 
+test("the review of the lessons is made from its own page, not from a lesson's entry", () => {
+  assert.deepEqual(madeFrom("/learn/review/", site), [
+    "src/pages/learn/review.astro",
+  ]);
+});
+
 test("a flow is made from its data, the standards it lists and its implementation record, where it has one", () => {
   assert.deepEqual(madeFrom("/flows/dpop/", site), [
     "src/data/flows/dpop.ts",
