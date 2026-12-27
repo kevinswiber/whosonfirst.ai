@@ -193,6 +193,16 @@ const MADE_FROM: [
       ...site.records.map((slug) => `src/data/flows/${slug}.ts`),
     ],
   ],
+  // The record of failures lists every failure and every advisory beside them.
+  [
+    /^\/failures\/$/,
+    () => ["src/pages/failures/index.astro", "src/data/failures/"],
+  ],
+  // A failure's page states its advisories and its rule, from the records.
+  [
+    /^\/failures\/([^/]+)\/$/,
+    () => ["src/pages/failures/[slug].astro", "src/data/failures/"],
+  ],
   // A record's page is its entry in the records, and is as old as that entry,
   // or as the flow's file, which names the parties each product fills.
   [
@@ -246,6 +256,10 @@ export const NOT_FOLLOWED: Record<string, Record<string, string>> = {
   "src/pages/implementations/[slug].astro": {
     "src/data/flows/index.ts":
       "the name of the flow it links to; its parties are followed in the flow's own file",
+  },
+  "src/pages/failures/[slug].astro": {
+    "src/data/flows/index.ts":
+      "the name of the flow it links to, and how many steps that flow has",
   },
   "src/pages/learn/index.astro": {
     "src/data/flows/index.ts": "a count of the flows",

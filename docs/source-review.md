@@ -63,6 +63,16 @@ npm run implementations:check
 
 Implementation evidence sources are included in `scripts/sources.mjs`. `--add` requests only previously unrecorded sources, preserves existing validators and drops unused addresses. It does not perform or mark a whole-site source review.
 
+### The record of failures
+
+Ask each advisory under `/failures/` whether it still says what the record quotes, and whether its packages have a new one:
+
+```bash
+npm run failures:check -- --new
+```
+
+**Found** and **missing** are read as above: an advisory can be edited after it is published, so a missing passage means read it again. An advisory the run lists as new is read in full before it goes anywhere: into `src/data/failures/listed.ts` under its check, or into a page. Then move `READ_ON` in that file to the day of the run. [Development](development.md) says how a failure is added.
+
 ### IETF drafts in the tracker
 
 Every entry in `src/data/standards.ts` with `body: "IETF"` that the tracker shows as a working group draft or an individual draft. An entry’s status, its revision and the sentence on where it stands are in the log in `src/data/history/`, not in the entry: [Applying a report](#applying-a-report) says how they change.
@@ -460,6 +470,7 @@ docs.stoe.no
 www.chainguard.dev
 www.authdog.com
 docs.fly.io
+api.osv.dev
 ```
 
 Include the destinations of redirects as well as the addresses the site links to. The list includes documentation for the vendor guides and services the checks use to verify releases, source files and draft revisions.

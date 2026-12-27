@@ -1,0 +1,234 @@
+---
+import Base from "../../layouts/Base.astro";
+import {
+  alsoOnRecord,
+  failures,
+  needMoreThanUpgrade,
+  OWNER_WORD,
+  READ_ON,
+  refusals,
+} from "../../data/failures";
+import { inline } from "../../lib/md";
+import { longDate } from "../../lib/page-dates";
+
+const upgrade = needMoreThanUpgrade();
+const listed = alsoOnRecord.flatMap((g) => g.entries).length;
+const written = failures.flatMap((f) => f.advisories).length;
+const NUMBER = [
+  "no",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine",
+  "ten",
+];
+const word = (n: number) => NUMBER[n] ?? String(n);
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+---
+
+<Base
+  title="Agent authorization failures on the record"
+  description="Checks that published agent and MCP code skipped, each with the security advisories that say so: whose check it was, the rule, and what to do after upgrading."
+  here={{ current: 'Failures' }}
+  reviewMetadata={false}
+>
+  <div class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Failures</p>
+      <h1>Checks that published code skipped</h1>
+      <p class="lede">
+        Every flow in this guide shows the checks being made. This is the record of the times they were not:{' '}
+        {written + listed}{' '}
+        published advisories, in the libraries people build agents and MCP servers with. The same few checks were skipped
+        again and again.
+      </p>
+      <p class="rec-read">Every advisory here was read in full on <time datetime={READ_ON}>{longDate(READ_ON)}</time>.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="written-up">Written up</h2>
+        <p>Each opens with what the party had in front of it, and one question.</p>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Failures written up">
+        <table>
+          <thead>
+            <tr>
+              <th>What went wrong</th>
+              <th>Whose check</th>
+              <th>The check</th>
+              <th>A rule since</th>
+              <th>On the record</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              failures.map((f) => (
+                <tr>
+                  <td>
+                    <a href={`/failures/${f.slug}/`}>
+                      <strong>{f.title}</strong>
+                    </a>
+                  </td>
+                  <td>{OWNER_WORD[f.owner]}</td>
+                  <td set:html={inline(f.check)} />
+                  <td>{f.rules[0].since}</td>
+                  <td>
+                    {f.advisories.map((a) => a.project).join(', ')}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <div class="callout" data-tone="red">
+        <p class="callout-title">Upgrading is often not enough</p>
+        <p>
+          {cap(word(upgrade.needs))} of these {word(upgrade.of)} advisories say in their own words that the fixed version
+          changes nothing until a setting is turned on or a stored record is cleared. Each page lists what its advisories
+          ask for.
+        </p>
+      </div>
+      <div class="callout">
+        <p class="callout-title">Nothing breaks</p>
+        <p>
+          In all {word(failures.length)}, every message is well formed and every party gets an answer. A skipped check does
+          not fail. That is why each one opens with what was in front of the party that should have refused.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="also-on-the-record">Also on the record</h2>
+        <p>Read in full and not yet written up. Each title is the advisory’s own.</p>
+      </div>
+      {
+        alsoOnRecord.map((g) => (
+          <div class="rec-group">
+            <h3>{g.check}</h3>
+            <p class="rec-owner">{OWNER_WORD[g.owner]}’s check</p>
+            <ul>
+              {g.entries.map((e) => (
+                <li>
+                  <a href={e.url}>{e.title}</a>
+                  <span class="rec-when">
+                    {e.project}, <time datetime={e.publishedOn}>{longDate(e.publishedOn)}</time>. {e.id}
+                    {e.cve && <>, {e.cve}</>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="refused">When the check works and you are the one refused</h2>
+        <p>The same checks, met from the other side. Here something does break, and the message rarely says which check did it.</p>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Refusals, and the check behind each">
+        <table>
+          <thead>
+            <tr>
+              <th>What you see</th>
+              <th>The check behind it</th>
+              <th>What it usually means</th>
+              <th>From</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              refusals.map((r) => (
+                <tr>
+                  <td>
+                    <strong>{r.see}</strong>
+                  </td>
+                  <td set:html={inline(r.check)} />
+                  <td set:html={inline(r.means)} />
+                  <td>
+                    <a href={r.source.url}>{r.source.label}</a>: “<Fragment set:html={inline(r.source.quote)} />”
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap rec-kept">
+      <h2 id="how-it-is-kept">How this record is kept</h2>
+      <p>
+        An entry is a published advisory about authentication or authorization, in a library or server that agents and
+        MCP servers are built with. A news report is not an entry, and neither is an attack nobody has published a fix
+        for.
+      </p>
+      <p>
+        A failure is named for the check that was skipped, not for one advisory, because the same check has been skipped
+        in more than one codebase. Each quotes its advisories and the rule, and says when the rule became one.
+      </p>
+      <p>
+        What is left out: advisories about denial of service, command injection and local servers reached from a web
+        page. They are real, and they are not about who may do what.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rec-read {
+    margin: 1.1rem 0 0;
+    color: var(--fg-muted);
+    font-size: 0.95rem;
+  }
+  td {
+    min-width: 10rem;
+  }
+  td:first-child {
+    min-width: 14rem;
+  }
+  .rec-group {
+    max-width: 50rem;
+    margin-top: 1.6rem;
+  }
+  .rec-group h3 {
+    margin: 0 0 0.1rem;
+  }
+  .rec-owner {
+    margin: 0 0 0.5rem;
+    color: var(--fg-muted);
+    font-size: 0.9rem;
+  }
+  .rec-group ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+  .rec-group li {
+    margin-bottom: 0.55rem;
+  }
+  .rec-when {
+    display: block;
+    color: var(--fg-muted);
+    font-size: 0.9rem;
+  }
+  .rec-kept {
+    max-width: 46rem;
+  }
+</style>
