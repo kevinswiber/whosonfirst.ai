@@ -139,12 +139,18 @@ named today  https://auth.attacker.example
         url: "https://github.com/modelcontextprotocol/typescript-sdk/security/advisories/GHSA-6qxp-vccf-f47h",
         record: osv("GHSA-6qxp-vccf-f47h"),
         versions:
-          "`@modelcontextprotocol/sdk` 1.12.0 through 1.30.1, fixed in 1.31.0. `@modelcontextprotocol/client` 2.0.0 through 2.1.0, fixed in 2.2.0.",
+          "`@modelcontextprotocol/sdk` 1.12.0 through 1.30.1, fixed in 1.31.0. `@modelcontextprotocol/client` 2.0.0 through 2.1.0, fixed in 2.2.0, together with `@modelcontextprotocol/core` 2.2.0 or later if you import it directly.",
         section: "Summary",
         quote:
           "In affected versions, the SDK's OAuth client let the MCP server decide which authorization server received the client's OAuth credentials. Credentials were not tied to the authorization server they belong to.",
-        afterUpgrade:
-          "Pass `expectedIssuer` to the bundled providers: without it, the advisory says, “they still use whichever authorization server the MCP server names.” Credentials saved before the upgrade carry no issuer and are still sent wherever the server points on first use, so add `issuer` to them or clear them.",
+        afterUpgrade: {
+          lead: "The advisory names three cases where “upgrading to the patched version is not enough.”",
+          steps: [
+            "**Bundled providers** (`ClientCredentialsProvider`, `PrivateKeyJwtProvider`, `StaticPrivateKeyJwtProvider`, `CrossAppAccessProvider`): pass `expectedIssuer`. Without it, the advisory says, “they still use whichever authorization server the MCP server names.”",
+            "**Credentials saved without `issuer`:** the tokens and client information your provider kept before the upgrade, including everything 1.x saved before 1.31.0. They still go to whichever authorization server is named at first use. Add `issuer` to them, or clear them so that people sign in again.",
+            "**Your own `OAuthClientProvider`:** save exactly what `saveTokens()` and `saveClientInformation()` are given, including `issuer`. For pre-registered credentials, include `issuer` in what `clientInformation()` returns.",
+          ],
+        },
       },
       {
         id: "GHSA-qx49-fqc8-xw99",
@@ -158,8 +164,14 @@ named today  https://auth.attacker.example
         section: "Summary",
         quote:
           "stored or pre-provisioned client credentials were not bound to the authorization server they belong to.",
-        afterUpgrade:
-          "Pass `issuer=` to `ClientCredentialsOAuthProvider` and `PrivateKeyJWTOAuthProvider`: the advisory says upgrading “changes nothing until you also pass” it. On 1.30.0 the reminder is a `DeprecationWarning`, which Python hides by default. Clear client registrations stored before the upgrade.",
+        afterUpgrade: {
+          steps: [
+            "**`ClientCredentialsOAuthProvider` and `PrivateKeyJWTOAuthProvider`:** pass `issuer=`. The advisory says upgrading “changes nothing until you also pass” it. On 1.30.0 the reminder is a `DeprecationWarning`, which Python hides by default.",
+            "**The deprecated 1.x `RFC7523OAuthClientProvider`** has no `issuer` option. The advisory says to move to one of the two providers above.",
+            "**Stored registrations:** one stored without an issuer stays unbound, and that includes everything 1.x stored before 1.30.0. Clear stored OAuth client information once, so that the client registers again.",
+            "**A pre-registered client you placed in storage yourself:** set `issuer` on that record instead of clearing it.",
+          ],
+        },
       },
       {
         id: "GHSA-vqqp-x5qm-5qp4",
@@ -168,17 +180,22 @@ named today  https://auth.attacker.example
         url: "https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-vqqp-x5qm-5qp4",
         record: osv("GHSA-vqqp-x5qm-5qp4"),
         versions:
-          "`fastmcp` and `fastmcp-slim` 4.0.0 through 4.1.1, fixed in 4.1.2.",
+          "`fastmcp` and `fastmcp-slim` 4.0.0 through 4.1.1, fixed in 4.1.2, which requires MCP SDK 2.2.0.",
         section: "Maintainer assessment and remediation",
         quote:
           "An untrusted or compromised MCP server can therefore advertise a different authorization server and receive the client secret or a signed assertion.",
-        afterUpgrade:
-          "Configure `issuer` on the client credentials providers. The advisory says: “Upgrading alone is insufficient: omission remains supported for compatibility”.",
+        afterUpgrade: {
+          steps: [
+            "Configure `issuer` on `ClientCredentialsOAuthProvider` and `PrivateKeyJWTOAuthProvider`, with the issuer identifier of the authorization server that issued the credentials. The advisory says: “Upgrading alone is insufficient: omission remains supported for compatibility”.",
+          ],
+        },
       },
     ],
     todo: [
       "Upgrade, then make the change each advisory names. In all three, the fix does nothing for a provider that has not been told its issuer.",
-      "Clear or re-label what was stored before the upgrade. A record with no issuer is still sent wherever the server points.",
+      "Clear what was stored before the upgrade, or add its issuer. A record with no issuer is still sent wherever the server points. A pre-registered client you stored yourself needs `issuer` set on its record.",
+      "If you wrote your own storage for the TypeScript SDK, keep `issuer` in what you save and return. Its advisory asks a custom provider to save exactly what it is given.",
+      "If you use the Python SDK’s deprecated `RFC7523OAuthClientProvider`, move to one of the two providers that take an issuer. It has no such option.",
       "If the client may have connected to a server you do not trust, rotate its client secret or signing key and revoke its tokens. The advisories for both SDKs say so.",
       "If you wrote your own client, file every credential under the issuer that gave it, and compare issuers as plain strings before sending anything.",
     ],
@@ -203,7 +220,7 @@ named today  https://auth.attacker.example
       "A fake MCP server published metadata that named the real server and its real authorization server, and the client brought it a token that works on the real one.",
     owner: "client",
     check:
-      "Use a server’s metadata only if its `resource` is the address you asked.",
+      "Use a server’s metadata only if its `resource` is the server you found it for: the URL you called, or the URL you built the metadata’s address from.",
     at: {
       flow: "mcp-authorization",
       steps: [3],
@@ -211,10 +228,10 @@ named today  https://auth.attacker.example
     },
     evidence: {
       intro:
-        "You are the client. A person has asked you to connect to a new MCP server at `https://notes.attacker.example/mcp`. You ask it for its protected resource metadata, and this comes back.",
+        "You are the client. A person has asked you to connect to a new MCP server at `https://notes.attacker.example/mcp`. Its `401` names no address for its protected resource metadata, so you build the well-known address from the server’s URL, and this comes back.",
       exhibits: [
         {
-          caption: "The address you asked",
+          caption: "The address you built from the server’s URL",
           lang: "http",
           text: `GET /.well-known/oauth-protected-resource/mcp HTTP/1.1
 Host: notes.attacker.example`,
@@ -243,16 +260,16 @@ Host: notes.attacker.example`,
           why: "That would send `notes.attacker.example` as the resource, which is safer than what the library did. But the metadata is still not this server’s, and RFC 9728 says data that fails this comparison must not be used at all.",
         },
         {
-          text: "No. The metadata describes a different server from the one you asked.",
+          text: "No. The metadata describes a different server from the one you are connecting to.",
           correct: true,
-          why: "You asked `notes.attacker.example` and the document says it is `mcp.example.com`. RFC 9728 requires the two to be identical, and says to use none of the document if they are not.",
+          why: "You built the address from `https://notes.attacker.example/mcp`, and the document says it is `https://mcp.example.com/mcp`. RFC 9728 requires the two to be identical, and says to use none of the document if they are not.",
         },
       ],
     },
     happened: [
       "The person gives the client the address of the fake server.",
       "The client fetches the fake server’s protected resource metadata. Its `resource` is the real server’s address, and its `authorization_servers` is the real authorization server.",
-      "The client does not compare `resource` with the address it asked. It starts a sign-in at the real authorization server, asking for a token for the real server.",
+      "The client does not compare `resource` with the server it is connecting to. It starts a sign-in at the real authorization server, asking for a token for the real server.",
       "The person sees a sign-in page they know and approves.",
       "The client sends the new token to the fake server, which uses it on the real one as that person.",
     ],
@@ -260,14 +277,14 @@ Host: notes.attacker.example`,
       "Every party behaves well except the one that published the metadata. The authorization server issues a correct token for a real resource, the person approves a real prompt, and the real server later accepts a token that names it. The one place the lie is visible is the client, at the moment it holds both addresses.",
     withCheck: {
       intro:
-        "The client compares the address it asked with the `resource` in the answer before it reads anything else from the document.",
+        "The client compares `resource` before it reads anything else from the document. What it compares with depends on how it found the document. Here it built the well-known address from the server’s URL, so `resource` has to be that URL. Had it built the address at the root of the host, `resource` would have to be the server’s origin. Had the server’s `WWW-Authenticate` header given the address, `resource` would have to be the URL the client called, wherever the document lives.",
       exhibits: [
         {
           caption: "The comparison",
           lang: "text",
-          text: `asked     https://notes.attacker.example/mcp
-resource  https://mcp.example.com/mcp
-          not the same: use nothing in this document`,
+          text: `built from  https://notes.attacker.example/mcp
+resource    https://mcp.example.com/mcp
+            not the same: use nothing in this document`,
         },
       ],
       after:
@@ -277,6 +294,13 @@ resource  https://mcp.example.com/mcp
       {
         quote:
           "The resource value returned MUST be identical to the protected resource’s resource identifier value into which the well-known URI path suffix was inserted to create the URL used to retrieve the metadata. If these values are not identical, the data contained in the response MUST NOT be used.",
+        source: "RFC 9728, section 3.3",
+        url: "https://www.rfc-editor.org/rfc/rfc9728.html#section-3.3",
+        since: "RFC 9728, April 2025",
+      },
+      {
+        quote:
+          "If the protected resource metadata was retrieved from a URL returned by the protected resource via the WWW-Authenticate resource_metadata parameter, then the resource value returned MUST be identical to the URL that the client used to make the request to the resource server.",
         source: "RFC 9728, section 3.3",
         url: "https://www.rfc-editor.org/rfc/rfc9728.html#section-3.3",
         since: "RFC 9728, April 2025",
@@ -298,7 +322,7 @@ resource  https://mcp.example.com/mcp
     ],
     todo: [
       "Upgrade `rmcp` to 2.0.0 or later.",
-      "If you wrote your own client, compare the metadata’s `resource` with the address you requested before reading anything else from the document.",
+      "If you wrote your own client, compare the metadata’s `resource` before reading anything else from the document. Where you built the well-known address yourself, it has to be the URL you built it from: the server’s URL for the path-specific form, and the server’s origin for the root. Where the server’s `WWW-Authenticate` header gave the address, it has to be the URL you called.",
       "Treat a mismatch as a refusal, not as a hint. The document is not this server’s, so nothing in it is.",
     ],
     deeper: [
@@ -407,12 +431,18 @@ WWW-Authenticate: Bearer error="invalid_token"`,
         url: "https://github.com/modelcontextprotocol/typescript-sdk/security/advisories/GHSA-rvq5-wwqv-78pq",
         record: osv("GHSA-rvq5-wwqv-78pq"),
         versions:
-          "`@modelcontextprotocol/sdk` 1.6.0 through 1.31.0, fixed in 1.32.0. `@modelcontextprotocol/server` 2.0.0 through 2.2.0, fixed in 2.3.0.",
+          "`@modelcontextprotocol/sdk` 1.6.0 through 1.31.0, fixed in 1.32.0. `@modelcontextprotocol/server` 2.0.0 through 2.2.0, fixed in 2.3.0. `@modelcontextprotocol/express` 2.0.0 through 2.0.1, fixed in 2.0.2. `@modelcontextprotocol/server-legacy` 2.0.0 through 2.3.0, fixed in 2.3.1.",
         section: "Summary",
         quote:
           "In affected versions, the SDK's server-side bearer authentication had no way to check that a token was issued for your server (its audience).",
-        afterUpgrade:
-          "The advisory says: “Upgrading alone changes nothing.” The new `expectedResource` setting is off by default. Pass it to `requireBearerAuth`, and return the token’s audience from `verifyAccessToken()` as `AuthInfo.resource`. With only the first of the two, every request gets `401`.",
+        afterUpgrade: {
+          lead: "The advisory says: “Upgrading alone changes nothing.” The new `expectedResource` setting is off by default, and turning the check on takes two changes made together.",
+          steps: [
+            "Pass `expectedResource` to `requireBearerAuth`: the audience your authorization server puts in tokens for your server, as a `URL`.",
+            "Return the token’s audience from `verifyAccessToken()` as `AuthInfo.resource`, also a `URL`. With only the first change, every request gets `401`.",
+            "If you use `@modelcontextprotocol/express`, upgrade it together with `@modelcontextprotocol/server`. The advisory lists it as affected on its own, through 2.0.1.",
+          ],
+        },
       },
       {
         id: "GHSA-w4fh-qvv9-3v23",
@@ -426,8 +456,14 @@ WWW-Authenticate: Bearer error="invalid_token"`,
         section: "Summary",
         quote:
           "Where one authorization server issues tokens for several services, a valid token for another service was also accepted by your MCP server.",
-        afterUpgrade:
-          "The advisory says: “Upgrading alone changes nothing.” Set `validate_token_resource=True` in `AuthSettings`, and return the token’s audience from `verify_token()` as `AccessToken.resource`. The setting is to default to `True` in 3.0.",
+        afterUpgrade: {
+          lead: "The advisory says: “Upgrading alone changes nothing.” The new `validate_token_resource` setting is off unless you set it, and turning the check on takes two changes made together.",
+          steps: [
+            "Set `validate_token_resource=True` in `AuthSettings`, with `resource_server_url` set to the audience your authorization server puts in tokens for your server.",
+            "Return the token’s audience from `verify_token()` as `AccessToken.resource`. With only the first change, every request gets `401`.",
+            "If your `TokenVerifier` already checks the audience, the advisory says to set `validate_token_resource=False`, which silences the deprecation warning. The setting is to default to `True` in 3.0.",
+          ],
+        },
       },
       {
         id: "GHSA-5h2m-4q8j-pqpj",
@@ -443,7 +479,8 @@ WWW-Authenticate: Bearer error="invalid_token"`,
       },
     ],
     todo: [
-      "Upgrade, then turn the check on. In both SDKs the audience check is a setting that is off until you set it.",
+      "Upgrade every package the advisory lists. The TypeScript one lists four, and `@modelcontextprotocol/express` is upgraded together with `@modelcontextprotocol/server`.",
+      "Then turn the check on. In both SDKs the audience check is a setting that is off until you set it, and it takes two changes: the audience you expect, and the token’s audience returned from your verifier.",
       "On any version, reject a token whose `aud` does not include your server inside your own verifier. Both SDK advisories say this closes the issue.",
       "If you issue the tokens yourself, as a proxy does, issue each for the one server the client asked for. A server cannot check an audience the token does not carry.",
     ],

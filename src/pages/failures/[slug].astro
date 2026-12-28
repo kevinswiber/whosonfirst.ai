@@ -144,7 +144,12 @@ const projects = [...new Set(f.advisories.map((a) => a.project))];
                 {a.afterUpgrade && (
                   <div class="callout" data-tone="red">
                     <p class="callout-title">Upgrading is not enough</p>
-                    <p set:html={inline(a.afterUpgrade)} />
+                    {a.afterUpgrade.lead && <p set:html={inline(a.afterUpgrade.lead)} />}
+                    <ul>
+                      {a.afterUpgrade.steps.map((step) => (
+                        <li set:html={inline(step)} />
+                      ))}
+                    </ul>
                   </div>
                 )}
               </div>

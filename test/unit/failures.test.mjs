@@ -99,6 +99,12 @@ test("an advisory that is written up is told in its own words", () => {
     const at = `${a.where}: ${a.id}`;
     assert.ok(a.quote.trim() && a.section.trim() && a.versions.trim(), at);
     assert.ok(a.quote.length <= QUOTE_LIMIT, `${at}: the passage is too long`);
+    if (a.afterUpgrade !== undefined) {
+      const { lead, steps } = a.afterUpgrade;
+      assert.ok(Array.isArray(steps) && steps.length > 0, `${at}: no step`);
+      for (const step of steps) assert.ok(step.trim(), at);
+      if (lead !== undefined) assert.ok(lead.trim(), at);
+    }
   }
 });
 

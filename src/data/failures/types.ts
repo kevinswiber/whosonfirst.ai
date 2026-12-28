@@ -43,9 +43,11 @@ export interface Advisory {
   quote: string;
   /**
    * What a reader still has to do after upgrading, where the advisory says
-   * upgrading is not enough. md-lite.
+   * upgrading is not enough. `steps` has every case and setting the advisory
+   * names, one entry each, since a reader acts on this list and on nothing
+   * else. `lead` is a sentence before them. md-lite.
    */
-  afterUpgrade?: string;
+  afterUpgrade?: { lead?: string; steps: string[] };
 }
 
 /** The rule the check comes from, and the day it became one. */
