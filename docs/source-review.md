@@ -65,7 +65,7 @@ Implementation evidence sources are included in `scripts/sources.mjs`. `--add` r
 
 ### The record of failures
 
-Ask each advisory under `/failures/` whether it still says what the record quotes, and whether its packages have a new one:
+Ask each advisory under `/failures/` whether it still says what the record quotes, and whether its packages have a new one. The one command does both:
 
 ```bash
 npm run failures:check -- --new
