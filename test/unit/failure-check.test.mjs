@@ -77,10 +77,10 @@ function osvWith({ advisories = asServed(), pages = () => ({}) } = {}) {
   return { asked, get };
 }
 
-async function check(args, osvAnswers) {
+async function check(args, osvAnswers, of = record) {
   const lines = [];
   const code = await run(args, {
-    record,
+    record: of,
     get: osvAnswers.get,
     log: (line) => lines.push(line),
     error: (line) => lines.push(line),
@@ -147,11 +147,44 @@ test("what the record has is not listed as new, under any of its identifiers", a
           aliases: [written.id],
           published: "2026-12-28T08:00:00Z",
         },
+        // Another database's copy that names the CVE and not the GHSA id.
+        {
+          id: "PYSEC-2026-2",
+          aliases: [written.cve],
+          published: "2026-12-28T08:00:00Z",
+        },
+        // The CVE's own record.
+        { id: written.cve, published: "2026-12-28T08:00:00Z" },
       ],
     }),
   });
   const { said } = await check(["--new"], there);
   assert.match(said, /Nothing published on or after/);
+});
+
+test("a new advisory that two databases have is listed once", async () => {
+  const there = osvWith({
+    pages: (name) =>
+      name === "sdk"
+        ? {
+            vulns: [
+              {
+                id: "GHSA-ffff-ffff-ffff",
+                aliases: ["CVE-2026-0009"],
+                published: "2026-12-28T08:00:00Z",
+              },
+              {
+                id: "PYSEC-2026-9",
+                aliases: ["CVE-2026-0009"],
+                published: "2026-12-28T09:00:00Z",
+              },
+            ],
+          }
+        : {},
+  });
+  const { said } = await check(["--new"], there);
+  assert.match(said, /GHSA-ffff-ffff-ffff sdk/);
+  assert.doesNotMatch(said, /PYSEC-2026-9/);
 });
 
 test("a search follows every page OSV names, an empty first page included", async () => {
@@ -202,6 +235,84 @@ test("a package or a fixed version the advisory lists and the record does not na
     said,
     /MISSING GHSA-aaaa-aaaa-aaaa versions name the fix 2\.0\.2/,
   );
+});
+
+test("a package is not named by a longer name that contains it, nor fixed by another's version", async () => {
+  // `server` is affected and fixed in 2.3.0. The record names `server-legacy`
+  // alone, whose range ends at 2.3.0: neither is `server` or its fix.
+  const advisories = asServed();
+  advisories[written.record].affected = [
+    {
+      package: { name: "server" },
+      ranges: [{ events: [{ introduced: "2.0.0" }, { fixed: "2.3.0" }] }],
+    },
+    {
+      package: { name: "server-legacy" },
+      ranges: [{ events: [{ introduced: "2.0.0" }, { fixed: "2.3.1" }] }],
+    },
+  ];
+  const versions = (text) => ({
+    ...record,
+    failures: [{ advisories: [{ ...written, versions: text }] }],
+  });
+  const legacy = "`server-legacy` 2.0.0 through 2.3.0, fixed in 2.3.1.";
+  const server = "`server` 2.0.0 through 2.2.0, fixed in 2.3.0.";
+
+  const without = await check([], osvWith({ advisories }), versions(legacy));
+  assert.equal(without.code, 1, without.said);
+  assert.match(
+    without.said,
+    /MISSING GHSA-aaaa-aaaa-aaaa versions name server\n/,
+  );
+  assert.match(
+    without.said,
+    /MISSING GHSA-aaaa-aaaa-aaaa versions name the fix 2\.3\.0 for server\n/,
+  );
+  assert.match(
+    without.said,
+    /found {3}GHSA-aaaa-aaaa-aaaa versions name server-legacy/,
+  );
+
+  const both = await check(
+    [],
+    osvWith({ advisories }),
+    versions(`${server} ${legacy}`),
+  );
+  assert.equal(both.code, 0, both.said);
+
+  // Named, with its range, and the fix left out: the range's end is not a fix.
+  const noFix = await check(
+    [],
+    osvWith({ advisories }),
+    versions(`\`server\` 2.0.0 through 2.3.0. ${legacy}`),
+  );
+  assert.match(
+    noFix.said,
+    /MISSING GHSA-aaaa-aaaa-aaaa versions name the fix 2\.3\.0 for server\n/,
+  );
+});
+
+test("packages named together share the range and the fix that follow them", async () => {
+  const advisories = asServed();
+  advisories[written.record].affected.push({
+    package: { name: "sdk-slim" },
+    ranges: [{ events: [{ introduced: "1.0.0" }, { fixed: "1.3.0" }] }],
+  });
+  const { code, said } = await check([], osvWith({ advisories }), {
+    ...record,
+    failures: [
+      {
+        advisories: [
+          {
+            ...written,
+            versions:
+              "`sdk` and `sdk-slim` 1.0.0 through 1.2.0, fixed in 1.3.0.",
+          },
+        ],
+      },
+    ],
+  });
+  assert.equal(code, 0, said);
 });
 
 test("an option the script does not have is refused, and nothing is asked", async () => {

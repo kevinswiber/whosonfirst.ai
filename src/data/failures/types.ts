@@ -35,7 +35,11 @@ export interface Advisory {
    * the project's page refuses a request that is not a browser's.
    */
   record: string;
-  /** Affected and fixed versions, in the advisory's own terms. */
+  /**
+   * Affected and fixed versions, in the advisory's own terms. Each package's
+   * name is in code marks, followed by its range and "fixed in" its fix:
+   * `npm run failures:check` reads it that way.
+   */
   versions: string;
   /** The heading the passage is under. */
   section: string;

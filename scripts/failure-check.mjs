@@ -66,6 +66,35 @@ function facts(entry, v, say) {
 }
 
 /**
+ * What `versions` says of each package it names. A name is in code marks, and
+ * what is said of it runs to the next name. Names with no version between them,
+ * as in "`a` and `b` 1.0.0 through 1.2.0", share what follows the last of them.
+ * A package named twice, once for each line of releases, has both.
+ */
+function statements(versions) {
+  const said = new Map();
+  let naming = [];
+  for (const [, name, after] of versions.matchAll(/`([^`]+)`([^`]*)/g)) {
+    naming.push(name);
+    if (!/\d\.\d/.test(after)) continue;
+    for (const n of naming) said.set(n, `${said.get(n) ?? ""} ${after}`);
+    naming = [];
+  }
+  for (const n of naming) if (!said.has(n)) said.set(n, "");
+  return said;
+}
+
+const literal = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * Whether what is said of a package gives this version as its fix, in the
+ * words the record uses, "fixed in 2.3.0". The version is matched whole: 2.3.0
+ * is not in 12.3.0 or 2.3.0.1, and the end of a range is not a fix.
+ */
+const namesFix = (said, version) =>
+  new RegExp(`fixed in ${literal(version)}(?![\\w-]|\\.\\d)`).test(said);
+
+/**
  * Every advisory in the record, asked again. Returns how many answers were not
  * as the record says.
  */
@@ -82,17 +111,21 @@ export async function verify({ record, get, log }) {
       say(text.includes(plain(a.quote)), `${a.id} quote, under “${a.section}”`);
       facts(a, v, say);
       // A reader upgrades what `versions` names, so it names every package the
-      // advisory lists as affected, and each version that fixes one.
+      // advisory lists as affected, and beside each one the version that fixes
+      // it. The name is matched whole and the fix is looked for in what is said
+      // of that package: `server-legacy` does not stand in for `server`, nor
+      // the end of one package's range for another's fix.
+      const said = statements(a.versions);
       for (const affected of v.affected ?? []) {
         const name = affected.package?.name;
-        if (name)
-          say(a.versions.includes(name), `${a.id} versions name ${name}`);
+        if (!name) continue;
+        say(said.has(name), `${a.id} versions name ${name}`);
         for (const range of affected.ranges ?? [])
           for (const event of range.events ?? [])
             if (event.fixed)
               say(
-                a.versions.includes(event.fixed),
-                `${a.id} versions name the fix ${event.fixed}`,
+                namesFix(said.get(name) ?? "", event.fixed),
+                `${a.id} versions name the fix ${event.fixed} for ${name}`,
               );
       }
     }
@@ -134,23 +167,32 @@ async function advisoriesFor(name, ecosystem, get) {
  * identifier, as everything in the record is.
  */
 export async function findNew({ record, get }) {
-  const known = new Set([
-    ...record.failures.flatMap((f) => f.advisories.map((a) => a.id)),
-    ...record.alsoOnRecord.flatMap((g) => g.entries.map((e) => e.id)),
-  ]);
+  // Every identifier the record has for an advisory: its own and its CVE.
+  // Another database's copy may name only the CVE.
+  const known = new Set(
+    [
+      ...record.failures.flatMap((f) => f.advisories),
+      ...record.alsoOnRecord.flatMap((g) => g.entries),
+    ].flatMap((entry) => (entry.cve ? [entry.id, entry.cve] : [entry.id])),
+  );
   const seen = new Set();
+  // The identifiers of what has been listed, so that a second database's copy
+  // of a new advisory is not listed beside the first.
+  const listed = new Set();
   const fresh = [];
   for (const [name, ecosystem] of record.watched)
     for (const v of await advisoriesFor(name, ecosystem, get)) {
-      if (seen.has(v.id) || known.has(v.id)) continue;
-      // The same advisory under another database's identifier.
-      if ((v.aliases ?? []).some((a) => known.has(a) || seen.has(a))) continue;
+      if (seen.has(v.id)) continue;
       seen.add(v.id);
+      const names = [v.id, ...(v.aliases ?? [])];
+      if (names.some((n) => known.has(n) || listed.has(n))) continue;
       // One with no date is listed too: it cannot be shown to be old.
-      if (!v.published || day(v.published) >= record.readOn)
+      if (!v.published || day(v.published) >= record.readOn) {
+        for (const n of names) listed.add(n);
         fresh.push(
           `${day(v.published) || "undated   "} ${v.id} ${name}: ${v.summary ?? ""}`,
         );
+      }
     }
   return fresh.sort();
 }
