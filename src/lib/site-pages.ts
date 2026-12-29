@@ -5,6 +5,7 @@
  * made from, so the two cannot list different pages.
  */
 import { comparisonSlug, comparisons } from "../data/comparisons";
+import { failures } from "../data/failures";
 import { flows } from "../data/flows";
 import { cases } from "../data/guide";
 import { implementationProfiles } from "../data/implementations";
@@ -25,6 +26,7 @@ export const sitePages: string[] = [
   ...files,
   ...flows.map((f) => `/flows/${f.slug}/`),
   ...comparisons.map((c) => `/compare/${comparisonSlug(c)}/`),
+  ...failures.map((f) => `/failures/${f.slug}/`),
   ...cases.map((s) => `/guide/${s.slug}/`),
   ...implementationProfiles.map((p) => `/implementations/${p.slug}/`),
   ...standards.map((s) => `/standards/${s.id}/`),

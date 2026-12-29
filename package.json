@@ -25,6 +25,7 @@
     "standards:citations": "node scripts/citations.mjs",
     "implementations:coverage": "node scripts/implementation-coverage.mjs",
     "implementations:check": "node scripts/implementation-check.mjs",
+    "failures:check": "node scripts/failure-check.mjs",
     "generate-types": "cf workers types",
     "deploy": "cf deploy",
     "search:sync": "node scripts/sync-search.mjs"

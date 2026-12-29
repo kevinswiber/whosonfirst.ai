@@ -31,6 +31,7 @@ It is an independent reference, not a specification. Every page says which month
 | know which flow you need                        | **[The flows](https://whosonfirst.ai/flows/)**: 26 flows, each a sequence diagram you can step through, with the messages on the wire and what each party has to do.                                                 |
 | are looking for an implementation               | **[Implementations](https://whosonfirst.ai/implementations/)**: documented product roles, named production reports, sources and dates. Browse the overview, then open a flow’s full evidence record.                 |
 | need to know what changes where your agent runs | **[The deployment guides](https://whosonfirst.ai/deployments/)**: hosted apps, Kubernetes, managed agent platforms, local machines and CI, sandboxes, and gateways.                                                  |
+| upgraded an MCP library after an advisory       | **[Failures on the record](https://whosonfirst.ai/failures/)**: checks that published code skipped, each with the advisories that say so, the rule, and what is still to do after the upgrade.                       |
 | need to know how settled a specification is     | **[The standards tracker](https://whosonfirst.ai/standards/)**: more than 90 RFCs, drafts, specifications and projects, each with its status and why it matters for agents.                                          |
 | met a word you do not know                      | **[The glossary](https://whosonfirst.ai/glossary/)**, or the whole model on one page in **[Concepts](https://whosonfirst.ai/concepts/)**.                                                                            |
 
@@ -118,6 +119,14 @@ The flows are the same everywhere. What changes with the runtime is the starting
 - [Desktop, IDE, CLI and CI](https://whosonfirst.ai/deployments/local/)
 - [Sandboxed agents](https://whosonfirst.ai/deployments/sandboxes/)
 - [MCP and LLM gateways](https://whosonfirst.ai/deployments/gateways/)
+
+### Failures on the record
+
+Each page is one check that published code skipped. It opens with what the party had in front of it and one question, then gives the working exchange beside the broken one, the rule, and the advisories in their own words.
+
+- [The client sent its credentials to an authorization server the MCP server chose](https://whosonfirst.ai/failures/credentials-sent-to-a-server-chosen-authorization-server/)
+- [The client got a token for the real server and handed it to a fake one](https://whosonfirst.ai/failures/token-for-one-server-handed-to-another/)
+- [The MCP server accepted a token issued for another service](https://whosonfirst.ai/failures/token-for-another-service-accepted/)
 
 ## Read it with an agent
 

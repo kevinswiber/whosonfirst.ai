@@ -1,0 +1,240 @@
+---
+import { Code } from "astro:components";
+import Base from "../../layouts/Base.astro";
+import Check from "../../components/Check.astro";
+import { failures, OWNER_WORD, READ_ON } from "../../data/failures";
+import type { Failure } from "../../data/failures";
+import { flow } from "../../data/flows";
+import { codeThemes } from "../../lib/code-themes.mjs";
+import { block, inline } from "../../lib/md";
+import { longDate } from "../../lib/page-dates";
+
+export function getStaticPaths() {
+  return failures.map((f) => ({ params: { slug: f.slug }, props: { f } }));
+}
+
+interface Props {
+  f: Failure;
+}
+
+const { f } = Astro.props;
+const at = flow(f.at.flow);
+for (const n of f.at.steps)
+  if (n < 1 || n > at.steps.length)
+    throw new Error(
+      `failure "${f.slug}" names step ${n} of ${at.slug}, which has ${at.steps.length}`,
+    );
+const steps =
+  f.at.steps.length > 1
+    ? `steps ${f.at.steps[0]} to ${f.at.steps[f.at.steps.length - 1]}`
+    : `step ${f.at.steps[0]}`;
+const projects = [...new Set(f.advisories.map((a) => a.project))];
+---
+
+<Base
+  title={f.title}
+  description={`${f.summary} What happened, whose check it was, the rule, and the published advisories.`}
+  article
+  reviewMetadata={false}
+  here={{ trail: [{ label: 'Failures', href: '/failures/' }], current: f.short }}
+>
+  <article class="failure">
+    <div class="page-head">
+      <div class="wrap">
+        <p class="eyebrow">On the record · {OWNER_WORD[f.owner]}’s check</p>
+        <h1>{f.title}</h1>
+        <p class="lede">{f.summary}</p>
+        <p class="fl-facts">
+          {f.advisories.length === 1 ? 'One published advisory' : `${f.advisories.length} published advisories`}, in {projects.join(', ')}.
+          Read <time datetime={READ_ON}>{longDate(READ_ON)}</time>.
+        </p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="fl-body">
+        <section aria-labelledby="in-front-of-you">
+          <h2 id="in-front-of-you">What you have in front of you</h2>
+          <Fragment set:html={block(f.evidence.intro)} />
+          <div class="fl-exhibits">
+            {
+              f.evidence.exhibits.map((x) => (
+                <figure class="fl-exhibit">
+                  <figcaption>{x.caption}</figcaption>
+                  <Code code={x.text.trim()} lang={x.lang as any} themes={codeThemes as any} defaultColor={false} />
+                </figure>
+              ))
+            }
+          </div>
+        </section>
+
+        <Check
+          questions={[f.question]}
+          title="One question first"
+          intro="Answer from what is above. The account follows either way, and nothing is recorded."
+          id="one-question"
+        />
+
+        <section aria-labelledby="what-happened">
+          <h2 id="what-happened">What happened</h2>
+          <ol>
+            {f.happened.map((step) => <li set:html={inline(step)} />)}
+          </ol>
+        </section>
+
+        <section aria-labelledby="nothing-looked-wrong">
+          <h2 id="nothing-looked-wrong">Why nothing looked wrong</h2>
+          <Fragment set:html={block(f.silent)} />
+        </section>
+
+        <section aria-labelledby="with-the-check">
+          <h2 id="with-the-check">The same moment, with the check</h2>
+          <p class="fl-check" set:html={inline(`**The check:** ${f.check}`)} />
+          <Fragment set:html={block(f.withCheck.intro)} />
+          <div class="fl-exhibits">
+            {
+              f.withCheck.exhibits.map((x) => (
+                <figure class="fl-exhibit">
+                  <figcaption>{x.caption}</figcaption>
+                  <Code code={x.text.trim()} lang={x.lang as any} themes={codeThemes as any} defaultColor={false} />
+                </figure>
+              ))
+            }
+          </div>
+          <Fragment set:html={block(f.withCheck.after)} />
+          <p>
+            On the working exchange this is <a href={`/flows/${at.slug}/`}>{at.short}</a>, {steps}: {f.at.note.charAt(0).toLowerCase() + f.at.note.slice(1)}
+          </p>
+        </section>
+
+        <section aria-labelledby="the-rule">
+          <h2 id="the-rule">The rule</h2>
+          {
+            f.rules.map((r) => (
+              <figure class="fl-rule">
+                <blockquote>
+                  <p set:html={inline(r.quote)} />
+                </blockquote>
+                <figcaption>
+                  <a href={r.url}>{r.source}</a>. A rule since {r.since}.
+                </figcaption>
+              </figure>
+            ))
+          }
+        </section>
+
+        <section aria-labelledby="on-the-record">
+          <h2 id="on-the-record">On the record</h2>
+          <p>
+            Each entry is a published advisory, in its own words. The versions are the advisory’s, as read on{' '}
+            <time datetime={READ_ON}>{longDate(READ_ON)}</time>.
+          </p>
+          {
+            f.advisories.map((a) => (
+              <div class="fl-advisory" id={a.id.toLowerCase()}>
+                <h3>{a.project}</h3>
+                <p class="fl-meta">
+                  <a href={a.url}>{a.id}</a>
+                  {a.cve && <>, {a.cve}</>}. Published <time datetime={a.publishedOn}>{longDate(a.publishedOn)}</time>.
+                </p>
+                <blockquote>
+                  <p>{a.quote}</p>
+                </blockquote>
+                <p set:html={inline(`**Versions.** ${a.versions}`)} />
+                {a.afterUpgrade && (
+                  <div class="callout" data-tone="red">
+                    <p class="callout-title">Upgrading is not enough</p>
+                    {a.afterUpgrade.lead && <p set:html={inline(a.afterUpgrade.lead)} />}
+                    <ul>
+                      {a.afterUpgrade.steps.map((step) => (
+                        <li set:html={inline(step)} />
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            ))
+          }
+        </section>
+
+        <section aria-labelledby="what-to-do">
+          <h2 id="what-to-do">What to do</h2>
+          <ul>
+            {f.todo.map((t) => <li set:html={inline(t)} />)}
+          </ul>
+        </section>
+
+        <section aria-labelledby="go-deeper" class="fl-deeper">
+          <h2 id="go-deeper">Where this is explained</h2>
+          <ul>
+            {
+              f.deeper.map((d) => (
+                <li>
+                  <a href={d.href}>{d.label}</a>
+                </li>
+              ))
+            }
+            <li>
+              <a href="/failures/">The record: every failure written up, and what else is on it</a>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .fl-body {
+    max-width: 46rem;
+    padding-block: clamp(1.6rem, 4vw, 2.6rem) clamp(2.5rem, 6vw, 4rem);
+  }
+  .fl-facts {
+    margin: 1.1rem 0 0;
+    color: var(--fg-muted);
+    font-size: 0.95rem;
+  }
+  .fl-exhibits {
+    display: grid;
+    gap: 1rem;
+    margin: 1.2rem 0 1.4rem;
+  }
+  .fl-exhibit {
+    margin: 0;
+    min-width: 0;
+  }
+  .fl-exhibit figcaption,
+  .fl-rule figcaption,
+  .fl-meta {
+    font-size: 0.9rem;
+    color: var(--fg-muted);
+  }
+  .fl-exhibit figcaption {
+    font-family: var(--font-label);
+    margin-bottom: 0.35rem;
+  }
+  .fl-exhibit :global(pre) {
+    margin: 0;
+  }
+  .fl-rule {
+    margin: 1.2rem 0;
+  }
+  .fl-rule blockquote,
+  .fl-advisory blockquote {
+    margin: 0 0 0.5rem;
+  }
+  .fl-advisory {
+    border-top: 1px dashed var(--border);
+    padding-top: 1.1rem;
+    margin-top: 1.4rem;
+  }
+  .fl-advisory h3 {
+    margin: 0 0 0.2rem;
+  }
+  .fl-meta {
+    margin: 0 0 0.8rem;
+  }
+  .fl-check {
+    font-size: 1.05rem;
+  }
+</style>

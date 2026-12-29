@@ -701,6 +701,7 @@ const SECTIONS = [
     match: /^\/implementations\//,
     order: "/implementations/",
   },
+  { title: "Failures", match: /^\/failures\//, order: "/failures/" },
   {
     title: "Where agents run",
     match: /^\/deployments\//,
