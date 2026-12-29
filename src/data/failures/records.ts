@@ -465,24 +465,11 @@ WWW-Authenticate: Bearer error="invalid_token"`,
           ],
         },
       },
-      {
-        id: "GHSA-5h2m-4q8j-pqpj",
-        cve: "CVE-2025-69196",
-        project: "FastMCP OAuth Proxy",
-        publishedOn: "2026-03-16",
-        url: "https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-5h2m-4q8j-pqpj",
-        record: osv("GHSA-5h2m-4q8j-pqpj"),
-        versions: "`fastmcp` before 2.14.2, fixed in 2.14.2.",
-        section: "Opening paragraph",
-        quote:
-          "Instead of issuing the token explicitly for this MCP server, the token is issued for the `base_url` passed to the `OAuthProxy` during initialization.",
-      },
     ],
     todo: [
       "Upgrade every package the advisory lists. The TypeScript one lists four, and `@modelcontextprotocol/express` is upgraded together with `@modelcontextprotocol/server`.",
       "Then turn the check on. In both SDKs the audience check is a setting that is off until you set it, and it takes two changes: the audience you expect, and the token’s audience returned from your verifier.",
       "On any version, reject a token whose `aud` does not include your server inside your own verifier. Both SDK advisories say this closes the issue.",
-      "If you issue the tokens yourself, as a proxy does, issue each for the one server the client asked for. A server cannot check an audience the token does not carry.",
     ],
     deeper: [
       {

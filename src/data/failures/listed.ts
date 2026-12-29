@@ -62,6 +62,21 @@ export const alsoOnRecord: ListedGroup[] = [
     ],
   },
   {
+    check: "Issue each token for the server the client asked for",
+    owner: "proxy",
+    entries: [
+      {
+        id: "GHSA-5h2m-4q8j-pqpj",
+        cve: "CVE-2025-69196",
+        project: "FastMCP",
+        publishedOn: "2026-03-16",
+        title: "FastMCP OAuth Proxy token reuse across MCP servers",
+        url: "https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-5h2m-4q8j-pqpj",
+        record: osv("GHSA-5h2m-4q8j-pqpj"),
+      },
+    ],
+  },
+  {
     check: "Tie a session, and what was started in it, to whoever signed in",
     owner: "server",
     entries: [
