@@ -780,6 +780,35 @@ const entries: StandardEntry[] = [
     url: rfc(9449),
   },
   {
+    id: "as-dpop-required",
+    name: "Authorization Server Metadata for Requiring DPoP",
+    ref: "draft-ietf-oauth-as-metadata-dpop-required",
+    body: "IETF",
+    related: [
+      {
+        entry: "rfc9449",
+        kind: "builds-on",
+        note: "Its metadata says that a server supports DPoP, not that it requires it.",
+      },
+      {
+        entry: "rfc8414",
+        kind: "builds-on",
+        note: "The document the new field goes in.",
+      },
+      {
+        entry: "rfc9728",
+        kind: "companion",
+        note: "Defines the field of the same name that an API publishes.",
+      },
+    ],
+    topics: ["proof-of-possession", "discovery"],
+    summary:
+      "A metadata field, `dpop_bound_access_tokens_required`, with which an authorization server says that it issues only DPoP-bound tokens and refuses a token request without a proof.",
+    agents:
+      "An agent can learn before it starts that a server requires DPoP. One that does not support DPoP can stop before it asks a user to approve anything.",
+    url: draft("draft-ietf-oauth-as-metadata-dpop-required"),
+  },
+  {
     id: "rfc8705",
     name: "Mutual TLS and Certificate-Bound Tokens",
     ref: "RFC 8705",

@@ -122,6 +122,9 @@
   "https://datatracker.ietf.org/doc/draft-ietf-oauth-actor-profile/doc.json": {
     "etag": "W/\"f2ada60798d02c841bebb3f2f94f0843\""
   },
+  "https://datatracker.ietf.org/doc/draft-ietf-oauth-as-metadata-dpop-required/doc.json": {
+    "etag": "W/\"991b8bbb2351f5d25fa7ed1738980b54\""
+  },
   "https://datatracker.ietf.org/doc/draft-ietf-oauth-attestation-based-client-auth/doc.json": {
     "etag": "W/\"58410017ef0967e515f7184c1a8ad741\""
   },

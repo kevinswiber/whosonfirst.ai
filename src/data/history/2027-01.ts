@@ -115,4 +115,20 @@ export const events: HistoryEvent[] = [
     source:
       "https://kubernetes.io/docs/reference/access-authn-authz/certificate-signing-requests/",
   },
+  /* ───────────── Added to the tracker on 2 January 2027 ───────────── */
+  {
+    entry: "as-dpop-required",
+    kind: "baseline",
+    date: "2027-01-02",
+    recorded: "2027-01-02",
+    status: "wg-draft",
+    standing:
+      "OAuth working group document since December 2026. It replaced an individual draft of November 2026.",
+    version: {
+      label: "-00",
+      name: "draft-ietf-oauth-as-metadata-dpop-required-00",
+      url: archive("draft-ietf-oauth-as-metadata-dpop-required-00"),
+      date: "2026-12-18",
+    },
+  },
 ];
