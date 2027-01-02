@@ -266,7 +266,7 @@ const layers: Layer[] = [
     goodFor:
       "Mutual TLS between agents, tools and gateways inside your infrastructure, across clusters and clouds.",
     limit:
-      "Kubernetes ships the Pod Certificates API but no signer. And a certificate identifies the workload, never the user it is acting for.",
+      "Kubernetes ships the Pod Certificates API, but its one built-in signer is alpha, off by default and only for server certificates. For anything else you install a signer. And a certificate identifies the workload, never the user it is acting for.",
     nodes: ["kubelet", "signer", "vol", "spire", "agent", "gw"],
     edges: [
       {
