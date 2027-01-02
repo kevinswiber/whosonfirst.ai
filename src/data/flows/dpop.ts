@@ -154,6 +154,8 @@ DPoP: eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7…`,
     "rfc7638",
     "mcp-dpop",
     "attestation-client-auth",
+    "as-dpop-required",
+    "rfc9728",
   ],
   roles: {
     rfc9449: "required", // the mechanism: every step
@@ -162,6 +164,8 @@ DPoP: eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7…`,
     rfc9700: "background", // recommends sender-constrained tokens, by this or by mutual TLS; not named on this page
     "mcp-dpop": "background", // a draft profile of this flow for MCP, in the note; no step depends on it
     "attestation-client-auth": "optional", // an addition: the publisher’s backend vouches for the DPoP key, in the note; no step uses it
+    "as-dpop-required": "optional", // an addition: the server says in its metadata that it requires DPoP, in the note; no step uses it
+    rfc9728: "background", // where an API says it requires DPoP-bound tokens, in the same note; no step reads it
   },
   related: [
     "authorization-code-pkce",
@@ -183,6 +187,14 @@ DPoP: eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7…`,
 A DPoP proof can be that proof. One key then does both jobs, and the token is bound to a key the publisher’s backend vouched for. An authorization server advertises support in its metadata, as the client authentication method \`attest_jwt_client_auth_dpop\`. The draft names the cost: client authentication and token binding share a key, which may not suit every deployment.
 
 The draft does not say how the backend checks an instance before it vouches for it, or how an authorization server comes to trust the backend. [Client attestation](/flows/client-attestation/) draws this arrangement step by step. This note follows ${current("attestation-client-auth")}. No step on this page depends on the draft.`,
+    },
+    {
+      title: "How a client learns that DPoP is required",
+      body: `An authorization server can list the algorithms it accepts for proofs in its metadata, as \`dpop_signing_alg_values_supported\`. That says it supports DPoP. It does not say it requires it. An API can say so for itself: \`dpop_bound_access_tokens_required\` in its [protected resource metadata](/standards/#rfc9728) means that it accepts only DPoP-bound tokens.
+
+[Authorization Server Metadata for Requiring DPoP](/standards/#as-dpop-required), a draft of the OAuth working group, gives the authorization server a field of the same name. A server that sets it to \`true\` issues only DPoP-bound tokens and rejects a token request that has no proof. It rejects a pushed authorization request that is not bound to a DPoP key too. Without the field, a client finds out by being refused, and RFC 9449 defines no specific error for a proof that is missing. The draft says a client that does not support DPoP should not start with such a server, so the user is not asked to approve something that cannot finish.
+
+The field informs the client and protects nothing by itself. The server still has to refuse, and the API still has to check the binding, as step 6 does. This note follows ${current("as-dpop-required")}. No step on this page depends on the draft.`,
     },
     {
       title: "DPoP in MCP",
