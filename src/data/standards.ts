@@ -508,7 +508,7 @@ const entries: StandardEntry[] = [
     ref: "RFC 8693",
     body: "IETF",
     detail:
-      "No revision is in progress; all work on richer actor chains is in individual drafts.",
+      "No revision is in progress. Work on richer actor chains is in drafts: Actor Profile, which the OAuth working group has adopted, and Actor Chain, which is an individual draft.",
     topics: ["delegation"],
     summary:
       "A token endpoint grant that trades one token for another, and the `act` and `may_act` claims for expressing delegation.",
@@ -933,7 +933,7 @@ const entries: StandardEntry[] = [
   {
     id: "spire",
     name: "SPIRE",
-    ref: "SPIRE 1.16",
+    ref: "SPIRE 1.17",
     body: "CNCF",
     // Evidence for the level: the project's README says "SPIRE is a graduated project of the Cloud
     // Native Computing Foundation". This is the project as a whole, not each plugin or flagged feature.
@@ -947,13 +947,13 @@ const entries: StandardEntry[] = [
       {
         name: "SPIRE agent configuration",
         kind: "source",
-        url: "https://github.com/spiffe/spire/blob/v1.16.1/doc/spire_agent.md",
+        url: "https://github.com/spiffe/spire/blob/v1.17.0/doc/spire_agent.md",
         note: "The experimental enable_wit_svids option defaults to false.",
       },
       {
         name: "SPIRE server configuration",
         kind: "source",
-        url: "https://github.com/spiffe/spire/blob/v1.16.1/doc/spire_server.md",
+        url: "https://github.com/spiffe/spire/blob/v1.17.0/doc/spire_server.md",
         note: "The server also has to enable WIT-SVIDs.",
       },
     ],
@@ -1793,14 +1793,14 @@ const entries: StandardEntry[] = [
   {
     id: "status-list",
     name: "Token Status List",
-    ref: "draft-ietf-oauth-status-list",
+    ref: "RFC 10100",
     body: "IETF",
     topics: ["signals", "credentials"],
     summary:
-      "A signed, compressed list of statuses, one for each token, published by or for the token’s issuer. A token names its place in a list, and whoever relies on it fetches the list to see whether the token is valid, revoked or suspended. Defined for JWT, SD-JWT, CWT and ISO mdoc, among others; the draft names access tokens and verifiable credentials as uses.",
+      "A signed, compressed list of statuses, one for each token, published by or for the token’s issuer. A token names its place in a list, and whoever relies on it fetches the list to see whether the token is valid, revoked or suspended. Defined for JWT, SD-JWT, CWT and ISO mdoc, among others; the RFC names access tokens and verifiable credentials as uses.",
     agents:
       "Lets an API that checks self-contained tokens on its own learn that one has been revoked, without asking the issuer about each token. It learns only as fast as it fetches the list again, and a token past its expiry stays expired whatever the list says.",
-    url: draft("draft-ietf-oauth-status-list"),
+    url: rfc(10100),
   },
 
   /* ───────────── Verifiable credentials ───────────── */

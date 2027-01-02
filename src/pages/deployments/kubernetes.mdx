@@ -95,7 +95,7 @@ The current stable release is **v1.38**, released on December 16, 2026. Kubernet
 
 </div>
 
-Two things are worth knowing about the newest entries. Kubernetes 1.37 ships the Pod Certificates API **without a signer**: you install one. And there is no built-in SPIFFE identity or token-exchange feature in Kubernetes itself; those come from projects layered on top.
+Two things are worth knowing about the newest entries. Kubernetes 1.37 ships the Pod Certificates API **without a signer**: you install one. Kubernetes 1.38 adds [a built-in signer](https://kubernetes.io/docs/reference/access-authn-authz/certificate-signing-requests/#kubernetes-signers), in alpha and off by default. It issues server certificates for the DNS names of pods and Services, so it does not give an agent an identity to present as a client. And there is no built-in SPIFFE identity or token-exchange feature in Kubernetes itself; those come from projects layered on top.
 
 ## A baseline pod
 
@@ -173,7 +173,7 @@ For calls between an agent and tools you run, the usual answer is mutual TLS wit
 
 - **A service mesh.** Istio and others issue each workload a SPIFFE identity derived from its service account and handle mutual TLS for you. In Istio's ambient mode this happens in a per-node proxy with no sidecar.
 - **SPIRE.** A node agent attests each calling process and issues SPIFFE credentials over the Workload API. More to operate, and more control: identities can span clusters and clouds, and selectors can include the container image.
-- **Pod Certificates.** New and native. The kubelet handles the key and rotation; you supply the signer. The SPIFFE project has published a specification for reading credentials from files that is designed around this.
+- **Pod Certificates.** New and native. The kubelet handles the key and rotation; you supply the signer, unless the alpha one for server certificates is all you need. The SPIFFE project has published a specification for reading credentials from files that is designed around this.
 
 The certificate identifies the workload. Its peer also needs trust anchors to verify it. Since SPIRE 1.16.1, the server’s [ClusterTrustBundle publisher](https://github.com/spiffe/spire/blob/v1.16.1/doc/plugin_server_bundlepublisher_k8s_clustertrustbundle.md) can keep those anchors up to date in Kubernetes. Even a pod that does not use the SPIFFE Workload API can mount them in a projected volume.
 

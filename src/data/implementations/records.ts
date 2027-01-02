@@ -3339,7 +3339,7 @@ export const profiles: ImplementationProfile[] = [
             publisher: "Infisical",
             section: "Exchanging a token",
             quote:
-              "Token exchange follows RFC 8693 on the existing token endpoint, so any RFC 8693-aware client library works.",
+              "on the existing token endpoint, so any RFC 8693-aware client library works.",
           },
         ],
         attribution: "operator-report",
@@ -3400,11 +3400,11 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "ciba",
-    reviewedOn: "2026-12-17",
+    reviewedOn: "2027-01-02",
     scope:
       "OpenID Connect CIBA, including the backchannel request and the token delivery mode the source describes. User notification, Rich Authorization Requests and API enforcement each need their own evidence.",
     searchNote:
-      "Selected client, authorization-server and hosted-provider guides were checked. ICA Banken’s own notices cover its open banking service. Generic push MFA, certification listings and sandbox instructions were excluded as deployment evidence. A further search on 14 November 2026 added two client libraries, Keycloak and a bank identity provider. Nothing found documents an API checking the authorization details of a CIBA token.",
+      "Selected client, authorization-server and hosted-provider guides were checked. ICA Banken’s own notices cover its open banking service. Generic push MFA, certification listings and sandbox instructions were excluded as deployment evidence. A further search on 14 November 2026 added two client libraries, Keycloak and a bank identity provider. Nothing found documents an API checking the authorization details of a CIBA token. On 2 January 2027 only BankID with biometrics was read again.",
     implementations: [
       {
         kind: "implementation",
@@ -3686,7 +3686,7 @@ export const profiles: ImplementationProfile[] = [
           {
             title:
               "OpenID Connect Client-Initiated Backchannel Authentication (CIBA)",
-            url: "https://developer.bankid.no/bankid-with-biometrics/flows/ciba",
+            url: "https://docs.stoe.no/bankid-with-biometrics/flows/ciba",
             publisher: "Stø",
             section: "5. Check if user is able to authenticate with CIBA",
             quote:
@@ -3695,7 +3695,7 @@ export const profiles: ImplementationProfile[] = [
           {
             title:
               "OpenID Connect Client-Initiated Backchannel Authentication (CIBA)",
-            url: "https://developer.bankid.no/bankid-with-biometrics/flows/ciba",
+            url: "https://docs.stoe.no/bankid-with-biometrics/flows/ciba",
             publisher: "Stø",
             section: "6. Register the permission upfront",
             quote:
@@ -3704,7 +3704,7 @@ export const profiles: ImplementationProfile[] = [
           {
             title:
               "OpenID Connect Client-Initiated Backchannel Authentication (CIBA)",
-            url: "https://developer.bankid.no/bankid-with-biometrics/flows/ciba",
+            url: "https://docs.stoe.no/bankid-with-biometrics/flows/ciba",
             publisher: "Stø",
             section:
               "OpenID Connect Client-Initiated Backchannel Authentication (CIBA)",
@@ -3714,7 +3714,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-12-17",
+          checkedOn: "2027-01-02",
           rationale:
             "The operator’s own integration guide read for the issuer role, recorded as a hosted implementation as Vipps MobilePay is. It shows a transaction registered before approval, which the other issuers recorded do not.",
         },
@@ -6492,11 +6492,11 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "web-bot-auth",
-    reviewedOn: "2026-12-17",
+    reviewedOn: "2027-01-02",
     scope:
       "Web Bot Auth signing, key discovery and verification. The site illustrates IETF working-group draft -01, which uses a labeled Signature-Agent member with a direct key-set URL. Older profiles are identified by their documented wire form.",
     searchNote:
-      "Reviewed primary signer and verifier documentation. The selected products document earlier or differing wire forms. No selected source established full support for the illustrated -01 profile. A further search on 14 November 2026 added two signers, a gateway policy and a demonstration module for a website. No site operator’s own account was found.",
+      "Reviewed primary signer and verifier documentation. The selected products document earlier or differing wire forms. No selected source established full support for the illustrated -01 profile. A further search on 14 November 2026 added two signers, a gateway policy and a demonstration module for a website. No site operator’s own account was found. On 2 January 2027 only OpenAI’s account was read again.",
     implementations: [
       {
         id: "web-bot-auth-cloudflare",
@@ -6815,7 +6815,7 @@ export const profiles: ImplementationProfile[] = [
         sources: [
           {
             title: "Help ensure cloud browser access to your site",
-            url: "https://help.openai.com/en/articles/11845367-chatgpt-works-cloud-browser-allowlisting",
+            url: "https://developers.openai.com/commerce/agent-access",
             publisher: "OpenAI",
             section: "How message signatures work",
             quote:
@@ -6825,7 +6825,7 @@ export const profiles: ImplementationProfile[] = [
         attribution: "operator-report",
         review: {
           state: "accepted",
-          checkedOn: "2026-12-17",
+          checkedOn: "2027-01-02",
           rationale:
             "The named operator describes how its own service signs requests.",
         },
@@ -7008,12 +7008,12 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "tool-call-authorization",
-    reviewedOn: "2026-12-17",
+    reviewedOn: "2027-01-02",
     scope:
       "AuthZEN evaluations for individual requests. A policy enforcement point maps the request and enforces the response. A policy decision point evaluates it. The draft COAZ mapping for MCP is a separate part of the flow.",
     genericParties: ["agent"],
     searchNote:
-      "Gateway and policy engine references, release notes and the working group’s interoperability results were reviewed. The searches found implementations and demonstrations. No named AuthZEN tool-call deployment was established in the sources reviewed. A further search on 14 November 2026 added three decision points and two enforcement points. No operator account of an AuthZEN deployment was found. The agent needs nothing particular to AuthZEN.",
+      "Gateway and policy engine references, release notes and the working group’s interoperability results were reviewed. The searches found implementations and demonstrations. No named AuthZEN tool-call deployment was established in the sources reviewed. A further search on 14 November 2026 added three decision points and two enforcement points. No operator account of an AuthZEN deployment was found. The agent needs nothing particular to AuthZEN. On 2 January 2027 only Authdog was read again.",
     implementations: [
       {
         kind: "implementation",
@@ -7289,20 +7289,20 @@ export const profiles: ImplementationProfile[] = [
         summary:
           "A hosted service answers AuthZEN 1.0 evaluation, batch and search requests at fixed paths. A server-side environment secret identifies whose policies decide.",
         limits:
-          "Action names are normalized to create, read, update or delete, and an unknown name falls back to read. A tool-specific action such as adding a focus block would have to be mapped onto one of those verbs.",
+          "Action names are normalized to create, read, update, delete or execute, and an MCP tools/call counts as execute. A role cannot grant execute, so under role-based access a user is always denied it. An unknown name is denied under the role and relationship models; under the attribute model your own policies receive it and decide. A tool-specific action such as adding a focus block needs a relation or a policy of its own, or has to be mapped onto one of those verbs.",
         sources: [
           {
             title: "AuthZEN API",
-            url: "https://authdog.com/docs/authzen",
+            url: "https://www.authdog.com/docs/authzen",
             publisher: "Authdog",
             section: "AuthZEN API",
             quote:
-              "Your application acts as the Policy Enforcement Point (PEP) and calls Authdog as the Policy Decision Point (PDP): send a subject, an action, and a resource; get back permit or deny.",
+              "Your application is the Policy Enforcement Point (PEP). Authdog is the Policy Decision Point (PDP). Send a subject, an action, and a resource.",
           },
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-12-17",
+          checkedOn: "2027-01-02",
           rationale:
             "The maker’s product documentation, read for the hosted decision-point role. It is the first hosted PDP in this record. No endpoint was called.",
         },
@@ -7434,12 +7434,12 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "access-revocation",
-    reviewedOn: "2026-12-17",
+    reviewedOn: "2027-01-02",
     scope:
       "Session Revoked events sent over Shared Signals Framework (SSF) using the Continuous Access Evaluation Profile (CAEP). Signal transmission, reception and enforcement are separate roles. OAuth token revocation at the issuer is covered separately in the guide.",
     genericParties: ["agent"],
     searchNote:
-      "The review read transmitter and receiver documentation and the OpenID Foundation’s final-spec report on one interoperability exercise at the Authenticate 2025 conference. The sources reviewed did not establish a named live deployment of the Session Revoked flow. A further search on 14 November 2026 added an experimental Keycloak transmitter and a receiver library. No deployment report was found. The agent needs nothing particular to Shared Signals.",
+      "The review read transmitter and receiver documentation and the OpenID Foundation’s final-spec report on one interoperability exercise at the Authenticate 2025 conference. The sources reviewed did not establish a named live deployment of the Session Revoked flow. A further search on 14 November 2026 added an experimental Keycloak transmitter and a receiver library. No deployment report was found. The agent needs nothing particular to Shared Signals. On 2 January 2027 only easyssf was read again.",
     implementations: [
       {
         kind: "implementation",
@@ -7643,9 +7643,9 @@ export const profiles: ImplementationProfile[] = [
         parties: ["calendar"],
         release: {
           stage: "unspecified",
-          label: "0.8, pre-1.0",
+          label: "0.9, pre-1.0",
           detail:
-            "The site lists version 0.8 on every platform and says the API may still change. It names no support stage.",
+            "The site lists version 0.9 on every platform. Its About page says version 1.0 is still to come and that few API changes are expected before it. It names no support stage.",
         },
         summary:
           "A receiver library for Java, .NET, Go, Rust and Python. It verifies incoming events, rejects the access tokens of a revoked session at the resource server and ends the matching local sessions.",
@@ -7655,7 +7655,7 @@ export const profiles: ImplementationProfile[] = [
           {
             title:
               "easyssf: Shared Signals Framework support for Java, .NET, Go, Rust and Python",
-            url: "https://easyssf.org/",
+            url: "https://easyssf.org/receiver.html",
             publisher: "easyssf project",
             section: "Use cases: Reject revoked access tokens",
             quote:
@@ -7664,10 +7664,11 @@ export const profiles: ImplementationProfile[] = [
           {
             title:
               "easyssf: Shared Signals Framework support for Java, .NET, Go, Rust and Python",
-            url: "https://easyssf.org/",
+            url: "https://easyssf.org/about.html",
             publisher: "easyssf project",
-            section: "Test your receiver",
-            quote: "easyssf is pre-1.0 and its API may still change.",
+            section: "What you can expect",
+            quote:
+              "Until then the API is already quite stable, and I expect few changes apart from more configuration options.",
           },
           {
             title:
@@ -7675,12 +7676,12 @@ export const profiles: ImplementationProfile[] = [
             url: "https://easyssf.org/",
             publisher: "easyssf project",
             section: "Shared Signals Framework",
-            quote: "0.8 on every platform",
+            quote: "0.9 on every platform",
           },
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-12-17",
+          checkedOn: "2027-01-02",
           rationale:
             "The project’s own site, read for the receiving API role. It is the first library in this record for the calendar party, and the passage matches the diagram’s rejection of the old token.",
         },
@@ -7746,11 +7747,11 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "biscuit-delegation",
-    reviewedOn: "2026-12-17",
+    reviewedOn: "2027-01-02",
     scope:
       "Biscuit authorization tokens that holders can narrow offline by appending checks, with the receiving service verifying the token and applying those checks.",
     searchNote:
-      "The review read the project’s library, an agent mesh implementation and reports from two operators. The reports cover separate uses in messaging and data access. Format versions and deployed policy details are limited to what the operators describe. A further search on 14 November 2026 added three more of the project’s libraries and a gateway that uses one. No new operator account was found.",
+      "The review read the project’s library, an agent mesh implementation and reports from two operators. The reports cover separate uses in messaging and data access. Format versions and deployed policy details are limited to what the operators describe. A further search on 14 November 2026 added three more of the project’s libraries and a gateway that uses one. No new operator account was found. On 2 January 2027 only Agent Mesh and Otoroshi Biscuit Studio were read again.",
     implementations: [
       {
         kind: "implementation",
@@ -7833,12 +7834,12 @@ export const profiles: ImplementationProfile[] = [
             url: "https://raw.githubusercontent.com/google/agentmesh/main/go.mod",
             publisher: "Agent Mesh project",
             section: "require",
-            quote: "github.com/eclipse-biscuit/biscuit-go/v2 v2.2.2",
+            quote: "github.com/eclipse-biscuit/biscuit-go/v2",
           },
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-12-17",
+          checkedOn: "2027-01-02",
           rationale:
             "The project documents offline attenuation for sub-agents, verification at the node and a Biscuit Go dependency.",
         },
@@ -7991,9 +7992,9 @@ export const profiles: ImplementationProfile[] = [
         parties: ["issuer", "api"],
         release: {
           stage: "unspecified",
-          label: "2.2.0 release documented",
+          label: "2.4.0 release documented",
           detail:
-            "The README links the 2.2.0 release of the extension. It names no release stage.",
+            "The README links the 2.4.0 release of the extension. It names no release stage.",
         },
         summary:
           "An extension to the Otoroshi gateway that forges Biscuit tokens, verifies incoming ones on routes against configured rules and policies, and can attenuate tokens at the gateway.",
@@ -8030,12 +8031,12 @@ export const profiles: ImplementationProfile[] = [
             publisher: "Cloud APIM",
             section: "Download the Biscuit Studio extension",
             quote:
-              "https://github.com/cloud-apim/otoroshi-biscuit-studio/releases/download/2.2.0/otoroshi-biscuit-studio-2.2.0.jar",
+              "https://github.com/cloud-apim/otoroshi-biscuit-studio/releases/download/2.4.0/otoroshi-biscuit-studio-2.4.0.jar",
           },
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-12-17",
+          checkedOn: "2027-01-02",
           rationale:
             "The maker’s documentation and build file. It is the first gateway product in this record and fills the verifying API side; the agent-side attenuation is not what it documents.",
         },
@@ -8493,12 +8494,12 @@ export const profiles: ImplementationProfile[] = [
   },
   {
     slug: "credential-broker",
-    reviewedOn: "2026-12-17",
+    reviewedOn: "2027-01-02",
     scope:
       "An intermediary holds the upstream secret outside the agent’s execution environment and attaches it only to selected outbound requests. The intermediary can be a sandbox egress proxy or a service that brokers a specific API.",
     genericParties: ["agent", "api"],
     searchNote:
-      "The review read sandbox and proxy documentation and two accounts of operated systems. The examples differ in where the intermediary runs and which requests it lets through. A further search on 14 November 2026 added two hosted vault-and-proxy services and Fly.io’s account of its own token proxy, a variant in which an application server is the caller. The agent and the API need nothing particular to the pattern. On 23 November 2026 two hosted coding agents’ own environment settings were added, from Anthropic’s and OpenAI’s pages. Neither page names a release stage, and OpenAI’s does not say where in a request a placeholder is replaced. The same day agentgateway’s documentation was read for an open-source proxy an operator runs. It documents the egress proxy and backend keys separately, and no release stage for either.",
+      "The review read sandbox and proxy documentation and two accounts of operated systems. The examples differ in where the intermediary runs and which requests it lets through. A further search on 14 November 2026 added two hosted vault-and-proxy services and Fly.io’s account of its own token proxy, a variant in which an application server is the caller. The agent and the API need nothing particular to the pattern. On 23 November 2026 two hosted coding agents’ own environment settings were added, from Anthropic’s and OpenAI’s pages. Neither page names a release stage, and OpenAI’s does not say where in a request a placeholder is replaced. The same day agentgateway’s documentation was read for an open-source proxy an operator runs. It documents the egress proxy and backend keys separately, and no release stage for either. On 2 January 2027 only Infisical, Docker, agentgateway and Sprites Connectors were read again.",
     implementations: [
       {
         kind: "implementation",
@@ -8548,24 +8549,40 @@ export const profiles: ImplementationProfile[] = [
         id: "credential-broker-docker",
         parties: ["proxy"],
         summary:
-          "For requests eligible for credential injection, the host-side proxy finds the matching credential and overwrites the outbound authentication header. The agent sees a sentinel or placeholder.",
+          "For requests eligible for credential injection, the host-side proxy finds the matching credential and replaces the placeholder in the outbound header with it. The agent sees only the placeholder.",
         limits:
           "This entry covers proxy-managed local credentials. External credential injection requires HTTPS by default; eligible API keys, OAuth access tokens and custom secrets can opt into plaintext HTTP injection. Registry credentials, Docker sign-in tokens and managed OAuth exchanges still require HTTPS. A kit can opt into OAuth token passthrough. Custom placeholder replacement applies to headers, and Docker marks custom secrets experimental.",
         sources: [
           {
-            title: "Manage credentials in local Docker Sandboxes",
-            url: "https://docs.docker.com/ai/sandboxes/configuration/credentials/",
+            title: "How credential injection works",
+            url: "https://docs.docker.com/sandboxes/credentials/injection/",
             publisher: "Docker",
-            section: "Manage credentials",
+            section: "Service secrets",
             quote:
-              "the host proxy looks up the matching credential and overwrites the auth header before forwarding the request.",
+              "The proxy checks that api.anthropic.com matches the kit's rules and your approval, replaces the placeholder with the stored key, and forwards the request.",
+          },
+          {
+            title: "Settings reference",
+            url: "https://docs.docker.com/sandboxes-cli/configuration/settings/",
+            publisher: "Docker",
+            section: "secret.allowPlaintextHTTP",
+            quote:
+              "the proxy requires HTTPS to inject registry credentials and Docker sign-in tokens in every mode.",
+          },
+          {
+            title: "Configure custom secrets",
+            url: "https://docs.docker.com/sandboxes-cli/configuration/credentials/custom-secrets/",
+            publisher: "Docker",
+            section: "Choose request headers",
+            quote:
+              "The proxy substitutes placeholders only in bound request headers.",
           },
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-12-17",
+          checkedOn: "2027-01-02",
           rationale:
-            "The local credential guide specifies host-side interception and which modes can pass a real credential through.",
+            "Docker’s explanation of credential injection, its settings reference and its custom secrets guide specify host-side replacement, when plaintext HTTP is allowed and when a real token can reach the sandbox.",
         },
       },
       {
@@ -8650,33 +8667,32 @@ export const profiles: ImplementationProfile[] = [
             "The documentation describes the product without naming a release stage. The standalone open-source binary it replaces is no longer recommended for new setups.",
         },
         summary:
-          "Infisical stores each service’s credential, host, and allowed methods and paths. A proxy outside the agent’s environment checks a time-bound session token, attaches the credential and forwards the request.",
+          "Infisical stores each service’s credential, host, and allowed methods and paths. A proxy outside the agent’s environment checks a session token, attaches the credential and forwards the request. For MCP servers alone, an agent can connect to an MCP gateway instead, where a person signs in and the gateway adds the credential.",
         limits:
-          "The proxy can replace a placeholder in the path or query string as well as a header. A host no service covers is either forwarded without credentials or refused, depending on the proxy’s traffic policy. The session token is a bearer credential for the session’s lifetime.",
+          "The proxy can replace a placeholder in the path or query string as well as a header. A host no service covers is either forwarded without credentials or refused, depending on the proxy’s traffic policy. The session token is a bearer credential for as long as the session lasts, and a session can be created with no expiry, to last until someone revokes it.",
         sources: [
           {
             title: "How Agent Vault works",
             url: "https://infisical.com/docs/documentation/platform/agent-vault/how-it-works",
             publisher: "Infisical",
-            section: "Proxies",
+            section: "Proxy",
             quote:
-              "A proxy runs outside the agent's environment. It intercepts every outbound request, authorizes the request against the session's access bundle, attaches the matching service's credential, and forwards the request to the upstream host.",
+              "The agent sends all its outbound traffic through the proxy, so the proxy covers every type of service: APIs, MCP servers, databases, and SSH servers. For each request, the proxy finds the matching service and adds its credential.",
           },
           {
             title: "How Agent Vault works",
             url: "https://infisical.com/docs/documentation/platform/agent-vault/how-it-works",
             publisher: "Infisical",
             section: "Sessions",
-            quote:
-              "The agent never sees the real credentials inside the bundle.",
+            quote: "The agent never sees the services' credentials.",
           },
           {
-            title: "How Agent Vault works",
-            url: "https://infisical.com/docs/documentation/platform/agent-vault/how-it-works",
+            title: "HTTP APIs",
+            url: "https://infisical.com/docs/documentation/platform/agent-vault/http-apis",
             publisher: "Infisical",
-            section: "Proxies",
+            section: "Substitutions",
             quote:
-              "The proxy attaches the credential as a header, or replaces a placeholder that the agent sent in the headers, path, or query string.",
+              "The agent sends the placeholder in its requests, and the proxy replaces it with the real value before forwarding each request.",
           },
           {
             title: "Agent Vault repository README",
@@ -8689,7 +8705,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-12-17",
+          checkedOn: "2027-01-02",
           rationale:
             "The maker’s documentation, read for both the vault and proxy roles. Its GitHub API example walks through TLS interception, host matching, method and path rules and header injection. The open-source repository’s README now points new setups to this product.",
         },
@@ -8713,7 +8729,7 @@ export const profiles: ImplementationProfile[] = [
         sources: [
           {
             title: "Connectors",
-            url: "https://docs.sprites.dev/concepts/connectors/",
+            url: "https://docs.fly.io/sprites/concepts/connectors",
             publisher: "Fly.io",
             section: "Connectors",
             quote:
@@ -8721,7 +8737,7 @@ export const profiles: ImplementationProfile[] = [
           },
           {
             title: "Connectors",
-            url: "https://docs.sprites.dev/concepts/connectors/",
+            url: "https://docs.fly.io/sprites/concepts/connectors",
             publisher: "Fly.io",
             section: "How it works",
             quote: "The Sprite never holds the provider token.",
@@ -8737,7 +8753,7 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-12-17",
+          checkedOn: "2027-01-02",
           rationale:
             "The maker’s documentation and product page, read for the vault and gateway roles. The documentation’s Custom API setup lists header, query string or URL path as places the token can go. It is the first hosted store in this record that refreshes OAuth tokens itself, as the diagram’s vault does.",
         },
@@ -8822,7 +8838,7 @@ export const profiles: ImplementationProfile[] = [
         kind: "implementation",
         id: "credential-broker-agentgateway",
         organization: "agentgateway project",
-        product: "agentgateway 1.8, standalone",
+        product: "agentgateway 1.9, standalone",
         role: "Self-hosted egress proxy and gateway",
         parties: ["proxy"],
         release: {
@@ -8836,7 +8852,7 @@ export const profiles: ImplementationProfile[] = [
         qualification:
           "The documentation describes the egress proxy and backend keys separately, not as one setup for a sandbox.",
         limits:
-          "To change an HTTPS request on its way out, the proxy has to terminate TLS with a certificate authority the operator supplies and the client trusts. The documentation describes no placeholder: the key goes to a set place, the Authorization header by default, or a named header, a query parameter or a cookie. Neither page says where the gateway runs, or how its configuration and key file are kept from the agent.",
+          "To change an HTTPS request on its way out, the proxy has to terminate TLS with a certificate authority the operator supplies and the client trusts. The key can also be computed from each request with an expression. The documentation describes no placeholder: the key goes to a set place, the Authorization header by default, or a named header, a query parameter or a cookie. Neither page says where the gateway runs, or how its configuration and key file are kept from the agent.",
         sources: [
           {
             title: "agentgateway documentation index",
@@ -8881,9 +8897,9 @@ export const profiles: ImplementationProfile[] = [
         ],
         review: {
           state: "accepted",
-          checkedOn: "2026-12-17",
+          checkedOn: "2027-01-02",
           rationale:
-            "The project’s own documentation, read for the egress proxy, its TLS termination and static backend keys. Its documentation index names it open source and lists 1.8.x as the latest version. It listed 1.7.x when the entry was first read, and each passage was found again on the pages for 1.8.x. The entry claims no more than each page states, and says that the pages do not combine them.",
+            "The project’s own documentation, read for the egress proxy, its TLS termination and static backend keys. Its documentation index names it open source and lists 1.9.x as the latest version. It listed 1.7.x when the entry was first read, and each passage was found again on the pages for 1.9.x. The entry claims no more than each page states, and says that the pages do not combine them.",
         },
       },
     ],

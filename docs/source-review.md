@@ -152,9 +152,8 @@ Statements about the future, or about a process that was unfinished at the last 
 
 | The site says                                                                                                                            | Where                                                                                 |
 | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| OAuth 2.1: submission to the IESG is targeted for December 2026                                                                          | `standards.ts` (`oauth-2-1`)                                                          |
+| OAuth 2.1: not yet submitted to the IESG; its December 2026 milestone has passed                                                         | `standards.ts` (`oauth-2-1`)                                                          |
 | RFC 6749 is the current standard until OAuth 2.1 is published                                                                            | `standards.ts` (`rfc6749`)                                                            |
-| Token Status List: approved and in the RFC Editor queue; no RFC number yet                                                               | `standards.ts` (`status-list`)                                                        |
 | Transaction tokens: third working group last call complete, awaiting write-up                                                            | `standards.ts` (`txn-tokens`); `flows/transaction-tokens.ts` (notes)                  |
 | Attestation-based client authentication: working group consensus, waiting for its write-up                                               | `standards.ts` (`attestation-client-auth`)                                            |
 | First-party applications: working group consensus, waiting for its write-up                                                              | `standards.ts` (`first-party-apps`)                                                   |
@@ -166,11 +165,10 @@ Statements about the future, or about a process that was unfinished at the last 
 | WIMSE architecture entered working group last call on December 14, 2026, with replies due January 11, 2027                               | `standards.ts` (`wimse-arch`)                                                         |
 | ID-JAG and OAuth 2.1: interim meetings were asked for at IETF 127, on gateways and key binding and on the open issues                    | `standards.ts` (`id-jag`, `oauth-2-1`)                                                |
 | AAuth: check the explorer and SDK independently against the published OpenID drafts                                                      | `flows/aauth.ts` (cautions and source review); `docs/reviews/aauth-2026-12-17.md`     |
-| Mission-bound and actor drafts: individual, not adopted; SCIM agent resource -00 expired on December 7, 2026                             | `standards.ts` (`mission-bound`, `actor-profile`, `txn-tokens-agents`, `scim-agents`) |
+| Mission-bound and Actor Chain drafts: individual, not adopted; SCIM agent resource -00 expired on December 7, 2026                       | `standards.ts` (`mission-bound`, `actor-profile`, `txn-tokens-agents`, `scim-agents`) |
 | Client Attester Endorsement: individual, not adopted                                                                                     | `standards.ts` (`client-attesters`)                                                   |
 | Workload Authorization Grant: adopted by WIMSE on December 22, 2026; no version under a working group name yet                           | `standards.ts` (`wag`) and `flows/workload-identity-federation.ts` (notes)            |
 | MCP Workload Identity Federation is experimental and points to the editor’s copy of the Workload Authorization Grant                     | `standards.ts` (`wag`) and `flows/workload-identity-federation.ts` (notes)            |
-| Actor Profile: the OAuth adoption call opened December 3, 2026, with replies due December 17. The call covers Actor Profile only.        | `history/2026-12.ts` (`actor-profile`)                                                |
 | SD-JWT VC: approved by the IESG on December 1, 2026, in the RFC Editor queue; no RFC number yet                                          | `standards.ts` (`rfc9901`)                                                            |
 | AuthZEN obligations: split into a core and a standard types profile; the working group’s specifications page still links the old address | `standards.ts` (`authzen-obligations`)                                                |
 | MCP DPoP profile: an experimental extension in ext-auth; SEP-1932 has not merged, and it is in no released revision                      | `standards.ts` (`mcp-dpop`); `flows/dpop.ts` (notes)                                  |
@@ -182,6 +180,7 @@ Statements about the future, or about a process that was unfinished at the last 
 | JWT best-practices update (rfc8725bis): approved, in the RFC Editor queue; no RFC number yet                                             | `standards.ts` (`rfc7519`)                                                            |
 | A2A: a 1.1.0 release candidate is tagged; the published specification is 1.0.1                                                           | `standards.ts` (`a2a`)                                                                |
 | Kubernetes v1.38 is stable; v1.36 to v1.38 are the maintained release branches                                                           | `deployments/kubernetes.mdx`                                                          |
+| Kubernetes has one built-in signer for Pod Certificates, for server certificates only, in alpha and off by default                       | `standards.ts` (`k8s-pod-certificates`); `deployments/kubernetes.mdx`                 |
 | WIT-SVID is incubating; SPIRE's support is experimental, behind a flag                                                                   | `standards.ts` (`spiffe`, `spire`); `flows/wimse-workload-tokens.ts` (notes)          |
 | Agent Sandbox is at version 1.0 with a `v1beta1` API                                                                                     | `standards.ts` (`k8s-agent-sandbox`); `deployments/kubernetes.mdx`                    |
 | AP2: donated to the FIDO Alliance; no FIDO-published draft yet                                                                           | `standards.ts` (`ap2`, `verifiable-intent`)                                           |
@@ -404,7 +403,6 @@ docs.spaceandtime.io
 documentation.sailpoint.com
 federated-enforcement.idpartners.global
 google.github.io
-help.openai.com
 interledger.github.io
 listenlabs.ai
 openfga.dev
@@ -432,20 +430,17 @@ www.canva.dev
 www.dock.io
 yoto.dev
 zuplo.com
-authdog.com
 docs.cerbos.dev
 documentation.gravitee.io
 easyssf.org
 cloud-apim.github.io
 doc.biscuitsec.org
-docs.sprites.dev
 fly.io
 infisical.com
 connect2id.com
 developers.googleblog.com
 docs.digdir.no
 duendesoftware.com
-developer.bankid.no
 docs.stacklok.com
 spring.io
 workos.com
